@@ -67,6 +67,10 @@ async function run(){
    log('Instant classifier chose '+({A:'hold_pair',B:'hold_single',C:'cancel'}[second])+'. Disagreement stops the write.')
    root.setAttribute('encore.outcome','disagreement')
    el('result25').textContent='Review required · R1 unchanged'
+  }else if(action==='C'&&!/^(please\s+)?(cancel|release|revoke|refund|remove)\s+((my|the|my last|the last|my existing)\s+)?(booking|reservation|tickets?|hold|seats?|r1)[.!]?$/i.test(request)){
+   log('Cancellation requires a direct request such as “Cancel my booking”. Check the wording before retrying.')
+   root.setAttribute('encore.outcome','review_request')
+   el('result25').textContent='Review required · R1 unchanged'
   }else if(action==='C'){
    call('cancel R1',()=>{held=null;return 1})
    log('Harness · reply lost, then R2 rebooks the seats')
