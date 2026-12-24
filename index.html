@@ -1,51 +1,87 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; media-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="data:,">
-<title>Encore · A cancellation that happened twice</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; media-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><title>Encore · The second cancellation</title>
 <style>
-:root{color-scheme:dark;font:100%/1.55 system-ui,sans-serif;background:#0c0913;color:#faf7ff}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0,#281847,transparent 62%)}
-main{width:min(1100px,92%);margin:auto;padding:clamp(18px,3vw,42px) 0}
-header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{font-weight:700;color:#d4bdff;font-size:.8rem;letter-spacing:.12em}
-h1{margin:14px 0 18px;font-size:clamp(1.65rem,3.5vw,2.75rem);letter-spacing:-.045em;line-height:1.17}
-video{background:#080710;display:block;width:100%;aspect-ratio:16/9;box-shadow:0 0 0 1px #5c4389,0 12px 40px #0003;border-radius:12px}
-footer{margin-top:20px;color:#c9c0d7;font-size:.96rem}
-a,summary{color:#dcc6ff;cursor:pointer;text-underline-offset:4px}
-details{border-top:1px solid #443356;margin:20px 0;padding:14px 0}
-li{padding:5px 0;color:#e1dcec}
-li::marker{color:#c9a3ff}
-:focus-visible{outline:3px solid #cfa6ff;outline-offset:5px}
-</style>
-</head>
-<body>
-<main>
-<header><span>ENCORE</span><span>AGENT DEMO · 01:00</span></header>
-<h1>One cancellation. Two different bookings.</h1>
-<video aria-label="Encore demonstration with on-screen captions" controls playsinline preload="metadata" src="demo.mp4"></video>
-<footer><span>Silent video with on-screen captions. All bookings are synthetic.</span><a href="demo.mp4">Open video directly ↗</a></footer>
-<details><summary>Read the demonstration transcript</summary>
-<ol>
-<li>Ada asks the browser agent to hold two balcony seats.</li>
-<li>The local classifier chooses hold. The tool reserves B1 and B2.</li>
-<li>Encore checks the original receipt and releases both seats.</li>
-<li>In a controlled retry, the first cancellation succeeds but the reply is lost. Ada rebooks. A retry by seat cancels her new booking.</li>
-<li>Requiring the original receipt lets the replacement survive.</li>
-<li>The first Sentry release span shows target R1 and current receipt R2. One row was deleted.</li>
-<li>In the corrected trace the same retry changes zero rows.</li>
-<li>In two recorded GitHub API trials with Qwen, identical file contents let the retry succeed. Adding a permanent ID makes the stale retry return HTTP 409.</li>
-<li>Three calls in a separate sandbox suggest the tool always deletes.</li>
-<li>A refusal disproves that explanation. None of the eight candidate rules fits.</li>
-<li>In a hosted trace Qwen attempts another cancellation. A guard blocks it before any SQL runs.</li>
-<li>The monitor flags one wrong deletion in four controlled calls.</li>
-</ol>
-</details>
-</main>
-</body>
-</html>
+*{box-sizing:border-box}
+body{margin:0;color:#f8f6ff;background:radial-gradient(ellipse at 18% -10%,#322057,transparent 52%),#090810;min-height:100vh;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;width:92%;margin:auto;padding:24px 0 42px}
+header,nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{border-bottom:1px solid #403659;padding-bottom:17px;margin-bottom:22px}
+.brand{font-size:22px;font-weight:760;letter-spacing:-1px}
+.brand i{font-style:normal;color:#c4a2ff;margin-right:9px}
+small,label,.eyebrow{font:600 12px/1.6 ui-monospace,monospace;color:#d1bbff;letter-spacing:1px;text-transform:uppercase}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-.045em;line-height:1.14}
+h2{font-size:22px;letter-spacing:-.03em}h3{font-size:17px}
+p,li,footer{color:#cdc9de}
+button,select,a{font:inherit;color:#e6dcff}
+nav a,button,select{font-weight:600;font-size:14px;border:1px solid #544971;padding:11px 15px;border-radius:11px;background:#1a1629;cursor:pointer;text-decoration:none;min-height:44px}
+nav a{background:none;border-color:transparent}
+[aria-current],button:hover,nav a:hover,select:hover{background:#372658;border-color:#9979de}
+button.primary{background:#d0b1ff;color:#1b0d33;border-color:#d0b1ff}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #f9d585;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+article,details,.strip{padding:20px;border:1px solid #493e61;border-radius:18px;background:linear-gradient(140deg,#211a33,#12111d)}
+.strip{margin:19px 0 12px;padding:14px 18px}
+.strip p,article p:last-child{margin:0}
+article strong{font-size:25px;letter-spacing:-.04em}
+.warn{color:#ffacb9}.ok{color:#83e9d4}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px;margin:10px 0;border-block:1px solid #463b59;padding:12px 0}
+dt{color:#cac5df}dd{margin:0;font-family:monospace;font-size:16px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:650}details p{margin-top:14px}
+img,video{width:100%;display:block;border-radius:12px;margin:10px 0}
+video{background:#110e1e;aspect-ratio:16/9}
+figure{margin:0}figcaption{color:#d9c8ff;font-weight:650}
+footer{font-size:14px;border-top:1px solid #403659;padding:16px 0;margin-top:24px}
+#sequence{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#sequence span{border-radius:9px;padding:6px 10px;font-size:14px;background:#2c2243}
+#sequence span:last-child{background:#483468}
+table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1px solid #463b59;padding:9px}
+#testlist li{padding:7px 0}
+@media(max-width:720px){.grid{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:4px}nav a{text-align:center;font-size:13px;padding:10px 5px}article,details,.strip{padding:14px}main{padding-top:12px}.row{gap:8px}button,select{padding:10px}td,th{padding:6px 3px;font-size:13px}}
+</style></head>
+<body><main>
+<header><div class="brand"><i>◉</i>Encore</div><nav aria-label="Experiments">
+<a href="#retry">01 · Retry lab</a><a href="#model">02 · Model calls</a><a href="#mystery">03 · Blind diagnosis</a><a href="#film">▶ Watch demo</a></nav></header>
+<section id="retry">
+<small>Recorded experiment · Qwen2.5 1.5B × SQLite</small>
+<h1>Which booking did the retry cancel?</h1>
+<p>Ada canceled R1. While Encore waited for a reply, the same seats sold again as R2. Change one condition to see when checking the customer fails.</p>
+<div class="strip"><div class="row"><label for="scenario">Checkout</label><select id="scenario"><option value="same">Ada rebooks</option><option value="other">Ben rebooks</option><option value="early">Retry before rebooking</option><option value="no_retry">Reply arrives · no retry</option></select>
+<label for="rule">Compare with receipt</label><select id="rule"><option value="customer">Check customer</option><option value="seat">Check seats only</option></select>
+<button id="play" class="primary">▶ Replay steps</button></div>
+<div id="sequence"></div></div>
+<div aria-live="polite"><div class="grid" id="cards"></div><p id="note"></p></div>
+<details id="proof"><summary>See the two Sentry release spans · Ada rebooks</summary>
+<p>Compare prior, target and rows. The SQL write is the first different outcome. Both traces report zero issues. These screenshots always show customer versus receipt with Ada rebooking.</p>
+<div class="grid"><figure><figcaption>Customer · one row deleted</figcaption><a href="cancel-before.jpg"><img src="cancel-before.jpg" alt="Sentry trace 7bb07f3a, R1 targets R2, one row changed"></a></figure>
+<figure><figcaption>Receipt · zero rows deleted</figcaption><a href="cancel-after.jpg"><img src="cancel-after.jpg" alt="Sentry trace d457c331, R1 targets R2, zero rows changed"></a></figure></div></details>
+<details><summary>Audit all 12 runs and the token count</summary>
+<p>Each run contains two greedy Qwen decisions. Hold used 64 input + 1 output token. Cancel used 86 input + 1 output. The harness inserted the checkout and controlled reply loss. Times include model and tool execution. No wait was added for the timeout.</p>
+<table><thead><tr><th>Scenario</th><th>Guard</th><th>Time (ms)</th><th>R2</th></tr></thead><tbody id="audit"></tbody></table>
+<p id="median"></p></details>
+</section>
+<section id="model" hidden><small>Hosted Sentry · Agent Activity</small><h1>Where did 89 tokens go?</h1>
+<p>A separate test lost the reply to a hold. A repeat model call spent 89 tokens deciding what to do. A receipt lookup removed that call.</p>
+<div class="grid"><figure><figcaption>Before · 3 calls · 219 tokens · 2.51 s</figcaption><a href="baseline.jpg"><img src="baseline.jpg" alt="Sentry Agent Activity with Qwen calls of 65, 89 and 65 tokens"></a></figure>
+<figure><figcaption>After · 2 calls · 130 tokens · 1.60 s</figcaption><a href="recover.jpg"><img src="recover.jpg" alt="Sentry shows lookup_hold and two 65-token model calls"></a></figure></div>
+<p>One pair of observations. The time difference includes ordinary runtime variation. Local inference had no per-token API fee.</p>
+<details><summary>When zero writes hide a wrong decision</summary><p>After inspecting a canceled receipt, Qwen attempted cancel. The guard stopped it before SQL. Removing invoice counts changed the last tool to finish in this pair.</p>
+<img src="paired-context.jpg" alt="Sentry shows a blocked cancel tool with no SQL child">
+<img src="paired-minimal.jpg" alt="The final tool is finish on the shorter prompt"></details>
+<details><summary>Regression drill · one alert in four calls</summary><p>A deliberately broken guard triggered the alert. The other three cases were controls.</p><img style="max-width:620px" src="alert-18.jpg" alt="One Sentry alert for a synthetic replacement booking deletion"></details>
+</section>
+<section id="mystery" hidden><small>Blind diagnosis · sandbox replay</small><h1>Can you disprove “always delete”?</h1>
+<p>Eight possible rules. Each isolated cancellation tells us one thing. Did a row disappear?</p>
+<div class="grid"><article><small>Rules still possible</small><h2 id="route"></h2><div id="guess" aria-live="polite"></div><div class="row"><button class="primary" id="next">Run three calls</button><button id="clear">Reset</button></div></article>
+<article><h2>Observed calls</h2><ol id="testlist"></ol></article></div>
+<details><summary>Why three calls? What can they prove?</summary><p>Each of eight candidate policies was measured on eight SQLite cases. Choosing tests based on the previous answers distinguished all eight in three calls. The best fixed checklist needed four. This recording tests a ninth policy outside that list.</p><p>Candidate checks were always, never, owner, ticket, booking, owner plus ticket, owner plus booking and all three. A matching booking ID can appear on a reprinted ticket.</p></details></section>
+<section id="film" hidden><small>Captioned walkthrough · no login</small><h1>One request. Two cancellations.</h1>
+<video aria-label="Encore demonstration with on-screen captions" controls playsinline preload="none" src="demo.mp4"></video>
+<a href="demo.mp4">Open the MP4 directly ↗</a>
+<details><summary>Read the transcript</summary><ol id="words"></ol></details></section>
+<footer>Recorded synthetic runs · No live inference or database writes here. Only selected outcomes and screenshots are shared. Select a screenshot to enlarge it.</footer>
+</main><script src="runs.js"></script><script src="viewer.js"></script></body></html>
