@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; media-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Encore · A cancellation that happened twice</title>
+<style>
+:root{color-scheme:dark;font:100%/1.55 system-ui,sans-serif;background:#0c0913;color:#faf7ff}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0,#281847,transparent 62%)}
+main{width:min(1100px,92%);margin:auto;padding:clamp(18px,3vw,42px) 0}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font-weight:700;color:#d4bdff;font-size:.8rem;letter-spacing:.12em}
+h1{margin:14px 0 18px;font-size:clamp(1.65rem,3.5vw,2.75rem);letter-spacing:-.045em;line-height:1.17}
+video{background:#080710;display:block;width:100%;aspect-ratio:16/9;box-shadow:0 0 0 1px #5c4389,0 12px 40px #0003;border-radius:12px}
+footer{margin-top:20px;color:#c9c0d7;font-size:.96rem}
+a,summary{color:#dcc6ff;cursor:pointer;text-underline-offset:4px}
+details{border-top:1px solid #443356;margin:20px 0;padding:14px 0}
+li{padding:5px 0;color:#e1dcec}
+li::marker{color:#c9a3ff}
+:focus-visible{outline:3px solid #cfa6ff;outline-offset:5px}
+</style>
+</head>
+<body>
+<main>
+<header><span>ENCORE</span><span>AGENT DEMO · 01:00</span></header>
+<h1>One cancellation. Two different bookings.</h1>
+<video aria-label="Encore demonstration with on-screen captions" controls playsinline preload="metadata" src="demo.mp4"></video>
+<footer><span>Silent video with on-screen captions. All bookings are synthetic.</span><a href="demo.mp4">Open video directly ↗</a></footer>
+<details><summary>Read the demonstration transcript</summary>
+<ol>
+<li>Ada asks the browser agent to hold two balcony seats.</li>
+<li>The local classifier chooses hold. The tool reserves B1 and B2.</li>
+<li>Encore checks the original receipt and releases both seats.</li>
+<li>In a controlled retry, the first cancellation succeeds but the reply is lost. Ada rebooks. A retry by seat cancels her new booking.</li>
+<li>Requiring the original receipt lets the replacement survive.</li>
+<li>The first Sentry release span shows target R1 and current receipt R2. One row was deleted.</li>
+<li>In the corrected trace the same retry changes zero rows.</li>
+<li>In two recorded GitHub API trials with Qwen, identical file contents let the retry succeed. Adding a permanent ID makes the stale retry return HTTP 409.</li>
+<li>Three calls in a separate sandbox suggest the tool always deletes.</li>
+<li>A refusal disproves that explanation. None of the eight candidate rules fits.</li>
+<li>In a hosted trace Qwen attempts another cancellation. A guard blocks it before any SQL runs.</li>
+<li>The monitor flags one wrong deletion in four controlled calls.</li>
+</ol>
+</details>
+</main>
+</body>
+</html>
