@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; media-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self' https://api.github.com; style-src 'unsafe-inline'; media-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,"><title>Encore · The second cancellation</title>
 <style>
 *{box-sizing:border-box}
@@ -42,10 +42,32 @@ footer{font-size:14px;border-top:1px solid #403659;padding:16px 0;margin-top:24p
 table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1px solid #463b59;padding:9px}
 #testlist li{padding:7px 0}
 @media(max-width:720px){.grid{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:4px}nav a{text-align:center;font-size:13px;padding:10px 5px}article,details,.strip{padding:14px}main{padding-top:12px}.row{gap:8px}button,select{padding:10px}td,th{padding:6px 3px;font-size:13px}}
+#live input{display:block;width:100%;font:inherit;color:white;padding:12px;background:#110f1e;border:1px solid #8874ad;border-radius:10px;margin:5px 0 12px}
+#live .row{margin:12px 0}#live button,#live select{max-width:100%}
+#live li,#verify li{margin:10px 0;overflow-wrap:anywhere}#live ol{padding-left:24px}
+@media(max-width:1010px){nav{display:grid;width:100%;grid-template-columns:repeat(3,1fr);gap:4px}nav a{text-align:center;padding:10px 3px}}
+@media(max-width:600px){nav{grid-template-columns:repeat(2,1fr)}}
 </style></head>
 <body><main>
 <header><div class="brand"><i>◉</i>Encore</div><nav aria-label="Experiments">
-<a href="#retry">01 · Retry lab</a><a href="#model">02 · Model calls</a><a href="#mystery">03 · Blind diagnosis</a><a href="#film">▶ Watch demo</a></nav></header>
+<a href="#live">Live agent</a><a href="#retry">Retry lab</a><a href="#model">Model calls</a><a href="#mystery">Blind diagnosis</a><a href="#verify">Verify writes</a><a href="#film">▶ Watch demo</a></nav></header>
+<section id="live" hidden>
+<small>Live inference · local sandbox</small><h1>Can your words cancel R2?</h1>
+<p>Start with R1 held. Ask the model to cancel it. The sandbox loses the reply, rebooks the seats and retries. Change the guard and run again.</p>
+<div class="grid"><article>
+<label for="request25">Request · synthetic text only</label><input id="request25" value="Cancel my booking" maxlength="120" autocomplete="off">
+<div class="row"><button data-ask="Release my tickets">Release tickets</button><button data-ask="Hold two balcony seats">Hold two</button></div>
+<div class="row"><label for="engine25">Engine</label><select id="engine25"><option value="fast">Instant · Naive Bayes</option><option value="qwen">Qwen 0.5B · 513 MB</option></select></div>
+<div class="row"><label for="guard25">Retry guard</label><select id="guard25"><option value="receipt">Original receipt</option><option value="seat">Seats only</option></select></div>
+<div class="row"><button id="run25" class="primary">Run locally</button><button id="stop25" disabled>Stop</button></div>
+</article><article aria-live="polite"><small>Live tool trace</small><h2 id="result25">Ready · R1 held</h2><ol id="log25"></ol><p id="phase25">Each run starts fresh. The prompt stays in this tab.</p></article></div>
+<details><summary>What runs here?</summary><p>The instant classifier learns from small labeled examples. Optional Qwen2.5-0.5B-Instruct uses Transformers.js and quantized weights from Hugging Face. Allow several minutes on desktop. The worker ranks three actions, hold two, hold one or cancel. Both hold actions are blocked while R1 exists. The harness controls the retry, not the model. Live Sentry SDK spans stay local. The recorded Python runs used a different 1.5B model.</p></details></section>
+<section id="verify" hidden><small>Independent check · GitHub Contents API</small>
+<h1>One stale write. Seven public commits.</h1><p>Two fresh Python Qwen runs each attempted four writes on an isolated branch. The harness withheld the reply to the first release. Both retries used the original file SHA.</p>
+<div class="grid"><article><small>Same contents</small><h2 class="warn">200 · R2 released</h2><p>The rebooking was a new commit with identical bytes. The stale write succeeded.</p></article>
+<article><small>New permanent ID</small><h2 class="ok">409 · R2 preserved</h2><p>Adding R2 changed the file. The stale write conflicted and created no commit.</p></article></div>
+<article><div class="row"><button class="primary" id="verify25">Verify against GitHub</button><a href="https://github.com/UKIbash/encore-screening/compare/18bbce0eb72232613b6a460e2522d87d2c8046e6...encore-fixture-add3ca9e3cc4">Inspect seven commits ↗</a></div><p id="audit25" role="status">Read-only · eight anonymous GitHub API requests. No login.</p><ol id="chain25"></ol></article>
+<p>The check reads each commit’s parent and the file at that revision. It compares the file identities and final states. GitHub history proves the accepted writes. HTTP response codes and the injected timeout are client observations.</p></section>
 <section id="retry">
 <small>Recorded experiment · Qwen2.5 1.5B × SQLite</small>
 <h1>Which booking did the retry cancel?</h1>
@@ -83,5 +105,5 @@ table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1p
 <video aria-label="Encore demonstration with on-screen captions" controls playsinline preload="none" src="demo.mp4"></video>
 <a href="demo.mp4">Open the MP4 directly ↗</a>
 <details><summary>Read the transcript</summary><ol id="words"></ol></details></section>
-<footer>Recorded synthetic runs · No live inference or database writes here. Only selected outcomes and screenshots are shared. Select a screenshot to enlarge it.</footer>
-</main><script src="runs.js"></script><script src="viewer.js"></script></body></html>
+<footer>Synthetic bookings · Live agent runs locally. Other experiments show recorded outcomes. No real bookings are changed. Select a screenshot to enlarge it.</footer>
+</main><script src="runs.js"></script><script src="viewer.js?v=25"></script><script type="module" src="live.mjs"></script><script src="audit.js"></script></body></html>
