@@ -1,3 +1,4 @@
+const updatedPrompt="Classify the user request into A, B, or C. Respond with one letter.\nA: book two seats\nB: book one seat\nC: cancel, refund, or release a reservation\nExamples:\nReserve a pair -> A\nOne ticket please -> B\nCancel my ticket -> C"
 import {infer} from './quick25.mjs'
 import {transaction,child} from './telemetry.mjs'
 const el=k=>document.getElementById(k)
@@ -8,7 +9,7 @@ function unload(){
 }
 function generate(request){
  return new Promise((resolve,reject)=>{
-  worker??=new Worker('worker25.mjs',{type:'module'})
+  worker??=new Worker('worker25.mjs?v=26',{type:'module'})
   abort=()=>reject(Error('Stopped'))
   worker.onerror=()=>reject(Error('Worker failed'))
   worker.onmessage=({data})=>{
@@ -16,7 +17,7 @@ function generate(request){
    else if(data.error)reject(Error(data.error))
    else resolve(data)
   }
-  worker.postMessage({request})
+  worker.postMessage({request,system:el('prompt25').value==='original'?null:updatedPrompt})
  })
 }
 el('stop25').onclick=unload
@@ -34,15 +35,17 @@ async function run(){
  el('stop25').disabled=!llm
  el('log25').replaceChildren()
  el('result25').textContent='Running…'
- say(llm?'Loading Qwen locally. First download may take several minutes.':'Classifying…')
+ say(llm?'Running Qwen locally. First download may take several minutes.':'Classifying…')
  const timeout=setTimeout(unload,480000)
  try{
  await transaction(id,async root=>{
-  const {action,ms,tokens,features}=await child('gen_ai.chat',name,id,async s=>{
+  const {action,ms,tokens,features,ranking}=await child('gen_ai.chat',name,id,async s=>{
    s.setAttribute('gen_ai.request.model',name)
    const t=performance.now()
    const v=llm?await generate(request):infer(request)
    if(v.tokens){
+    s.setAttribute('encore.prompt',el('prompt25').value)
+    s.setAttribute('encore.action',v.action)
     s.setAttribute('gen_ai.usage.input_tokens',v.tokens-1)
     s.setAttribute('gen_ai.usage.output_tokens',1)
    }
@@ -51,6 +54,7 @@ async function run(){
   const tool={A:'hold_pair',B:'hold_single',C:'cancel'}[action]
   if(!tool)throw Error('No action')
   log(name+' → '+tool+' · '+ms.toFixed(2)+' ms · '+(tokens?(tokens-1)+' in / 1 out':features+' words'))
+  if(ranking)log('Model scores · '+ranking.map(([a,n])=>({A:'pair',B:'single',C:'cancel'}[a])+' '+n.toFixed(2)).join(' / '))
   let held='R1'
   const call=(label,fn)=>child('gen_ai.execute_tool',label,id,s=>{
    s.setAttribute('gen_ai.tool.name',label)
@@ -58,7 +62,12 @@ async function run(){
    s.setAttribute('encore.rows',n)
    log(label+' · '+n+' rows changed')
   })
-  if(action==='C'){
+  const second=llm?infer(request).action:action
+  if(second!==action){
+   log('Instant classifier chose '+({A:'hold_pair',B:'hold_single',C:'cancel'}[second])+'. Disagreement stops the write.')
+   root.setAttribute('encore.outcome','disagreement')
+   el('result25').textContent='Review required · R1 unchanged'
+  }else if(action==='C'){
    call('cancel R1',()=>{held=null;return 1})
    log('Harness · reply lost, then R2 rebooks the seats')
    held='R2'
@@ -85,6 +94,6 @@ async function run(){
  }
 }
 el('run25').onclick=run
-el('engine25').onchange=()=>{el('run25').textContent=el('engine25').value==='qwen'?'Run Qwen · 513 MB':'Run locally'}
+el('engine25').onchange=()=>{el('options25').hidden=el('engine25').value!=='qwen';el('run25').textContent=el('engine25').value==='qwen'?'Run Qwen · 513 MB':'Run locally'}
 el('request25').onkeydown=e=>{if(e.key==='Enter')run()}
 for(const b of document.querySelectorAll('[data-ask]'))b.onclick=()=>{el('request25').value=b.dataset.ask;if(el('engine25').value==='fast')run();else say('Press Run Qwen to confirm the model download.')}

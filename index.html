@@ -58,16 +58,17 @@ table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1p
 <label for="request25">Request · synthetic text only</label><input id="request25" value="Cancel my booking" maxlength="120" autocomplete="off">
 <div class="row"><button data-ask="Release my tickets">Release tickets</button><button data-ask="Hold two balcony seats">Hold two</button></div>
 <div class="row"><label for="engine25">Engine</label><select id="engine25"><option value="fast">Instant · Naive Bayes</option><option value="qwen">Qwen 0.5B · 513 MB</option></select></div>
+<div id="options25" hidden><div class="row"><label for="prompt25">Qwen prompt</label><select id="prompt25"><option value="updated">Revised</option><option value="original">Original</option></select></div><p>Try the same request twice. Compare the raw model scores. Higher wins among the three tools. If the two classifiers disagree, the sandbox pauses before any write. Agreement does not guarantee correctness.</p></div>
 <div class="row"><label for="guard25">Retry guard</label><select id="guard25"><option value="receipt">Original receipt</option><option value="seat">Seats only</option></select></div>
 <div class="row"><button id="run25" class="primary">Run locally</button><button id="stop25" disabled>Stop</button></div>
 </article><article aria-live="polite"><small>Live tool trace</small><h2 id="result25">Ready · R1 held</h2><ol id="log25"></ol><p id="phase25">Each run starts fresh. The prompt stays in this tab.</p></article></div>
 <details><summary>What runs here?</summary><p>The instant classifier learns from small labeled examples. Optional Qwen2.5-0.5B-Instruct uses Transformers.js and quantized weights from Hugging Face. Allow several minutes on desktop. The worker ranks three actions, hold two, hold one or cancel. Both hold actions are blocked while R1 exists. The harness controls the retry, not the model. Live Sentry SDK spans stay local. The recorded Python runs used a different 1.5B model.</p></details></section>
 <section id="verify" hidden><small>Independent check · GitHub Contents API</small>
 <h1>One stale write. Seven public commits.</h1><p>Two fresh Python Qwen runs each attempted four writes on an isolated branch. The harness withheld the reply to the first release. Both retries used the original file SHA.</p>
-<div class="grid"><article><small>Same contents</small><h2 class="warn">200 · R2 released</h2><p>The rebooking was a new commit with identical bytes. The stale write succeeded.</p></article>
-<article><small>New permanent ID</small><h2 class="ok">409 · R2 preserved</h2><p>Adding R2 changed the file. The stale write conflicted and created no commit.</p></article></div>
+<div class="grid"><article><small>Same contents</small><h2 class="warn">200 · R2 released</h2><p>The rebooking was a new commit with identical bytes. The stale write succeeded.</p><p>Trace 0077ae25 · retry 1254 ms</p></article>
+<article><small>New permanent ID</small><h2 class="ok">409 · R2 preserved</h2><p>Adding R2 changed the file. The stale write conflicted and created no commit.</p><p>Trace 39f82ecd · retry 656 ms</p></article></div>
 <article><div class="row"><button class="primary" id="verify25">Verify against GitHub</button><a href="https://github.com/UKIbash/encore-screening/compare/18bbce0eb72232613b6a460e2522d87d2c8046e6...encore-fixture-add3ca9e3cc4">Inspect seven commits ↗</a></div><p id="audit25" role="status">Read-only · eight anonymous GitHub API requests. No login.</p><ol id="chain25"></ol></article>
-<p>The check reads each commit’s parent and the file at that revision. It compares the file identities and final states. GitHub history proves the accepted writes. HTTP response codes and the injected timeout are client observations.</p></section>
+<p>Each run used 152 tokens. Retry timings include the command-line client and network. The check reads each commit’s parent and the file at that revision. It compares the file identities and final states. GitHub history proves the accepted writes. HTTP response codes and the injected timeout are client observations.</p></section>
 <section id="retry">
 <small>Recorded experiment · Qwen2.5 1.5B × SQLite</small>
 <h1>Which booking did the retry cancel?</h1>
@@ -106,4 +107,4 @@ table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1p
 <a href="demo.mp4">Open the MP4 directly ↗</a>
 <details><summary>Read the transcript</summary><ol id="words"></ol></details></section>
 <footer>Synthetic bookings · Live agent runs locally. Other experiments show recorded outcomes. No real bookings are changed. Select a screenshot to enlarge it.</footer>
-</main><script src="runs.js"></script><script src="viewer.js?v=25"></script><script type="module" src="live.mjs"></script><script src="audit.js"></script></body></html>
+</main><script src="runs.js"></script><script src="viewer.js?v=25"></script><script type="module" src="live.mjs?v=26"></script><script src="audit.js?v=26"></script></body></html>
