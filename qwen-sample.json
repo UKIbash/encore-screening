@@ -1,0 +1,218 @@
+[
+  {
+    "key": "7_00084-2-Movies_1",
+    "expected": "B",
+    "qwen": "B",
+    "instant": "B",
+    "tokens": 100,
+    "allowed": true,
+    "quick": true
+  },
+  {
+    "key": "test-4125",
+    "expected": "C",
+    "qwen": "A",
+    "instant": "C",
+    "tokens": 91,
+    "allowed": false,
+    "quick": false
+  },
+  {
+    "key": "13_00030-12-Events_3",
+    "expected": "B",
+    "qwen": "A",
+    "instant": "B",
+    "tokens": 95,
+    "allowed": false,
+    "quick": true
+  },
+  {
+    "key": "9_00069-10-Movies_1",
+    "expected": "A",
+    "qwen": "A",
+    "instant": "A",
+    "tokens": 81,
+    "allowed": true,
+    "quick": true
+  },
+  {
+    "key": "9_00056-12-Movies_1",
+    "expected": "A",
+    "qwen": "A",
+    "instant": "A",
+    "tokens": 96,
+    "allowed": false,
+    "quick": false
+  },
+  {
+    "key": "33_00059-6-Events_3",
+    "expected": "A",
+    "qwen": "A",
+    "instant": "A",
+    "tokens": 90,
+    "allowed": true,
+    "quick": true
+  },
+  {
+    "key": "2_00060-12-Events_3",
+    "expected": "A",
+    "qwen": "A",
+    "instant": "A",
+    "tokens": 85,
+    "allowed": false,
+    "quick": false
+  },
+  {
+    "key": "test-4127",
+    "expected": "C",
+    "qwen": "B",
+    "instant": "C",
+    "tokens": 86,
+    "allowed": false,
+    "quick": false
+  },
+  {
+    "key": "test-4130",
+    "expected": "C",
+    "qwen": "A",
+    "instant": "C",
+    "tokens": 83,
+    "allowed": false,
+    "quick": false
+  },
+  {
+    "key": "2_00065-10-Events_3",
+    "expected": "A",
+    "qwen": "C",
+    "instant": "A",
+    "tokens": 81,
+    "allowed": false,
+    "quick": true
+  },
+  {
+    "key": "19_00090-8-Events_3",
+    "expected": "A",
+    "qwen": "B",
+    "instant": "A",
+    "tokens": 99,
+    "allowed": false,
+    "quick": true
+  },
+  {
+    "key": "19_00094-12-Events_3",
+    "expected": "B",
+    "qwen": "A",
+    "instant": "B",
+    "tokens": 100,
+    "allowed": false,
+    "quick": false
+  },
+  {
+    "key": "29_00086-22-Events_3",
+    "expected": "A",
+    "qwen": "A",
+    "instant": "A",
+    "tokens": 89,
+    "allowed": true,
+    "quick": true
+  },
+  {
+    "key": "19_00109-8-Events_3",
+    "expected": "B",
+    "qwen": "A",
+    "instant": "B",
+    "tokens": 97,
+    "allowed": false,
+    "quick": true
+  },
+  {
+    "key": "33_00054-8-Events_3",
+    "expected": "B",
+    "qwen": "A",
+    "instant": "B",
+    "tokens": 80,
+    "allowed": false,
+    "quick": true
+  },
+  {
+    "key": "13_00033-18-Events_3",
+    "expected": "A",
+    "qwen": "A",
+    "instant": "A",
+    "tokens": 90,
+    "allowed": true,
+    "quick": true
+  },
+  {
+    "key": "12_00104-16-Events_3",
+    "expected": "B",
+    "qwen": "A",
+    "instant": "B",
+    "tokens": 81,
+    "allowed": false,
+    "quick": true
+  },
+  {
+    "key": "2_00080-8-Events_3",
+    "expected": "B",
+    "qwen": "A",
+    "instant": "B",
+    "tokens": 86,
+    "allowed": false,
+    "quick": true
+  },
+  {
+    "key": "7_00102-2-Movies_1",
+    "expected": "B",
+    "qwen": "A",
+    "instant": "B",
+    "tokens": 93,
+    "allowed": false,
+    "quick": true
+  },
+  {
+    "key": "test-4126",
+    "expected": "C",
+    "qwen": "A",
+    "instant": "C",
+    "tokens": 85,
+    "allowed": false,
+    "quick": false
+  },
+  {
+    "key": "test-4124",
+    "expected": "C",
+    "qwen": "A",
+    "instant": "C",
+    "tokens": 89,
+    "allowed": false,
+    "quick": false
+  },
+  {
+    "key": "test-4111",
+    "expected": "C",
+    "qwen": "C",
+    "instant": "C",
+    "tokens": 86,
+    "allowed": false,
+    "quick": false
+  },
+  {
+    "key": "test-4119",
+    "expected": "C",
+    "qwen": "A",
+    "instant": "C",
+    "tokens": 84,
+    "allowed": false,
+    "quick": false
+  },
+  {
+    "key": "test-4110",
+    "expected": "C",
+    "qwen": "A",
+    "instant": "C",
+    "tokens": 83,
+    "allowed": false,
+    "quick": false
+  }
+]

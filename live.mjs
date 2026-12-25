@@ -1,5 +1,5 @@
 const updatedPrompt="Classify the user request into A, B, or C. Respond with one letter.\nA: book two seats\nB: book one seat\nC: cancel, refund, or release a reservation\nExamples:\nReserve a pair -> A\nOne ticket please -> B\nCancel my ticket -> C"
-import {infer} from './quick25.mjs'
+import {infer,authorize} from './router.mjs'
 import {transaction,child,delivery} from './telemetry.mjs?v=31'
 const el=k=>document.getElementById(k)
 const buttons=[...document.querySelectorAll('#live button:not(#stop25),#live select,#live input')]
@@ -29,7 +29,7 @@ async function run(){
  if(active)return
  const request=el('request25').value.trim()
  if(!request){say('Enter a booking request first.');return}
- const llm=el('engine25').value==='qwen',name=llm?'Qwen2.5 0.5B':'Naive Bayes'
+ const llm=el('engine25').value==='qwen',name=llm?'Qwen2.5 0.5B':'Encore intent + quantity'
  const id=crypto.randomUUID(),start=performance.now()
  const share=el('share31').checked
  let trace,complete=false
@@ -57,10 +57,10 @@ async function run(){
    }
    return {...v,ms:v.ms??performance.now()-t}
   })
-  const tool={A:'hold_pair',B:'hold_single',C:'cancel'}[action]
+  const tool={A:'hold_pair',B:'hold_single',C:'cancel',review:'review'}[action]
   if(!tool)throw Error('No action')
   log(name+' → '+tool+' · '+ms.toFixed(2)+' ms · '+(tokens?(tokens-1)+' in / 1 out':features+' words'))
-  if(ranking)log('Model scores · '+ranking.map(([a,n])=>({A:'pair',B:'single',C:'cancel'}[a])+' '+n.toFixed(2)).join(' / '))
+  if(ranking)log('Model scores · '+ranking.map(([a,n])=>({A:'pair',B:'single',C:'cancel',review:'review'}[a])+' '+n.toFixed(2)).join(' / '))
   let held='R1'
   const call=(label,fn)=>child('gen_ai.execute_tool',label,id,s=>{
    s.setAttribute('gen_ai.tool.name',label)
@@ -73,13 +73,15 @@ async function run(){
    s.setAttribute('encore.rows',n)
    log(label+' · '+n+' rows changed')
   })
-  const second=llm?infer(request).action:action
+  const decision=infer(request)
+  const second=decision.action
+  log('Request check · '+(decision.intent?'possible cancellation':second==='C'?'direct cancellation':'no cancellation signal')+' · '+(decision.ok?'direct instruction':'needs clarification'))
   if(second!==action){
-   log('Instant classifier chose '+({A:'hold_pair',B:'hold_single',C:'cancel'}[second])+'. Disagreement stops the write.')
+   log('Request check chose '+({A:'hold_pair',B:'hold_single',C:'cancel',review:'review'}[second])+'. Disagreement stops the write.')
    root.setAttribute('encore.outcome','disagreement')
    el('result25').textContent='Review required · R1 unchanged'
-  }else if(action==='C'&&!/^(please\s+)?(cancel|release|revoke|refund|remove)\s+((my|the|my last|the last|my existing)\s+)?(booking|reservation|tickets?|hold|seats?|r1)[.!]?$/i.test(request)){
-   log('Cancellation requires a direct request such as “Cancel my booking”. Check the wording before retrying.')
+  }else if(!authorize(decision,action)){
+   log('No write. Specify one or two tickets, or give a direct instruction such as “Cancel my booking”.')
    root.setAttribute('encore.outcome','review_request')
    el('result25').textContent='Review required · R1 unchanged'
   }else if(action==='C'){
@@ -127,4 +129,9 @@ el('copy31').onclick=async()=>{
   await navigator.clipboard.writeText(el('devPost').href)
   el('copied31').textContent=' Link copied'
  }catch{el('copied31').textContent=' Copy the DEV link above manually.'}
+}
+
+el('domain33').onchange=()=>{
+ const [n,total]=[[185,203],[356,356],[90,90],[136,140],[203,211]][el('domain33').selectedIndex]
+ el('count33').textContent=n+' of '+total+' matched · '+(total-n)+' misses'
 }

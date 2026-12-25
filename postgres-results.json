@@ -1,0 +1,1355 @@
+{
+  "version": "19.0",
+  "records": [
+    {
+      "i": 0,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 0,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 0,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 0,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 0,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 0,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 0,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 0,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 0,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 0,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 0,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 0,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 0,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 0,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 0,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 1,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 1,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 1,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 1,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 1,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 1,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 1,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 1,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 1,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 1,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 1,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 1,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 1,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 1,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 1,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 2,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 2,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 2,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 2,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 2,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 2,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 2,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 2,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 2,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 2,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 2,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 2,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 2,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 2,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 2,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 3,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 3,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 3,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 3,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 3,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 3,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 3,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 3,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 3,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 3,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 3,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 3,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 3,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 3,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 3,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 4,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 4,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 4,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 4,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 4,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 4,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 4,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 4,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 4,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 4,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 4,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 4,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 4,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 4,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 4,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 5,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 5,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 5,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 5,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 5,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 5,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 5,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 5,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 5,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 5,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 5,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 5,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 5,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 5,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 5,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 6,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 6,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 6,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 6,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 6,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 6,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 6,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 6,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 6,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 6,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 6,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 6,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 6,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 6,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 6,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 7,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 7,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 7,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 7,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 7,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 7,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 7,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 7,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 7,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 7,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 7,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 7,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 7,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 7,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 7,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 8,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 8,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 8,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 8,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 8,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 8,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 8,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 8,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 8,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 8,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 8,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 8,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 8,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 8,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 8,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 9,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 9,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 9,
+      "mode": "committed",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 9,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 9,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 9,
+      "mode": "committed",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 9,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 9,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 9,
+      "mode": "locked",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 9,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "seat",
+      "blocked": true,
+      "removed": "R2",
+      "remaining": "none"
+    },
+    {
+      "i": 9,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "customer",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 9,
+      "mode": "locked",
+      "owner": "Ben",
+      "rule": "receipt",
+      "blocked": true,
+      "removed": "none",
+      "remaining": "R2"
+    },
+    {
+      "i": 9,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "seat",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 9,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "customer",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    },
+    {
+      "i": 9,
+      "mode": "control",
+      "owner": "Ada",
+      "rule": "receipt",
+      "blocked": false,
+      "removed": "R1",
+      "remaining": "none"
+    }
+  ]
+}
