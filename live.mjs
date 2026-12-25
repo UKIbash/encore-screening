@@ -1,6 +1,6 @@
 const updatedPrompt="Classify the user request into A, B, or C. Respond with one letter.\nA: book two seats\nB: book one seat\nC: cancel, refund, or release a reservation\nExamples:\nReserve a pair -> A\nOne ticket please -> B\nCancel my ticket -> C"
 import {infer} from './quick25.mjs'
-import {transaction,child} from './telemetry.mjs'
+import {transaction,child,delivery} from './telemetry.mjs?v=31'
 const el=k=>document.getElementById(k)
 const buttons=[...document.querySelectorAll('#live button:not(#stop25),#live select,#live input')]
 let worker,abort,active=false
@@ -31,6 +31,9 @@ async function run(){
  if(!request){say('Enter a booking request first.');return}
  const llm=el('engine25').value==='qwen',name=llm?'Qwen2.5 0.5B':'Naive Bayes'
  const id=crypto.randomUUID(),start=performance.now()
+ const share=el('share31').checked
+ let trace,complete=false
+ el('share31').checked=false
  active=true;buttons.forEach(b=>b.disabled=true)
  el('stop25').disabled=!llm
  el('log25').replaceChildren()
@@ -39,13 +42,16 @@ async function run(){
  const timeout=setTimeout(unload,480000)
  try{
  await transaction(id,async root=>{
+  trace=root.spanContext().traceId
+  root.setAttribute('encore.engine',name)
+  root.setAttribute('encore.guard',el('guard25').value)
   const {action,ms,tokens,features,ranking}=await child('gen_ai.chat',name,id,async s=>{
    s.setAttribute('gen_ai.request.model',name)
    const t=performance.now()
    const v=llm?await generate(request):infer(request)
+   s.setAttribute('encore.action',v.action)
    if(v.tokens){
     s.setAttribute('encore.prompt',el('prompt25').value)
-    s.setAttribute('encore.action',v.action)
     s.setAttribute('gen_ai.usage.input_tokens',v.tokens-1)
     s.setAttribute('gen_ai.usage.output_tokens',1)
    }
@@ -58,7 +64,12 @@ async function run(){
   let held='R1'
   const call=(label,fn)=>child('gen_ai.execute_tool',label,id,s=>{
    s.setAttribute('gen_ai.tool.name',label)
+   if(label.startsWith('retry')||label==='cancel R1'){
+    s.setAttribute('encore.target','R1')
+    s.setAttribute('encore.prior',held)
+   }
    const n=fn()
+   s.setAttribute('encore.survivor',held||'none')
    s.setAttribute('encore.rows',n)
    log(label+' · '+n+' rows changed')
   })
@@ -80,15 +91,25 @@ async function run(){
     if(safe&&held!=='R1')return 0
     held=null;return 1
    })
+   root.setAttribute('encore.outcome',held?'preserved':'stale_delete')
    el('result25').textContent=held?'R2 survived':'R2 canceled'
   }else{
+   root.setAttribute('encore.outcome','occupied')
    call(tool,()=>0)
    el('result25').textContent='R1 already held · no retry'
   }
-  log('Local Sentry SDK · '+root.spanContext().traceId.slice(0,10)+' · no upload')
-  say('Completed in '+(performance.now()-start).toFixed(1)+' ms including setup · $0 API')
- })
+  complete=true
+ },share)
+ const elapsed=(performance.now()-start).toFixed(1)
+ el('stop25').disabled=true
+ if(share)say('Sending trace to Sentry…')
+ const status=await delivery(trace)
+ log('Sentry · '+status+' · '+trace)
+ if(status==='Unconfirmed')log('Upload unconfirmed. Your local result is still valid.')
+ say('Completed in '+elapsed+' ms including setup · $0 API')
  }catch(e){
+  if(complete){say('Local result ready. Upload unconfirmed.');return}
+  if(share&&trace)log('Sentry · '+await delivery(trace)+' · '+trace)
   el('result25').textContent='No tool executed'
   say(e.message==='Stopped'?'Stopped or timed out. Retry to resume.':'Model unavailable. Retry or choose Instant. No automatic fallback.')
   unload()
@@ -101,3 +122,9 @@ el('run25').onclick=run
 el('engine25').onchange=()=>{el('options25').hidden=el('engine25').value!=='qwen';el('run25').textContent=el('engine25').value==='qwen'?'Run Qwen · 513 MB':'Run locally'}
 el('request25').onkeydown=e=>{if(e.key==='Enter')run()}
 for(const b of document.querySelectorAll('[data-ask]'))b.onclick=()=>{el('request25').value=b.dataset.ask;if(el('engine25').value==='fast')run();else say('Press Run Qwen to confirm the model download.')}
+el('copy31').onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(el('devPost').href)
+  el('copied31').textContent=' Link copied'
+ }catch{el('copied31').textContent=' Copy the DEV link above manually.'}
+}

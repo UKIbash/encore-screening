@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self' https://api.github.com; style-src 'unsafe-inline'; media-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="data:,"><title>Encore · The second cancellation</title>
+<meta name="robots" content="index,follow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self' https://api.github.com https://o4512655230042112.ingest.de.sentry.io; style-src 'unsafe-inline'; media-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><meta name="description" content="Run a booking agent, lose the reply and find the retry that deletes the wrong reservation. Compare two real Sentry traces.">
+<meta property="og:image" content="https://ukibash.github.io/encore-screening/cover.png"><title>Encore · The second cancellation</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#f8f6ff;background:radial-gradient(ellipse at 18% -10%,#322057,transparent 52%),#090810;min-height:100vh;font:16px/1.5 system-ui,sans-serif}
@@ -60,9 +61,11 @@ table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1p
 <div class="row"><label for="engine25">Engine</label><select id="engine25"><option value="fast">Instant · Naive Bayes</option><option value="qwen">Qwen 0.5B · 513 MB</option></select></div>
 <div id="options25" hidden><div class="row"><label for="prompt25">Qwen prompt</label><select id="prompt25"><option value="updated">Revised</option><option value="original">Original</option></select></div><p>Try the same request twice. Compare the raw model scores. Higher wins among the three tools. If the two classifiers disagree, the sandbox pauses before any write. Agreement does not guarantee correctness.</p></div>
 <div class="row"><label for="guard25">Retry guard</label><select id="guard25"><option value="receipt">Original receipt</option><option value="seat">Seats only</option></select></div>
-<div class="row"><button id="run25" class="primary">Run locally</button><button id="stop25" disabled>Stop</button></div>
+<label style="display:flex;align-items:center;gap:10px;text-transform:none;font:600 16px system-ui;letter-spacing:0"><input id="share31" type="checkbox" autocomplete="off" style="width:20px;height:20px;margin:0;accent-color:#b78cff" aria-describedby="privacy31">Send this run to Sentry</label>
+<p id="privacy31" style="font-size:14px;margin-top:7px">Optional, one run only. Sends model and tool names, timings, counts, synthetic receipt outcomes and random IDs to Encore’s private project. No request text. Sentry receives normal network metadata.</p>
+<div class="row"><button id="run25"  class="primary">Run locally</button><button id="stop25" disabled>Stop</button></div>
 </article><article aria-live="polite"><small>Live tool trace</small><h2 id="result25">Ready · R1 held</h2><ol id="log25"></ol><p id="phase25">Each run starts fresh. The prompt stays in this tab.</p></article></div>
-<details><summary>What runs here?</summary><p>Only simple, direct cancellation commands can trigger a release. Other cancellation predictions pause for review. The instant classifier learns from small labeled examples. Optional Qwen2.5-0.5B-Instruct uses Transformers.js and quantized weights from Hugging Face. Allow several minutes on desktop. The worker ranks three actions, hold two, hold one or cancel. Both hold actions are blocked while R1 exists. The harness controls the retry, not the model. Live Sentry SDK spans stay local. The recorded Python runs used a different 1.5B model.</p></details></section>
+<details><summary>What runs here?</summary><p>Only simple, direct cancellation commands can trigger a release. Other cancellation predictions pause for review. The instant classifier learns from small labeled examples. Optional Qwen2.5-0.5B-Instruct uses Transformers.js and quantized weights from Hugging Face. Allow several minutes on desktop. The worker ranks three actions, hold two, hold one or cancel. Both hold actions are blocked while R1 exists. The harness controls the retry, not the model. Traces stay local by default. A successful upload means Sentry accepted the trace for processing. Viewing it in Sentry requires project access. The recorded Python runs used a different 1.5B model.</p></details></section>
 <section id="verify" hidden><small>Independent check · GitHub Contents API</small>
 <h1>One stale write. Seven public commits.</h1><p>Two fresh Python Qwen runs each attempted four writes on an isolated branch. The harness withheld the reply to the first release. Both retries used the original file SHA.</p>
 <div class="grid"><article><small>Same contents</small><h2 class="warn">200 · R2 released</h2><p>The rebooking was a new commit with identical bytes. The stale write succeeded.</p><p>Trace 0077ae25 · retry 1254 ms</p></article>
@@ -106,5 +109,5 @@ table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1p
 <video aria-label="Encore demonstration with on-screen captions" controls playsinline preload="none" src="demo.mp4"></video>
 <a href="demo.mp4">Open the MP4 directly ↗</a>
 <details><summary>Read the transcript</summary><ol id="words"></ol></details></section>
-<footer>Synthetic bookings · Live agent runs locally. Other experiments show recorded outcomes. No real bookings are changed. Select a screenshot to enlarge it.</footer>
-</main><script src="runs.js"></script><script src="viewer.js?v=25"></script><script type="module" src="live.mjs?v=27"></script><script src="audit.js?v=26"></script></body></html>
+<footer><a href="recap.mp4">21-second overview</a> · <a id="devPost" href="https://dev.to/pulkit_19/my-ai-agent-canceled-a-booking-that-did-not-exist-when-i-said-cancel-40cl">Read the Sentry investigation on DEV</a> · <button id="copy31">Copy article link</button><span role="status" id="copied31"></span><p>Synthetic bookings · Live agent runs locally. Other experiments show recorded outcomes. No real bookings are changed. Select a screenshot to enlarge it.</p></footer>
+</main><script src="runs.js"></script><script src="viewer.js?v=25"></script><script type="module" src="live.mjs?v=31"></script><script src="audit.js?v=26"></script></body></html>
