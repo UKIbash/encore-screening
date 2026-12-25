@@ -9,29 +9,40 @@ const verify25=document.querySelector('#verify25')
 verify25.onclick=async()=>{
  const status=document.querySelector('#audit25'),list=document.querySelector('#chain25')
  const check=v=>{if(!v)throw Error('Snapshot mismatch')}
- verify25.disabled=true;status.textContent='Reading GitHub’s public commit history…';list.replaceChildren()
+ verify25.disabled=true;status.textContent='Checking files at seven pinned commits…';list.replaceChildren()
  try{
-  const diff=await read25('compare/'+proof25.base+'...'+proof25.branch)
-  check(diff.total_commits===7&&diff.commits.length===7)
-  let parent=proof25.base
-  const blobs=[]
-  for(const [i,c] of diff.commits.entries()){
-   check(c.parents.length===1&&c.parents[0].sha===parent&&c.sha===proof25.commits[i])
+  const contents=[]
+  for(const [i,id] of proof25.commits.entries()){
    const mode=i<4?'reused':'permanent'
-   const path='encore-fixtures/'+mode+'.json'
-   const file=await read25('contents/'+path+'?ref='+c.sha)
-   const value=JSON.parse(atob(file.content))
+   const url='https://raw.githubusercontent.com/UKIbash/encore-screening/'+id+'/encore-fixtures/'+mode+'.json'
+   const file=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(12000)})
+   if(!file.ok)throw Error('File HTTP '+file.status)
+   const raw=await file.text()
+   const value=JSON.parse(raw)
+   contents.push(raw)
    const expected=[1,3,5].includes(i)?{status:'released'}:{customer:'Ada',ticket:'A1',seats:'B1+B2',status:'held'}
    if(i===4||i===6)expected.booking=i===4?'R1':'R2'
    check(Object.keys(value).length===Object.keys(expected).length&&Object.keys(expected).every(k=>value[k]===expected[k]))
-   blobs.push(file.sha)
    const li=document.createElement('li'),a=document.createElement('a')
-   a.href='https://github.com/UKIbash/encore-screening/commit/'+c.sha
-   a.textContent=c.sha.slice(0,7);li.append(a,' · '+mode+' · '+value.status+' '+(value.booking||'')+' · file '+file.sha.slice(0,7))
-   list.append(li);parent=c.sha
+   a.href=url
+   a.textContent=id.slice(0,7);li.append(a,' · '+mode+' · '+value.status+' '+(value.booking||''))
+   list.append(li)
   }
-  check(blobs[0]===blobs[2]&&blobs[4]!==blobs[6]&&blobs[1]===blobs[3]&&blobs[3]===blobs[5])
-  status.textContent='7 of 7 verified · identical contents ended released. With permanent IDs, R2 stayed held.'
+  check(contents[0]===contents[2]&&contents[4]!==contents[6]&&contents[1]===contents[3]&&contents[3]===contents[5])
+  status.textContent='7 of 7 files verified · identical contents ended released. With permanent IDs, R2 stayed held.'
  }catch(e){status.textContent='Verification incomplete. '+e.message+'. Open the commit comparison or try again later.'}
  finally{verify25.disabled=false}
+}
+
+const parent33=document.querySelector('#parent33')
+parent33.onclick=async()=>{
+ const msg=document.querySelector('#history33')
+ parent33.disabled=true
+ msg.textContent='Checking commit parents…'
+ try{
+  const diff=await read25('compare/'+proof25.base+'...'+proof25.branch)
+  if(diff.total_commits!==7||diff.commits.length!==7||!diff.commits.every((c,i)=>c.parents.length===1&&c.parents[0].sha===(i?proof25.commits[i-1]:proof25.base)&&c.sha===proof25.commits[i]))throw Error('History mismatch')
+  msg.textContent='All seven commits link to the expected parent.'
+ }catch(e){msg.textContent='Parent history unconfirmed. '+e.message+'. Use Inspect seven commits for a manual check.'}
+ finally{parent33.disabled=false}
 }
