@@ -1,0 +1,40 @@
+name: Reproduce Encore results
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: encore
+          POSTGRES_PASSWORD: isolated-ci-only
+          POSTGRES_DB: encore_ci
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U encore -d encore_ci" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check two clients on a clean Postgres service
+        env:
+          ENCORE_DATABASE: disposable
+        run: |
+          npm install --no-audit --no-fund --ignore-scripts pg@8.23.1
+          node postgres.mjs
+          node -e "const rows=require('./postgres-results.json').records;for(const rule of ['seat','customer','receipt']){const subset=rows.filter(r=>r.rule===rule);console.log(rule,'wrong deletes',subset.filter(r=>r.removed==='R2').length,'valid deletes',subset.filter(r=>r.removed==='R1').length)}"
+      - name: Rebuild model and verify external labels against published predictions
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json -o data_full.json
+          curl -fsSL --retry 3 https://codeload.github.com/google-research-datasets/dstc8-schema-guided-dialogue/zip/e852981ae34990f4358979625854259302feaa78 -o sgd.zip
+          unzip -q -j sgd.zip '*/test/dialogues_*.json' -d test
+          python3 train.py data_full.json
+          python3 manifest.py data_full.json test cases.json subset.json
+          node evaluate.mjs cases.json
+          node audit33.mjs data_full.json cases.json
+          node policy-test.mjs
+          git diff --exit-code --stat -- predictions.csv

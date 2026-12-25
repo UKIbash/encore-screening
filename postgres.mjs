@@ -9,14 +9,18 @@ const dir=fs.mkdtempSync(path.resolve('scratch-'))
 const pass=randomBytes(22).toString('hex')
 const opts={host:'127.0.0.1',port:56339,user:'encore',database:'postgres',password:pass,connectionTimeoutMillis:6000}
 const run=(tool,args)=>exec(path.join(bin,tool+'.exe'),args,{windowsHide:true,timeout:120000,stdio:'ignore'})
+const hosted=process.env.GITHUB_ACTIONS==='true' && process.env.ENCORE_DATABASE==='disposable'
+if(hosted)Object.assign(opts,{port:5432,database:'encore_ci',password:'isolated-ci-only'})
 const a=new pg.Client(opts),b=new pg.Client(opts)
 let started=false
 try{
+if(!hosted){
 fs.writeFileSync(dir+'/pw',pass)
 run('initdb',['-D',dir+'/db','-U','encore','--encoding=UTF8','--locale=C','--pwfile='+dir+'/pw','-A','scram-sha-256'])
 fs.unlinkSync(dir+'/pw')
 run('pg_ctl',['-D',dir+'/db','-l',dir+'/server.log','-o','-h 127.0.0.1 -p 56339','-w','start'])
 started=true
+}
 await Promise.all([a.connect(),b.connect()])
 await a.query('create table booking (seat text primary key, owner_name text, receipt text unique)')
 await a.query("set statement_timeout='12s'")
@@ -50,7 +54,7 @@ for(let i=0;i<10;i++)for(const mode of ['committed','locked','control'])for(cons
  if(mode==='control')assert.equal(removed,'R1')
  records.push({i,mode,owner,rule,blocked,removed,remaining})
 }
-console.log(version,records.length,records.filter(r=>r.blocked).length,records.filter(r=>r.removed==='R2').length)
+console.log('Postgres, trials, verified waits, unauthorized deletions across all policies:',version,records.length,records.filter(r=>r.blocked).length,records.filter(r=>r.removed==='R2').length)
 fs.writeFileSync('postgres-results.json',JSON.stringify({version,records},null,2))
 }finally{
  await Promise.allSettled([a.end(),b.end()])
