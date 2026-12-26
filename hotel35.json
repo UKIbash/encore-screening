@@ -1,0 +1,89 @@
+{
+  "source": "https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv",
+  "sha256": "7c2ae42a7353905ea136e5c2287f17c92c5435826598bfbb8491c6f0c7b1fc06",
+  "records": 119390,
+  "eligible_cancellations": 42044,
+  "base_fields": [
+    "hotel",
+    "arrival",
+    "nights",
+    "reserved_room_type",
+    "adults",
+    "children",
+    "babies"
+  ],
+  "results": [
+    {
+      "fields": 7,
+      "added": null,
+      "matched_cancellations": 22415,
+      "within_1_day": 1373,
+      "within_7_days": 5815,
+      "distinct_stays": 15603,
+      "distinct_profiles": 4732,
+      "pairs": 119881
+    },
+    {
+      "fields": 8,
+      "added": "meal",
+      "matched_cancellations": 17906,
+      "within_1_day": 893,
+      "within_7_days": 4002,
+      "distinct_stays": 11243,
+      "distinct_profiles": 4355,
+      "pairs": 73792
+    },
+    {
+      "fields": 9,
+      "added": "customer_type",
+      "matched_cancellations": 15355,
+      "within_1_day": 760,
+      "within_7_days": 3183,
+      "distinct_stays": 8809,
+      "distinct_profiles": 4004,
+      "pairs": 46538
+    },
+    {
+      "fields": 10,
+      "added": "market_segment",
+      "matched_cancellations": 6849,
+      "within_1_day": 436,
+      "within_7_days": 1707,
+      "distinct_stays": 5736,
+      "distinct_profiles": 3048,
+      "pairs": 16621
+    },
+    {
+      "fields": 11,
+      "added": "distribution_channel",
+      "matched_cancellations": 6643,
+      "within_1_day": 430,
+      "within_7_days": 1678,
+      "distinct_stays": 5647,
+      "distinct_profiles": 3025,
+      "pairs": 15632
+    },
+    {
+      "fields": 12,
+      "added": "country",
+      "matched_cancellations": 1590,
+      "within_1_day": 181,
+      "within_7_days": 539,
+      "distinct_stays": 1143,
+      "distinct_profiles": 843,
+      "pairs": 2975
+    },
+    {
+      "fields": 13,
+      "added": "adr",
+      "matched_cancellations": 606,
+      "within_1_day": 100,
+      "within_7_days": 309,
+      "distinct_stays": 351,
+      "distinct_profiles": 218,
+      "pairs": 1686
+    }
+  ],
+  "sqlite_pair_and_gap_check": true,
+  "method": "Date booked = arrival minus lead time. Require a later booking ending in Check-Out, created strictly after the cancellation day and before arrival. Require positive nights and adults and known child and baby counts. Ignore NULL matches. Compare adr as CSV text. Day windows count distinct cancellations and overlap. Matching records cannot establish guest identity, rebooking, a delayed retry or actual customer harm."
+}

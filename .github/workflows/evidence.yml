@@ -37,4 +37,8 @@ jobs:
           node evaluate.mjs cases.json
           node audit33.mjs data_full.json cases.json
           node policy-test.mjs
+          node discover35-test.mjs
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv -o hotels.csv
+          python hotel35.py hotels.csv > reproduced.json
+          python -c "import json; assert json.load(open('hotel35.json')) == json.load(open('reproduced.json'))"
           git diff --exit-code --stat -- predictions.csv

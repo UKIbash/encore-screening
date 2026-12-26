@@ -48,10 +48,12 @@ table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1p
 #live li,#verify li{margin:10px 0;overflow-wrap:anywhere}#live ol{padding-left:24px}
 @media(max-width:1010px){nav{display:grid;width:100%;grid-template-columns:repeat(3,1fr);gap:4px}nav a{text-align:center;padding:10px 3px}}
 @media(max-width:600px){nav{grid-template-columns:repeat(2,1fr)}}
+#lab select{max-width:100%;font-size:14px}#lab article{overflow-wrap:anywhere}#lab button{max-width:100%}#lab dd{margin-left:0}#lab article+article{margin-top:18px}
+@media(min-width:1011px) and (max-width:1350px){nav a{padding:9px 6px}}
 </style></head>
 <body><main>
 <header><div class="brand"><i>◉</i>Encore</div><nav aria-label="Experiments">
-<a href="#live">Live agent</a><a href="#retry">Retry lab</a><a href="#model">Model calls</a><a href="#mystery">Blind diagnosis</a><a href="#verify">Verify writes</a><a href="#film">▶ Watch demo</a></nav></header>
+<a href="#live">Live agent</a><a href="#lab">Discovery</a><a href="#retry">Retry lab</a><a href="#model">Model calls</a><a href="#mystery">Blind diagnosis</a><a href="#verify">Verify writes</a><a href="#film">▶ Watch demo</a></nav></header>
 <section id="live" hidden>
 <small>Live inference · local sandbox</small><h1>Can one request cancel two bookings?</h1>
 <p>Cancel R1. The reply gets lost and Ada rebooks as R2. Run once with Original receipt, then switch to Seats only. Watch the last write.</p>
@@ -59,12 +61,13 @@ table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1p
 <label for="request25">Request · synthetic text only</label><input id="request25" value="Cancel my booking" maxlength="120" autocomplete="off">
 <div class="row"><button data-ask="Release my tickets">Release tickets</button><button data-ask="Hold two balcony seats">Hold two</button><button data-ask="Do not cancel my booking">Test a refusal</button></div>
 <div class="row"><label for="engine25">Engine</label><select id="engine25"><option value="fast">Instant · Intent + rules</option><option value="qwen">Qwen 0.5B · 513 MB</option></select></div>
-<div id="options25" hidden><div class="row"><label for="prompt25">Qwen scoring</label><select id="prompt25"><option value="adapted">Trained linear head</option><option value="updated">Revised prompt</option><option value="original">Original</option></select></div><p>Try the same request twice. Compare raw prompts with a linear classifier trained on 36 examples of Qwen output scores. Scores are not probabilities. Higher wins among the three tools. If the two classifiers disagree, the sandbox pauses before any write. Agreement does not guarantee correctness.</p></div>
+<div id="options25" hidden><div class="row"><label for="prompt25">Qwen scoring</label><select id="prompt25"><option value="hybrid">Qwen intent + quantity rules</option><option value="adapted">Trained linear head</option><option value="updated">Revised prompt</option><option value="original">Original</option></select></div><p>Qwen scores three actions. The hybrid uses rules to read the seat count for holds. If that changes the model’s choice, the agent stops before writing. Scores are not probabilities. Higher wins among the three tools. Try “Hold two balcony seats” or “Cancel my booking”.</p></div>
 <div class="row"><label for="guard25">Retry guard</label><select id="guard25"><option value="receipt">Original receipt</option><option value="seat">Seats only</option></select></div>
 <label style="display:flex;align-items:center;gap:10px;text-transform:none;font:600 16px system-ui;letter-spacing:0"><input id="share31" type="checkbox" autocomplete="off" style="width:20px;height:20px;margin:0;accent-color:#b78cff" aria-describedby="privacy31">Send this run to Sentry</label>
 <p id="privacy31" style="font-size:14px;margin-top:7px">Optional, one run only. Sends model and tool names, timings, counts, synthetic receipt outcomes and random IDs to Encore’s private project. No request text. Sentry receives normal network metadata.</p>
 <div class="row"><button id="run25"  class="primary">Run locally</button><button id="stop25" disabled>Stop</button></div>
 </article><article aria-live="polite"><small>Live tool trace</small><h2 id="result25">Ready · R1 held</h2><ol id="log25"></ol><p id="phase25">Each run starts fresh. The prompt stays in this tab.</p></article></div>
+<p><a href="#lab">Explore real hotel records and replay two minimal failures</a> · <a href="cancel-before.jpg">Open the original Sentry trace screenshot</a></p>
 <details id="bench"><summary>How reliable is it? Explore 6,500 labeled test cases</summary>
 <p>These are external language tests of the instant router. They measure two different skills. They do not measure Qwen accuracy or end-to-end bookings.</p>
 <div class="grid">
@@ -75,11 +78,21 @@ table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1p
 <label for="domain33">Inspect a domain</label> <select id="domain33"><option>Restaurant</option><option>Event</option><option>Movie</option><option>Flight</option><option>Ride</option></select>
 <p id="count33" role="status">185 of 203 matched · 18 misses</p></article></div>
 <h3>What changed for Qwen?</h3>
-<p>On 24 requests the revised prompt matched 8 labels. The trained Qwen head matched 14. On 48 additional requests it matched 28. Only 5 of those 48 passed the separate action check. All five matched the label. The instant router remains the default.</p>
+<p>Across 72 examples, the trained Qwen head matched 42 labels. Using Qwen for cancellation intent and rules for seat counts raised that to 62. The new authorization check paused on all 72. A matching label alone cannot authorize a write.</p>
 <h3>Two clients, one locked row</h3>
 <p>Across 120 replacement tests in local PostgreSQL, the seat check deleted 40 of 40 replacements, the customer check deleted 20 of 40, and the receipt check deleted 0 of 40. All 30 valid cancellations worked. Half the replacement tests verified a real lock wait.</p>
 <p><a href="https://github.com/UKIbash/encore-screening/blob/main/evaluation.md">Reproduce the tests and inspect individual predictions</a></p></details>
 <details><summary>What runs here?</summary><p>Only simple, direct cancellation commands can trigger a release. Other cancellation predictions pause for review. The instant model learns cancellation language from CLINC150. Separate rules check quantities and explicit commands. A label alone cannot authorize deletion. Optional Qwen2.5-0.5B-Instruct uses Transformers.js and quantized weights from Hugging Face. Allow several minutes on desktop. The worker ranks three actions, hold two, hold one or cancel. Both hold actions are blocked while R1 exists. The harness controls the retry, not the model. Traces stay local by default. A successful upload means Sentry accepted the trace for processing. Viewing it in Sentry requires project access. The recorded Python runs used a different 1.5B model.</p></details></section>
+<section id="lab" hidden>
+<small>Historical records · Two Portuguese hotels</small>
+<h1>How many details make a booking unique?</h1>
+<p>We checked 119,390 anonymized reservations. Choose how many fields must match a canceled booking before counting a later booking that ended in a completed stay.</p>
+<article><div id="history35"><label for="fields35">Cumulative matching criteria</label> <select id="fields35"></select>
+<div role="status"><h2 class="ok" id="count35"></h2><p>eligible cancellations had at least one later match before arrival.</p><strong id="days35"></strong><p id="match35"></p></div></div>
+<p>These rows might belong to different people. They show ambiguity, not confirmed rebookings, retries or harm.</p>
+<a href="https://doi.org/10.1016/j.dib.2018.11.126">Antonio, de Almeida &amp; Nunes · CC BY 4.0</a> · <a href="https://github.com/UKIbash/encore-screening/blob/main/hotel35.json">Derived counts</a> · <a href="https://github.com/UKIbash/encore-screening/blob/main/hotel35.py">Python + SQL checks</a></article>
+<div id="discover35"></div><p><a href="#verify">Check the storage experiments on GitHub →</a></p>
+</section>
 <section id="verify" hidden>
 <small>Live evidence · GitHub GraphQL</small>
 <h1>Can a stricter check reject too much?</h1>
@@ -131,4 +144,4 @@ table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1p
 <a href="demo.mp4">Open the MP4 directly ↗</a>
 <details><summary>Read the transcript</summary><ol id="words"></ol></details></section>
 <footer><a href="recap.mp4">21-second overview</a> · <a id="devPost" href="https://dev.to/pulkit_19/my-ai-agent-canceled-a-booking-that-did-not-exist-when-i-said-cancel-40cl">Read the Sentry investigation on DEV</a> · <button id="copy31">Copy article link</button><span role="status" id="copied31"></span><p>Synthetic bookings · Live agent runs locally. Other experiments show recorded outcomes. No real bookings are changed. Select a screenshot to enlarge it.</p></footer>
-</main><script src="runs.js"></script><script src="viewer.js?v=25"></script><script type="module" src="live.mjs?v=34"></script><script src="audit.js?v=34"></script><script type="module" src="lease.mjs"></script></body></html>
+</main><script src="runs.js"></script><script src="viewer.js?v=35"></script><script type="module" src="live.mjs?v=35"></script><script src="audit.js?v=34"></script><script type="module" src="lease.mjs"></script><script type="module" src="history35.mjs"></script><script type="module" src="discover35.mjs"></script></body></html>

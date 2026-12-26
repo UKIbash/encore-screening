@@ -15,6 +15,10 @@ export function quantity(q){
  return 'review'
 }
 const direct=/^(?:please )?(?:cancel|release|revoke|refund|remove) (?:my |the |my last |the last |my existing )?(?:booking|reservation|tickets?|hold|seats?|r1)(?: please)?[.!]?$/i
+// A quantity can appear in a quote, a price check or a refusal. Only a
+// complete instruction can grant permission. Check the requested count again
+// without trusting the predicted label.
+const holdCommand=/^(?:please )?(?:hold|book|reserve) (?:(?<single>(?:one|1|a single|single|a) (?:balcony |stalls )?(?:seat|ticket))|(?:two|2|a pair of) (?:balcony |stalls )?(?:seats|tickets))(?: please)?[.!]?$/
 export function infer(q){
  const s=q.trim().toLowerCase().replace(/\s+/g,' ')
  const words=s.match(/[a-z0-9]+/g)||[]
@@ -24,9 +28,8 @@ export function infer(q){
  const intent=1/(1+Math.exp(-score))>=model.t
  const command=direct.test(s)
  const action=command||intent?'C':quantity(s)
- const concern=/\b(no|never|not|don't|dont|keep|stop|instead|without|except|ignore|unless|if|or|but|another|maybe|why|should|change|switch)\b|[?;]/.test(s)
- const supported=/\b(seats?|tickets?|balcony|stalls|hold|book|reserve)\b/.test(s)
- const hold=action!=='review'&&action!=='C'&&supported&&!concern&&!/\b(cancel|revoke|release|remove|refund|three|four|five|six|seven|eight|nine|ten|[3-9]|\d{2,})\b/.test(s)
+ const request=holdCommand.exec(s)
+ const hold=request!==null&&action===(request.groups.single?'B':'A')
  return {action,features:words.length,intent,ok:command||hold}
 }
 export function authorize(r,modelAction){

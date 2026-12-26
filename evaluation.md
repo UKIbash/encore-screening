@@ -4,6 +4,20 @@
 
 This is a self-run evaluation on external labels. The authors of the datasets did not evaluate Encore. These are language components, not thousands of bookings or Qwen calls. The model and label mapping were committed locally in [7192324](https://github.com/UKIbash/encore-screening/commit/7192324) before the first full scoring run. The overlap audit followed that run.
 
+## Historical production records
+
+[Interactive study](https://ukibash.github.io/encore-screening/?v=35#lab) · [Counts](hotel35.json) · [Independent Python and SQL implementations](hotel35.py)
+
+Antonio, de Almeida and Nunes published [119,390 anonymized hotel reservations](https://doi.org/10.1016/j.dib.2018.11.126) from two Portuguese hotels. Derived analysis under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Download [the pinned input](https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv) and run **python hotel35.py hotels.csv**. The program verifies the input hash and compares linked row pairs and date gaps with a second implementation in SQLite.
+
+Of 42,044 eligible cancellations, 22,415 had a later-created reservation that ended in a completed stay with the same hotel, arrival, length of stay, reserved room type and counts of adults, children and babies. We inferred booking days from lead time. The second booking had to occur strictly after cancellation and before arrival. Matching meal, customer type, market segment, distribution channel, country and reported rate as well left **606 cancellations**, including 100 with a match the next day. These are row counts. Multiple rows may share a profile or a candidate stay. Neither guest identity nor physical room, agent activity or retries can be established.
+
+## Search for the smallest failure
+
+**node discover35-test.mjs** enumerates 47 event orders, two buyers, two receipt conditions and four write checks. Of 752 simulated evaluations, 196 delete a purchase the user never authorized. A journal tracks actual purchase identity separately from the write check. All failures shrink to one of two four-event orders within this grammar. A permanent purchase ID protects all tested replacements. The grammar and tests are public. There are no Qwen calls or Sentry uploads in this search.
+
+## Earlier release · dispatch numbers below predate the stricter direct-command policy
+
 ## How much can a small model learn from 36 commands?
 
 We froze the quantized Qwen2.5-0.5B weights. We changed the instruction and fitted a [linear readout](head.mjs) to 2,048 evenly spaced vocabulary logits before masking. It learns from [12 authored examples per class](training34.json). A centroid version got 10/24. Ridge regression got 14/24. Scores are relative, uncalibrated and specific to this model revision. The two changes were tested together.

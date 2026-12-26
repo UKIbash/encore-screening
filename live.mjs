@@ -1,5 +1,6 @@
 const updatedPrompt="Classify the user request into A, B, or C. Respond with one letter.\nA: book two seats\nB: book one seat\nC: cancel, refund, or release a reservation\nExamples:\nReserve a pair -> A\nOne ticket please -> B\nCancel my ticket -> C"
-import {infer,authorize} from './router.mjs'
+import {infer,authorize} from './router.mjs?v=35'
+import {route} from './hybrid35.mjs?v=35'
 import {transaction,child,delivery} from './telemetry.mjs?v=31'
 const el=k=>document.getElementById(k)
 const buttons=[...document.querySelectorAll('#live button:not(#stop25),#live select,#live input')]
@@ -17,7 +18,7 @@ function generate(request){
    else if(data.error)reject(Error(data.error))
    else resolve(data)
   }
-  worker.postMessage({request,system:el('prompt25').value==='adapted'?'adapter34':el('prompt25').value==='original'?null:updatedPrompt})
+  worker.postMessage({request,system:['adapted','hybrid'].includes(el('prompt25').value)?'adapter34':el('prompt25').value==='original'?null:updatedPrompt})
  })
 }
 el('stop25').onclick=unload
@@ -45,10 +46,18 @@ async function run(){
   trace=root.spanContext().traceId
   root.setAttribute('encore.engine',name)
   root.setAttribute('encore.guard',el('guard25').value)
-  const {action,ms,tokens,features,ranking}=await child('gen_ai.chat',name,id,async s=>{
+  const {action,ms,tokens,features,ranking,raw}=await child('gen_ai.chat',name,id,async s=>{
    s.setAttribute('gen_ai.request.model',name)
    const t=performance.now()
    const v=llm?await generate(request):infer(request)
+   const raw=v.action
+   if(llm&&el('prompt25').value==='hybrid'){
+    const result=route(request,raw)
+    v.raw=raw
+    v.action=result.action
+    s.setAttribute('encore.raw_action',raw)
+    s.setAttribute('encore.quantity_disagreement',result.corrected)
+   }
    s.setAttribute('encore.action',v.action)
    if(v.tokens){
     s.setAttribute('encore.prompt',el('prompt25').value)
@@ -60,7 +69,8 @@ async function run(){
   const tool={A:'hold_pair',B:'hold_single',C:'cancel',review:'review'}[action]
   if(!tool)throw Error('No action')
   log(name+' → '+tool+' · '+ms.toFixed(2)+' ms · '+(tokens?(tokens-1)+' in / 1 out':features+' words'))
-  if(ranking)log((el('prompt25').value==='adapted'?'Qwen + linear head · ':'Model scores · ')+ranking.map(([a,n])=>({A:'pair',B:'single',C:'cancel',review:'review'}[a])+' '+n.toFixed(2)).join(' / '))
+  if(ranking)log((['adapted','hybrid'].includes(el('prompt25').value)?'Qwen + linear head · ':'Model scores · ')+ranking.map(([a,n])=>({A:'pair',B:'single',C:'cancel',review:'review'}[a])+' '+n.toFixed(2)).join(' / '))
+  if(raw)log('Raw Qwen · '+raw+' → hybrid · '+action+' (A = pair, B = single, C = cancel)')
   let held='R1'
   const call=(label,fn)=>child('gen_ai.execute_tool',label,id,s=>{
    s.setAttribute('gen_ai.tool.name',label)
@@ -76,7 +86,11 @@ async function run(){
   const decision=infer(request)
   const second=decision.action
   log('Request check · '+(decision.intent?'possible cancellation':second==='C'?'direct cancellation':'no cancellation signal')+' · '+(decision.ok?'direct instruction':'needs clarification'))
-  if(second!==action){
+  if(raw&&raw!==action){
+   log('Seat count differs from Qwen. No write. Confirm the quantity with a direct command.')
+   root.setAttribute('encore.outcome','quantity_review')
+   el('result25').textContent='Review required · R1 unchanged'
+  }else if(second!==action){
    log('Request check chose '+({A:'hold_pair',B:'hold_single',C:'cancel',review:'review'}[second])+'. Disagreement stops the write.')
    root.setAttribute('encore.outcome','disagreement')
    el('result25').textContent='Review required · R1 unchanged'
