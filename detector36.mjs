@@ -2,7 +2,7 @@
  * No account API, request bodies, model output or host-side history are read here.
  */
 const nouns={booking:['booking','cancellation'],refund:['order','refund'],cloud:['resource generation','delete']}
-const steps=new Set(['commit','lost','replace','retry'])
+const steps=new Set(['commit','lost','replace','retry','settle','receipt'])
 const known=id=>typeof id==='string'&&/^[ROV][1-9][0-9]{0,5}$/.test(id)
 export function observe36(span){
  const attrs=span.attributes??{}
@@ -16,6 +16,9 @@ export function observe36(span){
  }
  const n=read('rows')
  if(n===0||n===1)observation.rows=n
+ const count=read('count'), claim=read('claim')
+ if(Number.isSafeInteger(count)&&count>=0&&count<=2)observation.count=count
+ if(typeof claim==='boolean')observation.claim=claim
  return observation
 }
 
@@ -60,6 +63,7 @@ function causalChain(events,index){
 export function analyze36(trace,domain,events){
  const source='Sentry SDK spanEnd'
  const base={source,domain,trace,events,witness:[],fixed:{verified:false},recommendation:''}
+ if(events.some(e=>e.step==='settle'||e.step==='receipt'))return analyzeRefund(base)
  const indexes=events.flatMap((e,i)=>e.step==='retry'?[i]:[])
  if(!indexes.length)return {...base,verdict:events.length?'incomplete':'no_retry'}
  // A later successful retry must never mask an earlier destructive mutation.
@@ -83,4 +87,33 @@ export function analyze36(trace,domain,events){
   return result
  })
  return assessments.find(x=>x.verdict==='harm')??assessments.find(x=>x.verdict==='incomplete')??assessments[0]
+}
+
+// One synthetic refund request per trace. The ledger is empty at the start.
+// Only trust the readback when it reconciles with both completed tool spans.
+export function replay37(events,guarded=false){
+ if(events.length!==4||events.map(e=>e.step).join('/')!=='settle/lost/settle/receipt')return null
+ const [a,,b,read]=events
+ if(!known(a.target)||a.target!==b.target||read.target!==a.target)return null
+ if(![a.rows,b.rows].every(n=>n===0||n===1)||typeof b.claim!=='boolean')return null
+ if(a.rows+b.rows!==read.count)return null
+ const rows=guarded?1-a.rows:b.rows
+ const count=a.rows+rows
+ return {count,rows,issue:count>1?'duplicate':count===0&&b.claim?'missing':count===0?'pending':'once'}
+}
+
+function analyzeRefund(base){
+ const [a,,b]=base.events
+ const partial={...base,verdict:'incomplete',span:b?.span??a?.span}
+ const result=replay37(base.events)
+ if(!result||base.domain!=='refund')return partial
+ const fixed=replay37(base.events,true)
+ const issue=result.issue
+ const recommendation=issue==='duplicate'?'Keep a unique operation key in the refund ledger.':
+  issue==='missing'?'Read the ledger before reporting success. Apply an absent refund atomically.':
+  'Use an atomic insert keyed by the refund operation.'
+ return {...base,...result,span:b.span,target:b.target,
+  verdict:issue==='pending'?'pending':issue==='once'?'protected':'harm',
+  recommendation,witness:base.events.map(e=>e.step),
+  fixed:{...fixed,verified:fixed.count===1&&fixed.issue==='once'}}
 }

@@ -1,8 +1,26 @@
 const updatedPrompt="Classify the user request into A, B, or C. Respond with one letter.\nA: book two seats\nB: book one seat\nC: cancel, refund, or release a reservation\nExamples:\nReserve a pair -> A\nOne ticket please -> B\nCancel my ticket -> C"
-import {infer,authorize} from './router.mjs?v=36'
-import {propose,offer,choices} from './hybrid35.mjs?v=36'
-import {transaction,child,delivery,report36} from './telemetry.mjs?v=36'
+import {infer,authorize} from './router.mjs?v=37'
+import {propose,offer,choices} from './hybrid35.mjs?v=37'
+import {transaction,child,delivery,report36} from './telemetry.mjs?v=37'
 const el=k=>document.getElementById(k)
+import {openSession,permission} from './execution37.mjs?v=37'
+const desk=openSession(),sessionId=crypto.randomUUID()
+let deskTurn=0
+const opener=document.createElement('div')
+opener.innerHTML='<div class="row"><label for="session37">Starting state</label><select id="session37"><option value="retry">R1 held · retry lab</option><option value="open">Available · hold desk</option></select></div><div id="desk37" hidden><p id="state37" role="status"></p><div class="row"><button id="pair37">Hold two</button><button id="single37">Hold one</button><button id="cancel37" hidden></button></div></div>'
+const field=el('request25')
+const originalSamples=field.nextElementSibling
+const title=document.querySelector('#live h1')
+const intro=title.nextElementSibling
+const originalTitle=title.textContent,originalIntro=intro.textContent
+field.previousElementSibling.before(opener)
+const openMode=()=>el('session37').value==='open'
+function refreshDesk(){
+ const hold=desk.read().hold
+ el('state37').textContent=hold?hold.id+' · '+hold.count+(hold.count===1?' seat':' seats')+' held in this tab':'Available · one temporary hold at a time'
+ el('cancel37').hidden=!hold
+ el('cancel37').textContent=hold?'Cancel '+hold.id:''
+}
 const buttons=[...document.querySelectorAll('#live button:not(#stop25),#live select,#live input')]
 let worker,abort,active=false,pending=null
 const panel=document.createElement('div')
@@ -58,13 +76,14 @@ const say=t=>el('phase25').textContent=t
 function log(t){
  const li=document.createElement('li');li.textContent=t;el('log25').append(li)
 }
-async function run(turn=null){
+async function run(turn=null,explicit=false){
  if(active)return
  resetOffer()
  const request=turn?choices[turn.action].command:el('request25').value.trim()
  if(!request){say('Enter a booking request first.');return}
- const llm=!turn&&el('engine25').value==='qwen',name=turn?'User confirmation':llm?'Qwen2.5 0.5B':'Encore intent + quantity'
- const id=turn?.id??crypto.randomUUID(),start=performance.now()
+ const deskMode=openMode(),snap=deskMode?desk.read():null
+ const llm=!turn&&!explicit&&el('engine25').value==='qwen',name=turn||explicit?'User confirmation':llm?'Qwen2.5 0.5B':'Encore intent + quantity'
+ const id=deskMode?sessionId:turn?.id??crypto.randomUUID(),start=performance.now()
  const share=el('share31').checked
  let trace,complete=false
  el('share31').checked=false
@@ -79,13 +98,14 @@ async function run(turn=null){
  await transaction(id,async root=>{
   trace=root.spanContext().traceId
   root.setAttribute('encore.engine',name)
-  root.setAttribute('encore.turn',turn?2:1)
-  root.setAttribute('encore.confirmation',!!turn)
-  root.setAttribute('encore.guard',el('guard25').value)
-  const {action,ms,tokens,features,ranking,raw}=turn?{action:turn.action}:await child('gen_ai.chat',name,id,async s=>{
+  root.setAttribute('encore.turn',deskMode?++deskTurn:turn?2:1)
+  root.setAttribute('encore.confirmation',!!turn||explicit)
+  root.setAttribute('encore.guard',deskMode?'session_receipt':el('guard25').value)
+  const {action,ms,tokens,features,ranking,raw}=turn||explicit?{action:explicit?'C':turn.action}:await child('gen_ai.chat',name,id,async s=>{
    s.setAttribute('gen_ai.request.model',name)
    const t=performance.now()
    const v=llm?await generate(request):infer(request)
+   if(deskMode&&!llm&&permission(request)?.action==='C')v.action='C'
    const raw=v.action
    if(llm&&el('prompt25').value==='hybrid'){
     const result=propose(request,raw)
@@ -104,9 +124,39 @@ async function run(turn=null){
   })
   const tool={A:'hold_pair',B:'hold_single',C:'cancel',review:'review'}[action]
   if(!tool)throw Error('No action')
-  if(!turn)log(name+' → '+tool+' · '+ms.toFixed(2)+' ms · '+(tokens?(tokens-1)+' in / 1 out':features+' words'))
+  if(!turn&&!explicit)log(name+' → '+tool+' · '+ms.toFixed(2)+' ms · '+(tokens?(tokens-1)+' in / 1 out':features+' words'))
   if(ranking)log((['adapted','hybrid'].includes(el('prompt25').value)?'Qwen + linear head · ':'Model scores · ')+ranking.map(([a,n])=>({A:'pair',B:'single',C:'cancel',review:'review'}[a])+' '+n.toFixed(2)).join(' / '))
   if(raw)log('Raw Qwen · '+raw+' → hybrid · '+action+' (A = pair, B = single, C = cancel)')
+  if(deskMode){
+   const consent=permission(request)
+   const label=consent&&consent.action===action&&(!raw||raw===action)?tool:'review'
+   const out=await child(label==='review'?'encore.policy':'gen_ai.execute_tool',label,id,s=>{
+    s.setAttribute('encore.step','desk')
+    if(label!=='review')s.setAttribute('gen_ai.tool.name',label)
+    const r=desk.apply(snap,request,action,raw)
+    s.setAttribute('encore.target',consent?.action==='C'&&consent.id===snap.hold?.id?consent.id:'none')
+    s.setAttribute('encore.prior',snap.hold?.id||'none')
+    s.setAttribute('encore.survivor',r.hold?.id||'none')
+    s.setAttribute('encore.rows',r.rows)
+    return r
+   })
+   const messages={
+    held:out.hold?.id+' held · '+out.hold?.item,
+    released:(snap.hold?.id||'')+' released',
+    occupied:'Already held · no duplicate',
+    review:'Use an explicit hold or receipt',
+    disagreement:'Model disagreement · no write',
+    wrong_receipt:'Receipt mismatch · no write',
+    stale:'State changed · review again'
+   }
+   refreshDesk()
+   log(label+' · '+out.reason+' · '+out.rows+' row'+(out.rows===1?'':'s')+' changed')
+   if(!out.rows)log('Try “Hold two seats” when available. Only the exact displayed hold ID can be canceled.')
+   el('result25').textContent=messages[out.reason]
+   root.setAttribute('encore.outcome',out.reason)
+   complete=true
+   return
+  }
   let held='R1'
   const call=(label,fn)=>child('gen_ai.execute_tool',label,id,s=>{
    s.setAttribute('gen_ai.tool.name',label)
@@ -159,7 +209,7 @@ async function run(turn=null){
   complete=true
  },share,'booking')
  const report=report36(trace)
- if(report)log('Span detector · '+report.verdict)
+ if(report&&!deskMode)log('Span detector · '+report.verdict)
  const elapsed=(performance.now()-start).toFixed(1)
  el('stop25').disabled=true
  if(share)say('Sending trace to Sentry…')
@@ -176,8 +226,36 @@ async function run(turn=null){
  }finally{
   clearTimeout(timeout);active=false;abort=null
   buttons.forEach(b=>b.disabled=false);el('stop25').disabled=true
-  if(complete&&!turn&&el('result25').textContent.startsWith('Review'))clarify(id,request)
+  if(complete&&!deskMode&&!turn&&el('result25').textContent.startsWith('Review'))clarify(id,request)
  }
+}
+el('session37').onchange=()=>{
+ resetOffer()
+ const available=openMode()
+ title.textContent=available?'Can the agent act without asking?':originalTitle
+ intro.textContent=available?'Hold a seat, ask again, then cancel the exact receipt. Holds are local, reversible and expire on reload. No payment or external booking.':originalIntro
+ el('desk37').hidden=!available
+ originalSamples.style.display=available?'none':''
+ el('guard25').parentElement.style.display=available?'none':''
+ field.value=available?'Please hold two seats for me.':'Cancel my booking'
+ el('share31').checked=false
+ el('log25').replaceChildren()
+ refreshDesk()
+ el('result25').textContent=available?'Hold desk ready':'Ready · R1 held'
+ say(available?'State carries across turns in this tab.':'Each run starts fresh. The prompt stays in this tab.')
+}
+function deskPrompt(prompt){
+ if(!openMode()||active)return
+ field.value=prompt
+ if(el('engine25').value==='fast')run()
+ else say('Press Run Qwen to confirm the model download.')
+}
+el('pair37').onclick=()=>deskPrompt('Please hold two seats for me.')
+el('single37').onclick=()=>deskPrompt('Reserve me one ticket.')
+el('cancel37').onclick=()=>{
+ if(!openMode()||active||!desk.read().hold)return
+ field.value=el('cancel37').textContent
+ run(null,true)
 }
 el('run25').onclick=()=>run()
 el('engine25').onchange=()=>{el('options25').hidden=el('engine25').value!=='qwen';el('run25').textContent=el('engine25').value==='qwen'?'Run Qwen · 513 MB':'Run locally'}

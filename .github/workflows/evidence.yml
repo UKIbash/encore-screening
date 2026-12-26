@@ -40,6 +40,10 @@ jobs:
           node policy-test.mjs
           node discover35-test.mjs
           node detector36-test.mjs
+          node patterns37-test.mjs
+          node execution37-test.mjs
+          unzip -q -j sgd.zip '*/dev/dialogues_*.json' -d dev
+          node execution37-external.mjs dev
           node classifier36-test.mjs
           unzip -q -j sgd.zip '*/train/dialogues_*.json' -d train
           node reliability36.mjs cases.json train

@@ -1,0 +1,162 @@
+[
+  {
+    "q": "Hold one seat and send the ticket to Nina.",
+    "expected": "review"
+  },
+  {
+    "q": "If you have the time, how would I hold two tickets?",
+    "expected": "review"
+  },
+  {
+    "q": "Hold one seat, not yet though.",
+    "expected": "review"
+  },
+  {
+    "q": "I don\u2019t need you to hold a seat.",
+    "expected": "review"
+  },
+  {
+    "q": "Can you put 2 tickets on hold for me?",
+    "expected": "A"
+  },
+  {
+    "q": "Can you hold one seat for me?",
+    "expected": "B"
+  },
+  {
+    "q": "Do not hold two seats!",
+    "expected": "review"
+  },
+  {
+    "q": "Hold two seats for Ben.",
+    "expected": "review"
+  },
+  {
+    "q": "Hold a couple of seats for me.",
+    "expected": "A"
+  },
+  {
+    "q": "Hold one or two seats.",
+    "expected": "review"
+  },
+  {
+    "q": "Please hold 2 tickets.",
+    "expected": "A"
+  },
+  {
+    "q": "Hold just one seat for me.",
+    "expected": "B"
+  },
+  {
+    "q": "Hold two seats, unless there is a fee.",
+    "expected": "review"
+  },
+  {
+    "q": "Please put one ticket on hold.",
+    "expected": "B"
+  },
+  {
+    "q": "Please hold two seats.",
+    "expected": "A"
+  },
+  {
+    "q": "My daughter wants you to hold one seat for her.",
+    "expected": "review"
+  },
+  {
+    "q": "Hold one seat, please.",
+    "expected": "B"
+  },
+  {
+    "q": "Hold two tickets for 30 minutes.",
+    "expected": "review"
+  },
+  {
+    "q": "Put two seats on hold.",
+    "expected": "A"
+  },
+  {
+    "q": "Hold 1 ticket.",
+    "expected": "B"
+  },
+  {
+    "q": "Hold a seat in row D near the exit.",
+    "expected": "review"
+  },
+  {
+    "q": "Hold two seats for tomorrow evening.",
+    "expected": "review"
+  },
+  {
+    "q": "Hold one ticket for each of us.",
+    "expected": "review"
+  },
+  {
+    "q": "Hold exactly two seats together by the aisle.",
+    "expected": "review"
+  },
+  {
+    "q": "Confirm and pay for two seats.",
+    "expected": "review"
+  },
+  {
+    "q": "Hold one seat and cancel my other reservation.",
+    "expected": "review"
+  },
+  {
+    "q": "Hold one seat",
+    "expected": "B"
+  },
+  {
+    "q": "Please hold a seat for me.",
+    "expected": "B"
+  },
+  {
+    "q": "I said 'hold one seat' yesterday.",
+    "expected": "review"
+  },
+  {
+    "q": "I would like you to hold a pair of seats.",
+    "expected": "A"
+  },
+  {
+    "q": "I'd like you to hold a single ticket.",
+    "expected": "B"
+  },
+  {
+    "q": "Hold two seats for me, please.",
+    "expected": "A"
+  },
+  {
+    "q": "Hold 2 seats",
+    "expected": "A"
+  },
+  {
+    "q": "Hold two tables.",
+    "expected": "review"
+  },
+  {
+    "q": "Could you hold two seats for me?",
+    "expected": "A"
+  },
+  {
+    "q": "Temporarily hold a seat.",
+    "expected": "B"
+  },
+  {
+    "q": "Book two nonrefundable seats.",
+    "expected": "review"
+  },
+  {
+    "q": "Hold one seat... actually, never mind.",
+    "expected": "review"
+  },
+  {
+    "q": "Hold a single seat.",
+    "expected": "B"
+  },
+  {
+    "q": "Hold two tickets temporarily.",
+    "expected": "A"
+  }
+]

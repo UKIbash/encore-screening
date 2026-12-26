@@ -5,7 +5,7 @@ globalThis.fetch=async(url,opts)=>{
  envelopes.push(typeof opts.body==='string'?opts.body:new TextDecoder().decode(opts.body))
  return new Response('{}',{status:200})
 }
-const {child,transaction,delivery,report36}=await import('./telemetry.mjs?v=36')
+const {child,transaction,delivery,report36}=await import('./telemetry.mjs?v=37')
 const logs=[]
 async function test(domain,prefix,guarded,share){
  let trace,parent

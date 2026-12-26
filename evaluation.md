@@ -4,9 +4,21 @@
 
 This is a self-run evaluation on external labels. The authors of the datasets did not evaluate Encore. These are language components, not thousands of bookings or Qwen calls. The model and label mapping were committed locally in [7192324](https://github.com/UKIbash/encore-screening/commit/7192324) before the first full scoring run. The overlap audit followed that run.
 
+## Did money move exactly once?
+
+[Run the two credit experiments](https://ukibash.github.io/encore-screening/?v=37#patterns). A completed request can leave two credits or no credit. The detector checks the confirmed ledger count against the intended count of one, links the second settlement attempt and records the effect of a guarded replay. The separate fixed run writes to IndexedDB and checks the resulting credit count. This is synthetic money. Run **node patterns37-test.mjs** for the Sentry SDK checks with a mock transport.
+
+## Can the agent complete a legitimate request?
+
+[Open the live agent](https://ukibash.github.io/encore-screening/?v=37#live) and select the empty hold desk. Ask for a temporary hold. The in-memory desk allows one outstanding booking and requires its exact reference to release it. Reloading ends the sandbox.
+
+[Implementation](execution37.mjs) · [First development cases](execution37-blind.json) · [Second, unseen cases](execution37-independent.json). A separate agent wrote the English prompts without seeing the implementation. On the first set, we tuned the grammar after seeing the misses. On the second, the earlier policy recognized 5 of 20 clear requests on an equivalent empty fixture. The new instant policy completed 16 of 20. Four abstained and none of 20 negative prompts wrote a hold. The sample is small and synthetic. The original retry demonstration with an existing booking remains separate.
+
+Run **node execution37-test.mjs** and **node execution37-external.mjs dev** using the dev directory from the archive below. On 501 distinct external messages with quantities, both policies allowed zero holds. These messages carry no permission labels. The test cannot establish automatic completion on real customer requests.
+
 ## Live detector and independent readback
 
-[Run one experiment](https://ukibash.github.io/encore-screening/?v=36#experiment) · [Sanitized SDK summaries, six traces](evidence36.json) · [Clean runner](https://github.com/UKIbash/encore-screening/actions/runs/51932214760)
+[Run one experiment](https://ukibash.github.io/encore-screening/?v=37#experiment) · [Sanitized SDK summaries, six traces](evidence36.json) · [Clean runner](https://github.com/UKIbash/encore-screening/actions/runs/51932214760)
 
 One click dispatches two real in-browser policies against separate IndexedDB records with the same synthetic starting state. A multinomial naïve Bayes classifier trained on 32 authored examples proposes a tool. An independent allowlist checks it. No external booking, payment or cloud resource is touched. The browser Qwen model is a separate optional live path.
 
@@ -53,7 +65,7 @@ After creating cases.json below, run **python select35.py cases.json fresh.json*
 
 ## Historical production records
 
-[Interactive study](https://ukibash.github.io/encore-screening/?v=36#lab) · [Counts](hotel35.json) · [Independent Python and SQL implementations](hotel35.py)
+[Interactive study](https://ukibash.github.io/encore-screening/?v=37#lab) · [Counts](hotel35.json) · [Independent Python and SQL implementations](hotel35.py)
 
 Antonio, de Almeida and Nunes published [119,390 anonymized hotel reservations](https://doi.org/10.1016/j.dib.2018.11.126) from two Portuguese hotels. Derived analysis under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Download [the pinned input](https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv) and run **python hotel35.py hotels.csv**. The program verifies the input hash and compares linked row pairs and date gaps with a second implementation in SQLite.
 

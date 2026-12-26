@@ -1,4 +1,4 @@
-import {transaction, child, delivery, report36} from './telemetry.mjs?v=36'
+import {transaction, child, delivery, report36} from './telemetry.mjs?v=37'
 import {classify, permitted} from './classifier36.mjs?v=36'
 import {infer, authorize} from './router.mjs?v=36'
 
@@ -109,6 +109,7 @@ root.innerHTML=`
  <ol class="journey36">${steps.map((text,i)=>`<li><b>0${i+1}</b>${text}</li>`).join('')}</ol>
  <div class="grid">${panel('before','01 / Original','Match by name')}${panel('after','02 / Fixed','Match by permanent ID')}</div>
  <div id="verdict36" role="status"></div>
+<p class="row"><a href="cancel-before.jpg">Original Qwen trace</a> · <a href="cancel-after.jpg">Guarded trace</a> · <a href="#patterns">Detect missing or duplicate credits</a></p>
  <p class="note36" id="scope36"></p>`
 const domain=pick('#domain36'),run=pick('#run36'),consent=pick('#share36'),verdict=pick('#verdict36')
 function reset(){
