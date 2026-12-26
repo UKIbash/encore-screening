@@ -1,0 +1,69 @@
+{
+  "branch": "encore-lease-013907a8ec",
+  "base": "9ee3e675f10c3967f3da976538f1755748a0079e",
+  "history": [
+    {
+      "label": "purchase 1",
+      "expected": "9ee3e675f10c3967f3da976538f1755748a0079e",
+      "before": "9ee3e675f10c3967f3da976538f1755748a0079e",
+      "after": "8c2a168af3fc7b1bb0355635c2f96af2ba0419af",
+      "error": "",
+      "file": "seat",
+      "value": "Ada R1"
+    },
+    {
+      "label": "cancel 1",
+      "expected": "8c2a168af3fc7b1bb0355635c2f96af2ba0419af",
+      "before": "8c2a168af3fc7b1bb0355635c2f96af2ba0419af",
+      "after": "f9a17f4ec4a18ea8310f742c7939812c8a1be596",
+      "error": "",
+      "file": "seat",
+      "value": "free"
+    },
+    {
+      "label": "purchase 2 with identical fields",
+      "expected": "f9a17f4ec4a18ea8310f742c7939812c8a1be596",
+      "before": "f9a17f4ec4a18ea8310f742c7939812c8a1be596",
+      "after": "adfa7b9a2613edf78e5cdf2863fd7dbae96c1192",
+      "error": "",
+      "file": "seat",
+      "value": "Ada R1"
+    },
+    {
+      "label": "stale cancellation",
+      "expected": "8c2a168af3fc7b1bb0355635c2f96af2ba0419af",
+      "before": "adfa7b9a2613edf78e5cdf2863fd7dbae96c1192",
+      "after": "adfa7b9a2613edf78e5cdf2863fd7dbae96c1192",
+      "error": "Expected branch to point to \"8c2a168af3fc7b1bb0355635c2f96af2ba0419af\" but it did not.  Pull and try again.",
+      "file": "seat",
+      "value": "free"
+    },
+    {
+      "label": "unrelated edit",
+      "expected": "adfa7b9a2613edf78e5cdf2863fd7dbae96c1192",
+      "before": "adfa7b9a2613edf78e5cdf2863fd7dbae96c1192",
+      "after": "d3b13f2944111a3f1929af41f7e77bdebc8b97ce",
+      "error": "",
+      "file": "notes",
+      "value": "new"
+    },
+    {
+      "label": "valid cancellation after unrelated edit",
+      "expected": "adfa7b9a2613edf78e5cdf2863fd7dbae96c1192",
+      "before": "d3b13f2944111a3f1929af41f7e77bdebc8b97ce",
+      "after": "d3b13f2944111a3f1929af41f7e77bdebc8b97ce",
+      "error": "Expected branch to point to \"adfa7b9a2613edf78e5cdf2863fd7dbae96c1192\" but it did not.  Pull and try again.",
+      "file": "seat",
+      "value": "free"
+    },
+    {
+      "label": "fresh confirmation",
+      "expected": "d3b13f2944111a3f1929af41f7e77bdebc8b97ce",
+      "before": "d3b13f2944111a3f1929af41f7e77bdebc8b97ce",
+      "after": "98e891dac71eb00465879d66a019c9cf86a43470",
+      "error": "",
+      "file": "seat",
+      "value": "free"
+    }
+  ]
+}

@@ -6,8 +6,9 @@ assert.equal(rows.length,24)
 const b=await chromium.launch({channel:'chrome'})
 try{
  const p=await b.newPage()
- await p.goto('https://ukibash.github.io/encore-screening/?v=33#live')
+ await p.goto('https://ukibash.github.io/encore-screening/?v=34#live')
  await p.selectOption('#engine25','qwen')
+ await p.selectOption('#prompt25','updated')
  for(const row of rows){
   assert.equal(await p.isChecked('#share31'),false)
   await p.fill('#request25',row.q)

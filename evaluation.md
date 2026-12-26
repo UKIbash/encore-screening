@@ -1,8 +1,28 @@
 # What Encore actually gets right
 
-[Try the browser demo](https://ukibash.github.io/encore-screening/?v=33#live) · [Inspect 6,500 predictions](predictions.csv) · [Read the investigation](https://dev.to/pulkit_19/my-ai-agent-canceled-a-booking-that-did-not-exist-when-i-said-cancel-40cl)
+[Try the browser demo](https://ukibash.github.io/encore-screening/?v=34#live) · [Inspect 6,500 predictions](predictions.csv) · [Read the investigation](https://dev.to/pulkit_19/my-ai-agent-canceled-a-booking-that-did-not-exist-when-i-said-cancel-40cl)
 
 This is a self-run evaluation on external labels. The authors of the datasets did not evaluate Encore. These are language components, not thousands of bookings or Qwen calls. The model and label mapping were committed locally in [7192324](https://github.com/UKIbash/encore-screening/commit/7192324) before the first full scoring run. The overlap audit followed that run.
+
+## How much can a small model learn from 36 commands?
+
+We froze the quantized Qwen2.5-0.5B weights. We changed the instruction and fitted a [linear readout](head.mjs) to 2,048 evenly spaced vocabulary logits before masking. It learns from [12 authored examples per class](training34.json). A centroid version got 10/24. Ridge regression got 14/24. Scores are relative, uncalibrated and specific to this model revision. The two changes were tested together.
+
+| Browser route | Labels correct | Policy would dispatch | Incorrect dispatch labels |
+|---|---:|---:|---:|
+| Earlier letter prompt | 8/24 | 5 | 0 |
+| New readout, same development set | 14/24 | 6 | 0 |
+| New readout, 48 additional cases | 28/48 | 5 | 0 |
+
+[See every decision](scores34.json). The extra cases use 16 unique messages per label, excluding earlier texts and training commands. They include domains outside the demo. We selected by ascending SHA-256 of v34 plus key within each class, up to 120 characters, from the same external manifest as before. These are exploratory results. During development we saw partial scores, so this is not a blind evaluation. The old prompt was only scored on the first 24. Agreement trades coverage for fewer mistakes. Quantity labels do not confer permission to book.
+
+Use the manifest below, then run **node extract34.mjs manifest.json subset.json** with Chrome and Playwright, followed by **node fit34.mjs** on a scratch copy. The [browser worker](worker34.mjs) runs locally. The 108 calls include training. Expect timing differences.
+
+## When does a stronger write check go too far?
+
+[Verify five snapshots](https://ukibash.github.io/encore-screening/?v=34#verify) · [Commit history](https://github.com/UKIbash/encore-screening/commits/encore-lease-013907a8ec/) · [Recorded results](lease.json) · [Harness](lease.py)
+
+We used GitHub's hosted createCommitOnBranch mutation with expectedHeadOid on an isolated branch. Two purchases had identical bytes with a release in between. A stale cancellation failed. A note in a different file then invalidated a legitimate cancellation. A freshly confirmed request succeeded. Public commits prove the changes. Only the saved client responses record the two rejections. This is one live storage experiment with synthetic bookings. It measures neither real customer harm nor incident frequency. The earlier file SHA trial and this branch check illustrate why a purchase needs its own permanent identity.
 
 ## Could this be a reservation cancellation?
 

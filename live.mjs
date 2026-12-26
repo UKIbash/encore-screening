@@ -9,7 +9,7 @@ function unload(){
 }
 function generate(request){
  return new Promise((resolve,reject)=>{
-  worker??=new Worker('worker25.mjs?v=26',{type:'module'})
+  worker??=new Worker('worker34.mjs?v=34',{type:'module'})
   abort=()=>reject(Error('Stopped'))
   worker.onerror=()=>reject(Error('Worker failed'))
   worker.onmessage=({data})=>{
@@ -17,7 +17,7 @@ function generate(request){
    else if(data.error)reject(Error(data.error))
    else resolve(data)
   }
-  worker.postMessage({request,system:el('prompt25').value==='original'?null:updatedPrompt})
+  worker.postMessage({request,system:el('prompt25').value==='adapted'?'adapter34':el('prompt25').value==='original'?null:updatedPrompt})
  })
 }
 el('stop25').onclick=unload
@@ -60,7 +60,7 @@ async function run(){
   const tool={A:'hold_pair',B:'hold_single',C:'cancel',review:'review'}[action]
   if(!tool)throw Error('No action')
   log(name+' → '+tool+' · '+ms.toFixed(2)+' ms · '+(tokens?(tokens-1)+' in / 1 out':features+' words'))
-  if(ranking)log('Model scores · '+ranking.map(([a,n])=>({A:'pair',B:'single',C:'cancel',review:'review'}[a])+' '+n.toFixed(2)).join(' / '))
+  if(ranking)log((el('prompt25').value==='adapted'?'Qwen + linear head · ':'Model scores · ')+ranking.map(([a,n])=>({A:'pair',B:'single',C:'cancel',review:'review'}[a])+' '+n.toFixed(2)).join(' / '))
   let held='R1'
   const call=(label,fn)=>child('gen_ai.execute_tool',label,id,s=>{
    s.setAttribute('gen_ai.tool.name',label)
