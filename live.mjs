@@ -1,13 +1,21 @@
 const updatedPrompt="Classify the user request into A, B, or C. Respond with one letter.\nA: book two seats\nB: book one seat\nC: cancel, refund, or release a reservation\nExamples:\nReserve a pair -> A\nOne ticket please -> B\nCancel my ticket -> C"
 import {infer,authorize} from './router.mjs?v=37'
 import {propose,offer,choices} from './hybrid35.mjs?v=37'
-import {transaction,child,delivery,report36} from './telemetry.mjs?v=37'
+import {transaction,child,delivery,report36} from './telemetry.mjs?v=38'
 const el=k=>document.getElementById(k)
-import {openSession,permission} from './execution37.mjs?v=37'
+import {openSession,permission} from './execution37.mjs?v=38'
 const desk=openSession(),sessionId=crypto.randomUUID()
-let deskTurn=0
+let deskTurn=0,previousReceipt=null
+const preview=id=>id.slice(0,10)
+// Retain only the last canceled synthetic receipt for a deliberate replay after reload.
+// A stored value never authorizes a cancellation. It must still match the active hold.
+const previousKey='encore.lastCanceled.v38'
+try{
+ const saved=sessionStorage.getItem(previousKey)
+ if(saved&&permission('Cancel '+saved)?.id===saved)previousReceipt=saved
+}catch{/* In-memory replay still works when session storage is unavailable. */}
 const opener=document.createElement('div')
-opener.innerHTML='<div class="row"><label for="session37">Starting state</label><select id="session37"><option value="retry">R1 held · retry lab</option><option value="open">Available · hold desk</option></select></div><div id="desk37" hidden><p id="state37" role="status"></p><div class="row"><button id="pair37">Hold two</button><button id="single37">Hold one</button><button id="cancel37" hidden></button></div></div>'
+opener.innerHTML='<div class="row"><label for="session37">Starting state</label><select id="session37"><option value="retry">R1 held · retry lab</option><option value="open">Available · hold desk</option></select></div><div id="desk37" hidden><p id="state37" role="status"></p><div class="row"><button id="pair37">Hold two</button><button id="single37">Hold one</button><button id="cancel37" hidden></button><button id="retry37" hidden></button></div><details id="receipt37" hidden><summary>Full hold receipt</summary><code style="overflow-wrap:anywhere;white-space:normal"></code><button id="copy37">Copy receipt ID</button><span id="copied37" role="status"></span></details></div>'
 const field=el('request25')
 const originalSamples=field.nextElementSibling
 const title=document.querySelector('#live h1')
@@ -17,9 +25,14 @@ field.previousElementSibling.before(opener)
 const openMode=()=>el('session37').value==='open'
 function refreshDesk(){
  const hold=desk.read().hold
- el('state37').textContent=hold?hold.id+' · '+hold.count+(hold.count===1?' seat':' seats')+' held in this tab':'Available · one temporary hold at a time'
+ el('state37').textContent=hold?preview(hold.id)+' · '+hold.count+(hold.count===1?' seat':' seats')+' held in this tab':'Available · one temporary hold at a time'
  el('cancel37').hidden=!hold
- el('cancel37').textContent=hold?'Cancel '+hold.id:''
+ el('cancel37').textContent=hold?'Cancel '+preview(hold.id):''
+ el('receipt37').hidden=!hold
+ el('receipt37').querySelector('code').textContent=hold?hold.id:''
+ el('copied37').textContent=''
+ el('retry37').hidden=!hold||!previousReceipt
+ el('retry37').textContent=previousReceipt?'Retry old '+preview(previousReceipt):''
 }
 const buttons=[...document.querySelectorAll('#live button:not(#stop25),#live select,#live input')]
 let worker,abort,active=false,pending=null
@@ -141,17 +154,21 @@ async function run(turn=null,explicit=false){
     return r
    })
    const messages={
-    held:out.hold?.id+' held · '+out.hold?.item,
-    released:(snap.hold?.id||'')+' released',
+    held:out.hold?preview(out.hold.id)+' held · '+out.hold.item:'',
+    released:snap.hold?preview(snap.hold.id)+' released':'',
     occupied:'Already held · no duplicate',
     review:'Use an explicit hold or receipt',
     disagreement:'Model disagreement · no write',
     wrong_receipt:'Receipt mismatch · no write',
     stale:'State changed · review again'
    }
+   if(out.reason==='released'){
+    previousReceipt=snap.hold.id
+    try{sessionStorage.setItem(previousKey,previousReceipt)}catch{/* optional */}
+   }
    refreshDesk()
    log(label+' · '+out.reason+' · '+out.rows+' row'+(out.rows===1?'':'s')+' changed')
-   if(!out.rows)log('Try “Hold two seats” when available. Only the exact displayed hold ID can be canceled.')
+   if(!out.rows)log(out.hold?'Your hold is unchanged. Use its Cancel button or the full receipt.':'No active hold. Try “Hold two seats”.')
    el('result25').textContent=messages[out.reason]
    root.setAttribute('encore.outcome',out.reason)
    complete=true
@@ -233,7 +250,7 @@ el('session37').onchange=()=>{
  resetOffer()
  const available=openMode()
  title.textContent=available?'Can the agent act without asking?':originalTitle
- intro.textContent=available?'Hold a seat, ask again, then cancel the exact receipt. Holds are local, reversible and expire on reload. No payment or external booking.':originalIntro
+ intro.textContent=available?'Hold two, cancel, then hold one. Retry the old cancellation. Buttons use the full receipt behind each short label. Holds expire on reload. This tab remembers only the last canceled ID for replay. No payment or external booking.':originalIntro
  el('desk37').hidden=!available
  originalSamples.style.display=available?'none':''
  el('guard25').parentElement.style.display=available?'none':''
@@ -252,9 +269,22 @@ function deskPrompt(prompt){
 }
 el('pair37').onclick=()=>deskPrompt('Please hold two seats for me.')
 el('single37').onclick=()=>deskPrompt('Reserve me one ticket.')
+el('copy37').onclick=async()=>{
+ const receipt=desk.read().hold?.id
+ if(!openMode()||active||!receipt)return
+ let message=' ID copied'
+ try{await navigator.clipboard.writeText(receipt)}
+ catch{message=' Select the full ID to copy it manually.'}
+ if(receipt===desk.read().hold?.id)el('copied37').textContent=message
+}
 el('cancel37').onclick=()=>{
  if(!openMode()||active||!desk.read().hold)return
- field.value=el('cancel37').textContent
+ field.value='Cancel '+desk.read().hold.id
+ run(null,true)
+}
+el('retry37').onclick=()=>{
+ if(!openMode()||active||!previousReceipt||!desk.read().hold)return
+ field.value='Cancel '+previousReceipt
  run(null,true)
 }
 el('run25').onclick=()=>run()

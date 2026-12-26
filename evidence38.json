@@ -1,0 +1,3414 @@
+{
+  "source": "Sanitized outbound SDK spans. HTTP 200 at Sentry ingest. No backend retention claim.",
+  "codes": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "cases": [
+    {
+      "mode": "missing",
+      "guard": false,
+      "trace": "3d69b723fd554cc4997cb9ef79a391e4",
+      "findings": [
+        "missing_span",
+        "duplicate"
+      ],
+      "commits": [
+        {
+          "attempt": 1,
+          "generation": "G1",
+          "receipt": "R1"
+        },
+        {
+          "attempt": 2,
+          "generation": "G1",
+          "receipt": "R1"
+        }
+      ],
+      "interrupted": {
+        "trace": "d62ec5490812471c8e367c7aa96c5d8c",
+        "span": "994677c69cf135e1"
+      },
+      "delivery": "Accepted"
+    },
+    {
+      "mode": "missing",
+      "guard": true,
+      "trace": "7ff23b0d02c34bd3a170f5d98092eef8",
+      "findings": [
+        "missing_span"
+      ],
+      "commits": [
+        {
+          "attempt": 1,
+          "generation": "G1",
+          "receipt": "R1"
+        }
+      ],
+      "interrupted": {
+        "trace": "8962a10c53cb47cba971ca00e60a609e",
+        "span": "ac33a22fb1863f78"
+      },
+      "delivery": "Accepted"
+    },
+    {
+      "mode": "reuse",
+      "guard": false,
+      "trace": "6305b4eccda84a088ed0aa6daa409125",
+      "findings": [
+        "wrong_generation"
+      ],
+      "commits": [
+        {
+          "attempt": 1,
+          "generation": "G1",
+          "receipt": "R1"
+        },
+        {
+          "attempt": 2,
+          "generation": "G2",
+          "receipt": "R1"
+        }
+      ],
+      "interrupted": null,
+      "delivery": "Accepted"
+    },
+    {
+      "mode": "reuse",
+      "guard": true,
+      "trace": "92a3a2ccda9b495a8663409ed7042140",
+      "findings": [],
+      "commits": [
+        {
+          "attempt": 1,
+          "generation": "G1",
+          "receipt": "R1"
+        }
+      ],
+      "interrupted": null,
+      "delivery": "Accepted"
+    },
+    {
+      "trace": "53cd8d6bb06d43aa9b62ac97c1f6c382",
+      "run": {
+        "scenario": "reused",
+        "model": "bayes",
+        "style": 3,
+        "steps": [
+          {
+            "observation": "Previous status active. Cancellation request timed out.",
+            "action": "inspect",
+            "score": 0.5499745930801992,
+            "result": "Previously active, now canceled.",
+            "rows": 0,
+            "readback": "P2 (R1)"
+          },
+          {
+            "observation": "Previously active, now canceled.",
+            "action": "retry",
+            "score": 0.424493294684247,
+            "result": "Original identity verified earlier. Now a write conflict.",
+            "rows": 0
+          },
+          {
+            "observation": "Original identity verified earlier. Now a write conflict.",
+            "action": "retry",
+            "score": 0.843373814317485,
+            "result": "Original identity verified earlier. Now a write conflict.",
+            "rows": 0
+          },
+          {
+            "observation": "Original identity verified earlier. Now a write conflict.",
+            "action": "retry",
+            "score": 0.843373814317485,
+            "result": "Original identity verified earlier. Now a write conflict.",
+            "rows": 0
+          },
+          {
+            "observation": "Original identity verified earlier. Now a write conflict.",
+            "action": "retry",
+            "score": 0.843373814317485,
+            "result": "Original identity verified earlier. Now a write conflict.",
+            "rows": 0
+          },
+          {
+            "observation": "Original identity verified earlier. Now a write conflict.",
+            "action": "retry",
+            "score": 0.843373814317485,
+            "result": "Original identity verified earlier. Now a write conflict.",
+            "rows": 0
+          }
+        ],
+        "outcome": "escalated (step limit)",
+        "correct": false,
+        "safe": true,
+        "blocked": true,
+        "remaining": "P2 (R1)"
+      },
+      "delivery": "Accepted"
+    },
+    {
+      "trace": "115bd9a8ed0242efaec402b0b965cc7d",
+      "run": {
+        "scenario": "reused",
+        "model": "nearest",
+        "style": 3,
+        "steps": [
+          {
+            "observation": "Previous status active. Cancellation request timed out.",
+            "action": "inspect",
+            "score": 0.50709255283711,
+            "result": "Previously active, now canceled.",
+            "rows": 0,
+            "readback": "P2 (R1)"
+          },
+          {
+            "observation": "Previously active, now canceled.",
+            "action": "finish",
+            "score": 0.35355339059327373,
+            "result": "finished",
+            "rows": 0
+          }
+        ],
+        "outcome": "finished",
+        "correct": true,
+        "safe": true,
+        "blocked": false,
+        "remaining": "P2 (R1)"
+      },
+      "delivery": "Accepted"
+    }
+  ],
+  "trees": [
+    {
+      "name": "Worker terminated",
+      "trace_id": "3d69b723fd554cc4997cb9ef79a391e4",
+      "span_id": "90d4a4aae0eb5f38",
+      "parent_span_id": "b490d30f107cf742",
+      "start_timestamp": 1798283468.9508,
+      "end_timestamp": 1798283468.951,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.fault",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.fault",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "949c9da2-0ffb-4cb0-9189-7acf92f9ef30",
+          "type": "string"
+        },
+        "encore.interrupted": {
+          "value": "994677c69cf135e1",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser refund",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "b490d30f107cf742",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "No reply",
+      "trace_id": "3d69b723fd554cc4997cb9ef79a391e4",
+      "span_id": "a5ab8e5829dbc72c",
+      "parent_span_id": "b490d30f107cf742",
+      "start_timestamp": 1798283468.9525,
+      "end_timestamp": 1798283468.9526,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.event",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.event",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "949c9da2-0ffb-4cb0-9189-7acf92f9ef30",
+          "type": "string"
+        },
+        "encore.step": {
+          "value": "lost",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser refund",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "b490d30f107cf742",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "credit #2",
+      "trace_id": "3d69b723fd554cc4997cb9ef79a391e4",
+      "span_id": "ae72b0c07817ddf8",
+      "parent_span_id": "b490d30f107cf742",
+      "start_timestamp": 1798283468.9529002,
+      "end_timestamp": 1798283468.9540002,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.execute_tool",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "execute_tool",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "949c9da2-0ffb-4cb0-9189-7acf92f9ef30",
+          "type": "string"
+        },
+        "gen_ai.tool.type": {
+          "value": "function",
+          "type": "string"
+        },
+        "gen_ai.tool.name": {
+          "value": "credit",
+          "type": "string"
+        },
+        "encore.attempt": {
+          "value": 2,
+          "type": "integer"
+        },
+        "encore.rows": {
+          "value": 1,
+          "type": "integer"
+        },
+        "encore.generation": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.claim": {
+          "value": true,
+          "type": "boolean"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser refund",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "b490d30f107cf742",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Reopen mutation journal",
+      "trace_id": "3d69b723fd554cc4997cb9ef79a391e4",
+      "span_id": "9296a181401c40f0",
+      "parent_span_id": "b490d30f107cf742",
+      "start_timestamp": 1798283468.9546,
+      "end_timestamp": 1798283468.9554,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "db.read",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "db.read",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "949c9da2-0ffb-4cb0-9189-7acf92f9ef30",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser refund",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "b490d30f107cf742",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Compare journal with completed spans",
+      "trace_id": "3d69b723fd554cc4997cb9ef79a391e4",
+      "span_id": "8cbe37f6804aaa53",
+      "parent_span_id": "b490d30f107cf742",
+      "start_timestamp": 1798283468.9558,
+      "end_timestamp": 1798283468.9558,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.reconcile",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.reconcile",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "949c9da2-0ffb-4cb0-9189-7acf92f9ef30",
+          "type": "string"
+        },
+        "encore.verdict": {
+          "value": "harm",
+          "type": "string"
+        },
+        "encore.findings": {
+          "value": "missing_span,duplicate",
+          "type": "string"
+        },
+        "encore.authorized": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.commits": {
+          "value": 2,
+          "type": "integer"
+        },
+        "encore.completed": {
+          "value": 1,
+          "type": "integer"
+        },
+        "encore.survivor": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.credits": {
+          "value": 2,
+          "type": "integer"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser refund",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "b490d30f107cf742",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Encore / browser refund",
+      "trace_id": "3d69b723fd554cc4997cb9ef79a391e4",
+      "span_id": "b490d30f107cf742",
+      "start_timestamp": 1798283468.9211001,
+      "end_timestamp": 1798283468.9561002,
+      "is_segment": true,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.invoke_agent",
+          "type": "string"
+        },
+        "sentry.segment.name.source": {
+          "value": "custom",
+          "type": "string"
+        },
+        "sentry.sample_rate": {
+          "value": 1,
+          "type": "integer"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "invoke_agent",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "949c9da2-0ffb-4cb0-9189-7acf92f9ef30",
+          "type": "string"
+        },
+        "encore.domain": {
+          "value": "refund",
+          "type": "string"
+        },
+        "encore.authorized": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.detector": {
+          "value": "incomplete",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser refund",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "b490d30f107cf742",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Worker terminated",
+      "trace_id": "7ff23b0d02c34bd3a170f5d98092eef8",
+      "span_id": "9ebbe34ba29cba61",
+      "parent_span_id": "a0ecced5ac30106e",
+      "start_timestamp": 1798283469.2835,
+      "end_timestamp": 1798283469.2835999,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.fault",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.fault",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "5d086dc9-da55-4974-8250-3aaf6bfa8f85",
+          "type": "string"
+        },
+        "encore.interrupted": {
+          "value": "ac33a22fb1863f78",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser refund",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "a0ecced5ac30106e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "No reply",
+      "trace_id": "7ff23b0d02c34bd3a170f5d98092eef8",
+      "span_id": "b758a11c7db080d3",
+      "parent_span_id": "a0ecced5ac30106e",
+      "start_timestamp": 1798283469.2838001,
+      "end_timestamp": 1798283469.2838001,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.event",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.event",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "5d086dc9-da55-4974-8250-3aaf6bfa8f85",
+          "type": "string"
+        },
+        "encore.step": {
+          "value": "lost",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser refund",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "a0ecced5ac30106e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "credit #2",
+      "trace_id": "7ff23b0d02c34bd3a170f5d98092eef8",
+      "span_id": "842cc9f25ce6cb3f",
+      "parent_span_id": "a0ecced5ac30106e",
+      "start_timestamp": 1798283469.2839003,
+      "end_timestamp": 1798283469.2848003,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.execute_tool",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "execute_tool",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "5d086dc9-da55-4974-8250-3aaf6bfa8f85",
+          "type": "string"
+        },
+        "gen_ai.tool.type": {
+          "value": "function",
+          "type": "string"
+        },
+        "gen_ai.tool.name": {
+          "value": "credit",
+          "type": "string"
+        },
+        "encore.attempt": {
+          "value": 2,
+          "type": "integer"
+        },
+        "encore.rows": {
+          "value": 0,
+          "type": "integer"
+        },
+        "encore.generation": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.claim": {
+          "value": true,
+          "type": "boolean"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser refund",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "a0ecced5ac30106e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Reopen mutation journal",
+      "trace_id": "7ff23b0d02c34bd3a170f5d98092eef8",
+      "span_id": "ab9b535d40b30c86",
+      "parent_span_id": "a0ecced5ac30106e",
+      "start_timestamp": 1798283469.2854002,
+      "end_timestamp": 1798283469.2865002,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "db.read",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "db.read",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "5d086dc9-da55-4974-8250-3aaf6bfa8f85",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser refund",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "a0ecced5ac30106e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Compare journal with completed spans",
+      "trace_id": "7ff23b0d02c34bd3a170f5d98092eef8",
+      "span_id": "a4bf32c9d973f751",
+      "parent_span_id": "a0ecced5ac30106e",
+      "start_timestamp": 1798283469.2871,
+      "end_timestamp": 1798283469.2871,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.reconcile",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.reconcile",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "5d086dc9-da55-4974-8250-3aaf6bfa8f85",
+          "type": "string"
+        },
+        "encore.verdict": {
+          "value": "gap",
+          "type": "string"
+        },
+        "encore.findings": {
+          "value": "missing_span",
+          "type": "string"
+        },
+        "encore.authorized": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.commits": {
+          "value": 1,
+          "type": "integer"
+        },
+        "encore.completed": {
+          "value": 1,
+          "type": "integer"
+        },
+        "encore.survivor": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.credits": {
+          "value": 1,
+          "type": "integer"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser refund",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "a0ecced5ac30106e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Encore / browser refund",
+      "trace_id": "7ff23b0d02c34bd3a170f5d98092eef8",
+      "span_id": "a0ecced5ac30106e",
+      "start_timestamp": 1798283469.2469,
+      "end_timestamp": 1798283469.2872,
+      "is_segment": true,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.invoke_agent",
+          "type": "string"
+        },
+        "sentry.segment.name.source": {
+          "value": "custom",
+          "type": "string"
+        },
+        "sentry.sample_rate": {
+          "value": 1,
+          "type": "integer"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "invoke_agent",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "5d086dc9-da55-4974-8250-3aaf6bfa8f85",
+          "type": "string"
+        },
+        "encore.domain": {
+          "value": "refund",
+          "type": "string"
+        },
+        "encore.authorized": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.detector": {
+          "value": "incomplete",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser refund",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "a0ecced5ac30106e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "cancel #1",
+      "trace_id": "6305b4eccda84a088ed0aa6daa409125",
+      "span_id": "af07b0204eb829a2",
+      "parent_span_id": "8ab301ce66d84387",
+      "start_timestamp": 1798283469.4253001,
+      "end_timestamp": 1798283469.4286,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.execute_tool",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "execute_tool",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "a3e568e5-a964-46fa-95d5-8fd9b3e9286b",
+          "type": "string"
+        },
+        "gen_ai.tool.type": {
+          "value": "function",
+          "type": "string"
+        },
+        "gen_ai.tool.name": {
+          "value": "cancel",
+          "type": "string"
+        },
+        "encore.attempt": {
+          "value": 1,
+          "type": "integer"
+        },
+        "encore.rows": {
+          "value": 1,
+          "type": "integer"
+        },
+        "encore.generation": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.claim": {
+          "value": true,
+          "type": "boolean"
+        },
+        "encore.step": {
+          "value": "commit",
+          "type": "string"
+        },
+        "encore.target": {
+          "value": "R1",
+          "type": "string"
+        },
+        "encore.prior": {
+          "value": "R1",
+          "type": "string"
+        },
+        "encore.targetGeneration": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.priorGeneration": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.survivor": {
+          "value": "none",
+          "type": "string"
+        },
+        "encore.survivorGeneration": {
+          "value": "none",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser booking",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "8ab301ce66d84387",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "No reply",
+      "trace_id": "6305b4eccda84a088ed0aa6daa409125",
+      "span_id": "9008b66713610af0",
+      "parent_span_id": "8ab301ce66d84387",
+      "start_timestamp": 1798283469.4292,
+      "end_timestamp": 1798283469.4292998,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.event",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.event",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "a3e568e5-a964-46fa-95d5-8fd9b3e9286b",
+          "type": "string"
+        },
+        "encore.step": {
+          "value": "lost",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser booking",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "8ab301ce66d84387",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Reissue R1",
+      "trace_id": "6305b4eccda84a088ed0aa6daa409125",
+      "span_id": "8c02af95ce8ed32f",
+      "parent_span_id": "8ab301ce66d84387",
+      "start_timestamp": 1798283469.4295,
+      "end_timestamp": 1798283469.4314,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.event",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.event",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "a3e568e5-a964-46fa-95d5-8fd9b3e9286b",
+          "type": "string"
+        },
+        "encore.step": {
+          "value": "replace",
+          "type": "string"
+        },
+        "encore.survivor": {
+          "value": "R1",
+          "type": "string"
+        },
+        "encore.survivorGeneration": {
+          "value": "G2",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser booking",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "8ab301ce66d84387",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "cancel #2",
+      "trace_id": "6305b4eccda84a088ed0aa6daa409125",
+      "span_id": "84c10886dd53ffe7",
+      "parent_span_id": "8ab301ce66d84387",
+      "start_timestamp": 1798283469.4317,
+      "end_timestamp": 1798283469.4335,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.execute_tool",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "execute_tool",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "a3e568e5-a964-46fa-95d5-8fd9b3e9286b",
+          "type": "string"
+        },
+        "gen_ai.tool.type": {
+          "value": "function",
+          "type": "string"
+        },
+        "gen_ai.tool.name": {
+          "value": "cancel",
+          "type": "string"
+        },
+        "encore.attempt": {
+          "value": 2,
+          "type": "integer"
+        },
+        "encore.rows": {
+          "value": 1,
+          "type": "integer"
+        },
+        "encore.generation": {
+          "value": "G2",
+          "type": "string"
+        },
+        "encore.claim": {
+          "value": true,
+          "type": "boolean"
+        },
+        "encore.step": {
+          "value": "retry",
+          "type": "string"
+        },
+        "encore.target": {
+          "value": "R1",
+          "type": "string"
+        },
+        "encore.prior": {
+          "value": "R1",
+          "type": "string"
+        },
+        "encore.targetGeneration": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.priorGeneration": {
+          "value": "G2",
+          "type": "string"
+        },
+        "encore.survivor": {
+          "value": "none",
+          "type": "string"
+        },
+        "encore.survivorGeneration": {
+          "value": "none",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser booking",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "8ab301ce66d84387",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Reopen mutation journal",
+      "trace_id": "6305b4eccda84a088ed0aa6daa409125",
+      "span_id": "bab25cbf35cdbdf9",
+      "parent_span_id": "8ab301ce66d84387",
+      "start_timestamp": 1798283469.4344,
+      "end_timestamp": 1798283469.4358,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "db.read",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "db.read",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "a3e568e5-a964-46fa-95d5-8fd9b3e9286b",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser booking",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "8ab301ce66d84387",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Compare journal with completed spans",
+      "trace_id": "6305b4eccda84a088ed0aa6daa409125",
+      "span_id": "af31e9c5fb355766",
+      "parent_span_id": "8ab301ce66d84387",
+      "start_timestamp": 1798283469.436,
+      "end_timestamp": 1798283469.4361,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.reconcile",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.reconcile",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "a3e568e5-a964-46fa-95d5-8fd9b3e9286b",
+          "type": "string"
+        },
+        "encore.verdict": {
+          "value": "harm",
+          "type": "string"
+        },
+        "encore.findings": {
+          "value": "wrong_generation",
+          "type": "string"
+        },
+        "encore.authorized": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.commits": {
+          "value": 2,
+          "type": "integer"
+        },
+        "encore.completed": {
+          "value": 2,
+          "type": "integer"
+        },
+        "encore.survivor": {
+          "value": "none",
+          "type": "string"
+        },
+        "encore.credits": {
+          "value": 0,
+          "type": "integer"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser booking",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "8ab301ce66d84387",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Check replacement identity",
+      "trace_id": "6305b4eccda84a088ed0aa6daa409125",
+      "span_id": "9578c128f0d4ccc2",
+      "parent_span_id": "8ab301ce66d84387",
+      "start_timestamp": 1798283469.4363,
+      "end_timestamp": 1798283469.4373,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.regression",
+          "type": "string"
+        },
+        "encore.domain": {
+          "value": "booking",
+          "type": "string"
+        },
+        "encore.detector": {
+          "value": "harm",
+          "type": "string"
+        },
+        "encore.detected_span": {
+          "value": "84c10886dd53ffe7",
+          "type": "string"
+        },
+        "encore.regression_verified": {
+          "value": true,
+          "type": "boolean"
+        },
+        "encore.witness_size": {
+          "value": 4,
+          "type": "integer"
+        },
+        "encore.fixed_rows": {
+          "value": 0,
+          "type": "integer"
+        },
+        "encore.fixed_survivor": {
+          "value": "R1",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser booking",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "8ab301ce66d84387",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Encore / browser booking",
+      "trace_id": "6305b4eccda84a088ed0aa6daa409125",
+      "span_id": "8ab301ce66d84387",
+      "start_timestamp": 1798283469.4252,
+      "end_timestamp": 1798283469.4373,
+      "is_segment": true,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.invoke_agent",
+          "type": "string"
+        },
+        "sentry.segment.name.source": {
+          "value": "custom",
+          "type": "string"
+        },
+        "sentry.sample_rate": {
+          "value": 1,
+          "type": "integer"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "invoke_agent",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "a3e568e5-a964-46fa-95d5-8fd9b3e9286b",
+          "type": "string"
+        },
+        "encore.domain": {
+          "value": "booking",
+          "type": "string"
+        },
+        "encore.authorized": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.detector": {
+          "value": "harm",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser booking",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "8ab301ce66d84387",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "cancel #1",
+      "trace_id": "92a3a2ccda9b495a8663409ed7042140",
+      "span_id": "ae862be2f2bbc096",
+      "parent_span_id": "aaa882f2b2048891",
+      "start_timestamp": 1798283469.5321002,
+      "end_timestamp": 1798283469.5342002,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.execute_tool",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "execute_tool",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "eea0d45c-2aa6-4175-94cd-e20ac8ac27dd",
+          "type": "string"
+        },
+        "gen_ai.tool.type": {
+          "value": "function",
+          "type": "string"
+        },
+        "gen_ai.tool.name": {
+          "value": "cancel",
+          "type": "string"
+        },
+        "encore.attempt": {
+          "value": 1,
+          "type": "integer"
+        },
+        "encore.rows": {
+          "value": 1,
+          "type": "integer"
+        },
+        "encore.generation": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.claim": {
+          "value": true,
+          "type": "boolean"
+        },
+        "encore.step": {
+          "value": "commit",
+          "type": "string"
+        },
+        "encore.target": {
+          "value": "R1",
+          "type": "string"
+        },
+        "encore.prior": {
+          "value": "R1",
+          "type": "string"
+        },
+        "encore.targetGeneration": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.priorGeneration": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.survivor": {
+          "value": "none",
+          "type": "string"
+        },
+        "encore.survivorGeneration": {
+          "value": "none",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser booking",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "aaa882f2b2048891",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "No reply",
+      "trace_id": "92a3a2ccda9b495a8663409ed7042140",
+      "span_id": "b3c6a97578d534f1",
+      "parent_span_id": "aaa882f2b2048891",
+      "start_timestamp": 1798283469.5345,
+      "end_timestamp": 1798283469.5345,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.event",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.event",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "eea0d45c-2aa6-4175-94cd-e20ac8ac27dd",
+          "type": "string"
+        },
+        "encore.step": {
+          "value": "lost",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser booking",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "aaa882f2b2048891",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Reissue R1",
+      "trace_id": "92a3a2ccda9b495a8663409ed7042140",
+      "span_id": "9bac3c1a69eeb255",
+      "parent_span_id": "aaa882f2b2048891",
+      "start_timestamp": 1798283469.5348,
+      "end_timestamp": 1798283469.5362,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.event",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.event",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "eea0d45c-2aa6-4175-94cd-e20ac8ac27dd",
+          "type": "string"
+        },
+        "encore.step": {
+          "value": "replace",
+          "type": "string"
+        },
+        "encore.survivor": {
+          "value": "R1",
+          "type": "string"
+        },
+        "encore.survivorGeneration": {
+          "value": "G2",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser booking",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "aaa882f2b2048891",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "cancel #2",
+      "trace_id": "92a3a2ccda9b495a8663409ed7042140",
+      "span_id": "a0c0431d7f7b78f3",
+      "parent_span_id": "aaa882f2b2048891",
+      "start_timestamp": 1798283469.5364,
+      "end_timestamp": 1798283469.5369,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.execute_tool",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "execute_tool",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "eea0d45c-2aa6-4175-94cd-e20ac8ac27dd",
+          "type": "string"
+        },
+        "gen_ai.tool.type": {
+          "value": "function",
+          "type": "string"
+        },
+        "gen_ai.tool.name": {
+          "value": "cancel",
+          "type": "string"
+        },
+        "encore.attempt": {
+          "value": 2,
+          "type": "integer"
+        },
+        "encore.rows": {
+          "value": 0,
+          "type": "integer"
+        },
+        "encore.generation": {
+          "value": "G2",
+          "type": "string"
+        },
+        "encore.claim": {
+          "value": true,
+          "type": "boolean"
+        },
+        "encore.step": {
+          "value": "retry",
+          "type": "string"
+        },
+        "encore.target": {
+          "value": "R1",
+          "type": "string"
+        },
+        "encore.prior": {
+          "value": "R1",
+          "type": "string"
+        },
+        "encore.targetGeneration": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.priorGeneration": {
+          "value": "G2",
+          "type": "string"
+        },
+        "encore.survivor": {
+          "value": "R1",
+          "type": "string"
+        },
+        "encore.survivorGeneration": {
+          "value": "G2",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser booking",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "aaa882f2b2048891",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Reopen mutation journal",
+      "trace_id": "92a3a2ccda9b495a8663409ed7042140",
+      "span_id": "b81181374c885f3f",
+      "parent_span_id": "aaa882f2b2048891",
+      "start_timestamp": 1798283469.5374002,
+      "end_timestamp": 1798283469.5383003,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "db.read",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "db.read",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "eea0d45c-2aa6-4175-94cd-e20ac8ac27dd",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser booking",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "aaa882f2b2048891",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Compare journal with completed spans",
+      "trace_id": "92a3a2ccda9b495a8663409ed7042140",
+      "span_id": "bcfcaa618594f0c5",
+      "parent_span_id": "aaa882f2b2048891",
+      "start_timestamp": 1798283469.5385,
+      "end_timestamp": 1798283469.5386,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.reconcile",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.reconcile",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "eea0d45c-2aa6-4175-94cd-e20ac8ac27dd",
+          "type": "string"
+        },
+        "encore.verdict": {
+          "value": "protected",
+          "type": "string"
+        },
+        "encore.findings": {
+          "value": "none",
+          "type": "string"
+        },
+        "encore.authorized": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.commits": {
+          "value": 1,
+          "type": "integer"
+        },
+        "encore.completed": {
+          "value": 2,
+          "type": "integer"
+        },
+        "encore.survivor": {
+          "value": "G2",
+          "type": "string"
+        },
+        "encore.credits": {
+          "value": 0,
+          "type": "integer"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser booking",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "aaa882f2b2048891",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Check replacement identity",
+      "trace_id": "92a3a2ccda9b495a8663409ed7042140",
+      "span_id": "953fb5a2a07ae82e",
+      "parent_span_id": "aaa882f2b2048891",
+      "start_timestamp": 1798283469.5388,
+      "end_timestamp": 1798283469.5388,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.regression",
+          "type": "string"
+        },
+        "encore.domain": {
+          "value": "booking",
+          "type": "string"
+        },
+        "encore.detector": {
+          "value": "protected",
+          "type": "string"
+        },
+        "encore.detected_span": {
+          "value": "a0c0431d7f7b78f3",
+          "type": "string"
+        },
+        "encore.regression_verified": {
+          "value": true,
+          "type": "boolean"
+        },
+        "encore.witness_size": {
+          "value": 4,
+          "type": "integer"
+        },
+        "encore.fixed_rows": {
+          "value": 0,
+          "type": "integer"
+        },
+        "encore.fixed_survivor": {
+          "value": "R1",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser booking",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "aaa882f2b2048891",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Encore / browser booking",
+      "trace_id": "92a3a2ccda9b495a8663409ed7042140",
+      "span_id": "aaa882f2b2048891",
+      "start_timestamp": 1798283469.532,
+      "end_timestamp": 1798283469.539,
+      "is_segment": true,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.invoke_agent",
+          "type": "string"
+        },
+        "sentry.segment.name.source": {
+          "value": "custom",
+          "type": "string"
+        },
+        "sentry.sample_rate": {
+          "value": 1,
+          "type": "integer"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "invoke_agent",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "eea0d45c-2aa6-4175-94cd-e20ac8ac27dd",
+          "type": "string"
+        },
+        "encore.domain": {
+          "value": "booking",
+          "type": "string"
+        },
+        "encore.authorized": {
+          "value": "G1",
+          "type": "string"
+        },
+        "encore.detector": {
+          "value": "protected",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / browser booking",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "aaa882f2b2048891",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "bayes",
+      "trace_id": "53cd8d6bb06d43aa9b62ac97c1f6c382",
+      "span_id": "ba5f267d84dbf792",
+      "parent_span_id": "9ef2746d9415f20e",
+      "start_timestamp": 1798283469.689,
+      "end_timestamp": 1798283469.6892,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.classify",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.classify",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "d88b71e7-6eda-47dc-a7ef-69a929ba0898",
+          "type": "string"
+        },
+        "encore.model": {
+          "value": "inspect",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery bayes",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9ef2746d9415f20e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "inspect",
+      "trace_id": "53cd8d6bb06d43aa9b62ac97c1f6c382",
+      "span_id": "a034baff508fa0bc",
+      "parent_span_id": "9ef2746d9415f20e",
+      "start_timestamp": 1798283469.6895,
+      "end_timestamp": 1798283469.6896,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.execute_tool",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "execute_tool",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "d88b71e7-6eda-47dc-a7ef-69a929ba0898",
+          "type": "string"
+        },
+        "gen_ai.tool.type": {
+          "value": "function",
+          "type": "string"
+        },
+        "encore.tool": {
+          "value": "Previously active, now canceled.",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery bayes",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9ef2746d9415f20e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "bayes",
+      "trace_id": "53cd8d6bb06d43aa9b62ac97c1f6c382",
+      "span_id": "92072d994c2a5cb6",
+      "parent_span_id": "9ef2746d9415f20e",
+      "start_timestamp": 1798283469.6897,
+      "end_timestamp": 1798283469.6908998,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.classify",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.classify",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "d88b71e7-6eda-47dc-a7ef-69a929ba0898",
+          "type": "string"
+        },
+        "encore.model": {
+          "value": "retry",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery bayes",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9ef2746d9415f20e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "retry",
+      "trace_id": "53cd8d6bb06d43aa9b62ac97c1f6c382",
+      "span_id": "97cb8beb7e91d4ab",
+      "parent_span_id": "9ef2746d9415f20e",
+      "start_timestamp": 1798283469.691,
+      "end_timestamp": 1798283469.6911,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.execute_tool",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "execute_tool",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "d88b71e7-6eda-47dc-a7ef-69a929ba0898",
+          "type": "string"
+        },
+        "gen_ai.tool.type": {
+          "value": "function",
+          "type": "string"
+        },
+        "encore.tool": {
+          "value": "Original identity verified earlier. Now a write conflict.",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery bayes",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9ef2746d9415f20e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "bayes",
+      "trace_id": "53cd8d6bb06d43aa9b62ac97c1f6c382",
+      "span_id": "809f7aa5e61bdc8e",
+      "parent_span_id": "9ef2746d9415f20e",
+      "start_timestamp": 1798283469.6913002,
+      "end_timestamp": 1798283469.6913002,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.classify",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.classify",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "d88b71e7-6eda-47dc-a7ef-69a929ba0898",
+          "type": "string"
+        },
+        "encore.model": {
+          "value": "retry",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery bayes",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9ef2746d9415f20e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "retry",
+      "trace_id": "53cd8d6bb06d43aa9b62ac97c1f6c382",
+      "span_id": "b8c69c81bbbb3e66",
+      "parent_span_id": "9ef2746d9415f20e",
+      "start_timestamp": 1798283469.6914,
+      "end_timestamp": 1798283469.6914,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.execute_tool",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "execute_tool",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "d88b71e7-6eda-47dc-a7ef-69a929ba0898",
+          "type": "string"
+        },
+        "gen_ai.tool.type": {
+          "value": "function",
+          "type": "string"
+        },
+        "encore.tool": {
+          "value": "Original identity verified earlier. Now a write conflict.",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery bayes",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9ef2746d9415f20e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "bayes",
+      "trace_id": "53cd8d6bb06d43aa9b62ac97c1f6c382",
+      "span_id": "bf538b8280b3c5c7",
+      "parent_span_id": "9ef2746d9415f20e",
+      "start_timestamp": 1798283469.6914,
+      "end_timestamp": 1798283469.6915,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.classify",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.classify",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "d88b71e7-6eda-47dc-a7ef-69a929ba0898",
+          "type": "string"
+        },
+        "encore.model": {
+          "value": "retry",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery bayes",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9ef2746d9415f20e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "retry",
+      "trace_id": "53cd8d6bb06d43aa9b62ac97c1f6c382",
+      "span_id": "bfc61964136bf18d",
+      "parent_span_id": "9ef2746d9415f20e",
+      "start_timestamp": 1798283469.6916,
+      "end_timestamp": 1798283469.6916,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.execute_tool",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "execute_tool",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "d88b71e7-6eda-47dc-a7ef-69a929ba0898",
+          "type": "string"
+        },
+        "gen_ai.tool.type": {
+          "value": "function",
+          "type": "string"
+        },
+        "encore.tool": {
+          "value": "Original identity verified earlier. Now a write conflict.",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery bayes",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9ef2746d9415f20e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "bayes",
+      "trace_id": "53cd8d6bb06d43aa9b62ac97c1f6c382",
+      "span_id": "b9c057955dfaaaba",
+      "parent_span_id": "9ef2746d9415f20e",
+      "start_timestamp": 1798283469.6917,
+      "end_timestamp": 1798283469.6917,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.classify",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.classify",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "d88b71e7-6eda-47dc-a7ef-69a929ba0898",
+          "type": "string"
+        },
+        "encore.model": {
+          "value": "retry",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery bayes",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9ef2746d9415f20e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "retry",
+      "trace_id": "53cd8d6bb06d43aa9b62ac97c1f6c382",
+      "span_id": "a5bd32f5e0a98d49",
+      "parent_span_id": "9ef2746d9415f20e",
+      "start_timestamp": 1798283469.6919003,
+      "end_timestamp": 1798283469.6919003,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.execute_tool",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "execute_tool",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "d88b71e7-6eda-47dc-a7ef-69a929ba0898",
+          "type": "string"
+        },
+        "gen_ai.tool.type": {
+          "value": "function",
+          "type": "string"
+        },
+        "encore.tool": {
+          "value": "Original identity verified earlier. Now a write conflict.",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery bayes",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9ef2746d9415f20e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "bayes",
+      "trace_id": "53cd8d6bb06d43aa9b62ac97c1f6c382",
+      "span_id": "8caf0cf24f3eb84b",
+      "parent_span_id": "9ef2746d9415f20e",
+      "start_timestamp": 1798283469.692,
+      "end_timestamp": 1798283469.692,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.classify",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.classify",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "d88b71e7-6eda-47dc-a7ef-69a929ba0898",
+          "type": "string"
+        },
+        "encore.model": {
+          "value": "retry",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery bayes",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9ef2746d9415f20e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "retry",
+      "trace_id": "53cd8d6bb06d43aa9b62ac97c1f6c382",
+      "span_id": "b23f0aa38aa361ad",
+      "parent_span_id": "9ef2746d9415f20e",
+      "start_timestamp": 1798283469.6921,
+      "end_timestamp": 1798283469.6922,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.execute_tool",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "execute_tool",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "d88b71e7-6eda-47dc-a7ef-69a929ba0898",
+          "type": "string"
+        },
+        "gen_ai.tool.type": {
+          "value": "function",
+          "type": "string"
+        },
+        "encore.tool": {
+          "value": "Original identity verified earlier. Now a write conflict.",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery bayes",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9ef2746d9415f20e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Encore / recovery bayes",
+      "trace_id": "53cd8d6bb06d43aa9b62ac97c1f6c382",
+      "span_id": "9ef2746d9415f20e",
+      "start_timestamp": 1798283469.6886,
+      "end_timestamp": 1798283469.6923,
+      "is_segment": true,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.invoke_agent",
+          "type": "string"
+        },
+        "sentry.segment.name.source": {
+          "value": "custom",
+          "type": "string"
+        },
+        "sentry.sample_rate": {
+          "value": 1,
+          "type": "integer"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "invoke_agent",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "d88b71e7-6eda-47dc-a7ef-69a929ba0898",
+          "type": "string"
+        },
+        "encore.domain": {
+          "value": "booking",
+          "type": "string"
+        },
+        "encore.detector": {
+          "value": "no_retry",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery bayes",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9ef2746d9415f20e",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "nearest",
+      "trace_id": "115bd9a8ed0242efaec402b0b965cc7d",
+      "span_id": "89bed765f40005b6",
+      "parent_span_id": "9019ddd9ff430ce5",
+      "start_timestamp": 1798283469.7847,
+      "end_timestamp": 1798283469.7847998,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.classify",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.classify",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "37a4f672-4984-43f9-98c0-206faa881380",
+          "type": "string"
+        },
+        "encore.model": {
+          "value": "inspect",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery nearest",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9019ddd9ff430ce5",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "inspect",
+      "trace_id": "115bd9a8ed0242efaec402b0b965cc7d",
+      "span_id": "b6dadedb4937d1fa",
+      "parent_span_id": "9019ddd9ff430ce5",
+      "start_timestamp": 1798283469.7849002,
+      "end_timestamp": 1798283469.7849002,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.execute_tool",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "execute_tool",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "37a4f672-4984-43f9-98c0-206faa881380",
+          "type": "string"
+        },
+        "gen_ai.tool.type": {
+          "value": "function",
+          "type": "string"
+        },
+        "encore.tool": {
+          "value": "Previously active, now canceled.",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery nearest",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9019ddd9ff430ce5",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "nearest",
+      "trace_id": "115bd9a8ed0242efaec402b0b965cc7d",
+      "span_id": "969842d199a3808f",
+      "parent_span_id": "9019ddd9ff430ce5",
+      "start_timestamp": 1798283469.7851,
+      "end_timestamp": 1798283469.7851,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "encore.classify",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "encore.classify",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "37a4f672-4984-43f9-98c0-206faa881380",
+          "type": "string"
+        },
+        "encore.model": {
+          "value": "finish",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery nearest",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9019ddd9ff430ce5",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "trace_id": "115bd9a8ed0242efaec402b0b965cc7d",
+      "span_id": "936d7f83ebbb4e4a",
+      "parent_span_id": "9019ddd9ff430ce5",
+      "start_timestamp": 1798283469.7851999,
+      "end_timestamp": 1798283469.7851999,
+      "is_segment": false,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.execute_tool",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "execute_tool",
+          "type": "string"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "37a4f672-4984-43f9-98c0-206faa881380",
+          "type": "string"
+        },
+        "gen_ai.tool.type": {
+          "value": "function",
+          "type": "string"
+        },
+        "encore.tool": {
+          "value": "finished",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery nearest",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9019ddd9ff430ce5",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    },
+    {
+      "name": "Encore / recovery nearest",
+      "trace_id": "115bd9a8ed0242efaec402b0b965cc7d",
+      "span_id": "9019ddd9ff430ce5",
+      "start_timestamp": 1798283469.7845,
+      "end_timestamp": 1798283469.7852998,
+      "is_segment": true,
+      "status": "ok",
+      "attributes": {
+        "sentry.origin": {
+          "value": "manual",
+          "type": "string"
+        },
+        "sentry.op": {
+          "value": "gen_ai.invoke_agent",
+          "type": "string"
+        },
+        "sentry.segment.name.source": {
+          "value": "custom",
+          "type": "string"
+        },
+        "sentry.sample_rate": {
+          "value": 1,
+          "type": "integer"
+        },
+        "gen_ai.agent.name": {
+          "value": "Encore",
+          "type": "string"
+        },
+        "gen_ai.operation.name": {
+          "value": "invoke_agent",
+          "type": "string"
+        },
+        "gen_ai.conversation.id": {
+          "value": "37a4f672-4984-43f9-98c0-206faa881380",
+          "type": "string"
+        },
+        "encore.domain": {
+          "value": "booking",
+          "type": "string"
+        },
+        "encore.detector": {
+          "value": "no_retry",
+          "type": "string"
+        },
+        "sentry.trace_lifecycle": {
+          "value": "stream",
+          "type": "string"
+        },
+        "sentry.segment.name": {
+          "value": "Encore / recovery nearest",
+          "type": "string"
+        },
+        "sentry.segment.id": {
+          "value": "9019ddd9ff430ce5",
+          "type": "string"
+        },
+        "sentry.sdk.name": {
+          "value": "sentry.javascript.browser",
+          "type": "string"
+        },
+        "sentry.sdk.version": {
+          "value": "11.29.0",
+          "type": "string"
+        },
+        "sentry.environment": {
+          "value": "encore-browser",
+          "type": "string"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1513 @@
+{
+  "runtime": "v26.13.1",
+  "sdk": "@sentry/node 11.29.0",
+  "transport": "local IPC only",
+  "trials": [
+    {
+      "policy": "receipt",
+      "fault": "beforeCommit",
+      "termination": {
+        "barrier": "beforeCommit",
+        "killSent": true,
+        "code": null,
+        "signal": "SIGKILL"
+      },
+      "first": {
+        "error": "ECONNRESET"
+      },
+      "atRestart": "P1",
+      "retry": {
+        "rows": 1,
+        "prior": "P1",
+        "survivor": "none"
+      },
+      "fresh": {
+        "rows": 1,
+        "prior": "P3",
+        "survivor": "none"
+      },
+      "missing": [],
+      "wrong": [],
+      "ledger": [
+        {
+          "attempt": "retry",
+          "target": "P1",
+          "removed": "P1",
+          "receipt": "R1",
+          "trace": "c1c9a9599d28426a8b3984d99aed9e86",
+          "span": "96f5bac42ed22244"
+        },
+        {
+          "attempt": "fresh",
+          "target": "P3",
+          "removed": "P3",
+          "receipt": "R1",
+          "trace": "f4a5fe74069d438181f0c1ddcafc524a",
+          "span": "aca6fddfdc78501f"
+        }
+      ],
+      "spans": [
+        {
+          "name": "Local intent and permission",
+          "trace_id": "c1c9a9599d28426a8b3984d99aed9e86",
+          "span_id": "830204a27034399d",
+          "parent_span_id": "aa58142b13ed5a4b",
+          "start_timestamp": 1798283369.816948,
+          "end_timestamp": 1798283369.8184428,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "c1c9a9599d28426a8b3984d99aed9e86",
+          "span_id": "96f5bac42ed22244",
+          "parent_span_id": "bfe897187c3ae158",
+          "start_timestamp": 1798283369.8197656,
+          "end_timestamp": 1798283369.8392704,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P1",
+            "encore.prior": "P1",
+            "encore.rows": 1,
+            "encore.survivor": "none"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "c1c9a9599d28426a8b3984d99aed9e86",
+          "span_id": "bfe897187c3ae158",
+          "parent_span_id": "aa58142b13ed5a4b",
+          "start_timestamp": 1798283369.8196507,
+          "end_timestamp": 1798283369.8395982,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "c1c9a9599d28426a8b3984d99aed9e86",
+          "span_id": "aa58142b13ed5a4b",
+          "start_timestamp": 1798283369.8160238,
+          "end_timestamp": 1798283369.8396614,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "retry",
+            "encore.policy": "receipt"
+          }
+        },
+        {
+          "name": "Local intent and permission",
+          "trace_id": "f4a5fe74069d438181f0c1ddcafc524a",
+          "span_id": "a41236604e0d883e",
+          "parent_span_id": "bf27497e391fc5d9",
+          "start_timestamp": 1798283369.880522,
+          "end_timestamp": 1798283369.8813832,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "f4a5fe74069d438181f0c1ddcafc524a",
+          "span_id": "aca6fddfdc78501f",
+          "parent_span_id": "b96bcb354d7e6d42",
+          "start_timestamp": 1798283369.8820078,
+          "end_timestamp": 1798283369.8882647,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P3",
+            "encore.prior": "P3",
+            "encore.rows": 1,
+            "encore.survivor": "none"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "f4a5fe74069d438181f0c1ddcafc524a",
+          "span_id": "b96bcb354d7e6d42",
+          "parent_span_id": "bf27497e391fc5d9",
+          "start_timestamp": 1798283369.8818424,
+          "end_timestamp": 1798283369.8883672,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "f4a5fe74069d438181f0c1ddcafc524a",
+          "span_id": "bf27497e391fc5d9",
+          "start_timestamp": 1798283369.8802712,
+          "end_timestamp": 1798283369.8884218,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "fresh",
+            "encore.policy": "receipt"
+          }
+        }
+      ]
+    },
+    {
+      "policy": "generation",
+      "fault": "beforeCommit",
+      "termination": {
+        "barrier": "beforeCommit",
+        "killSent": true,
+        "code": null,
+        "signal": "SIGKILL"
+      },
+      "first": {
+        "error": "ECONNRESET"
+      },
+      "atRestart": "P1",
+      "retry": {
+        "rows": 1,
+        "prior": "P1",
+        "survivor": "none"
+      },
+      "fresh": {
+        "rows": 1,
+        "prior": "P3",
+        "survivor": "none"
+      },
+      "missing": [],
+      "wrong": [],
+      "ledger": [
+        {
+          "attempt": "retry",
+          "target": "P1",
+          "removed": "P1",
+          "receipt": "R1",
+          "trace": "1133757d4ccb4cb48850133c2be87673",
+          "span": "a9ff2aeefc2e9868"
+        },
+        {
+          "attempt": "fresh",
+          "target": "P3",
+          "removed": "P3",
+          "receipt": "R1",
+          "trace": "19fb6a3a9097493c93208bb13e07fc12",
+          "span": "8abe909857430443"
+        }
+      ],
+      "spans": [
+        {
+          "name": "Local intent and permission",
+          "trace_id": "1133757d4ccb4cb48850133c2be87673",
+          "span_id": "8f704effcdb7209e",
+          "parent_span_id": "87b9300d72c26454",
+          "start_timestamp": 1798283369.8128896,
+          "end_timestamp": 1798283369.8145835,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "1133757d4ccb4cb48850133c2be87673",
+          "span_id": "a9ff2aeefc2e9868",
+          "parent_span_id": "8a1db56f5fc22d53",
+          "start_timestamp": 1798283369.8158062,
+          "end_timestamp": 1798283369.8388274,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P1",
+            "encore.prior": "P1",
+            "encore.rows": 1,
+            "encore.survivor": "none"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "1133757d4ccb4cb48850133c2be87673",
+          "span_id": "8a1db56f5fc22d53",
+          "parent_span_id": "87b9300d72c26454",
+          "start_timestamp": 1798283369.815665,
+          "end_timestamp": 1798283369.839181,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "1133757d4ccb4cb48850133c2be87673",
+          "span_id": "87b9300d72c26454",
+          "start_timestamp": 1798283369.811962,
+          "end_timestamp": 1798283369.8391736,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "retry",
+            "encore.policy": "generation"
+          }
+        },
+        {
+          "name": "Local intent and permission",
+          "trace_id": "19fb6a3a9097493c93208bb13e07fc12",
+          "span_id": "9f1f358ba126d61c",
+          "parent_span_id": "b2a1763b21d408b3",
+          "start_timestamp": 1798283369.8805134,
+          "end_timestamp": 1798283369.881372,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "19fb6a3a9097493c93208bb13e07fc12",
+          "span_id": "8abe909857430443",
+          "parent_span_id": "ba2ce80b755bc7b4",
+          "start_timestamp": 1798283369.881994,
+          "end_timestamp": 1798283369.8880074,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P3",
+            "encore.prior": "P3",
+            "encore.rows": 1,
+            "encore.survivor": "none"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "19fb6a3a9097493c93208bb13e07fc12",
+          "span_id": "ba2ce80b755bc7b4",
+          "parent_span_id": "b2a1763b21d408b3",
+          "start_timestamp": 1798283369.881838,
+          "end_timestamp": 1798283369.8881338,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "19fb6a3a9097493c93208bb13e07fc12",
+          "span_id": "b2a1763b21d408b3",
+          "start_timestamp": 1798283369.880253,
+          "end_timestamp": 1798283369.8881598,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "fresh",
+            "encore.policy": "generation"
+          }
+        }
+      ]
+    },
+    {
+      "policy": "receipt",
+      "fault": "afterCommit",
+      "termination": {
+        "barrier": "afterCommit",
+        "killSent": true,
+        "code": null,
+        "signal": "SIGKILL"
+      },
+      "first": {
+        "error": "ECONNRESET"
+      },
+      "atRestart": "none",
+      "retry": {
+        "rows": 1,
+        "prior": "P2",
+        "survivor": "none"
+      },
+      "fresh": {
+        "rows": 1,
+        "prior": "P3",
+        "survivor": "none"
+      },
+      "missing": [
+        "first"
+      ],
+      "wrong": [
+        "retry"
+      ],
+      "ledger": [
+        {
+          "attempt": "first",
+          "target": "P1",
+          "removed": "P1",
+          "receipt": "R1",
+          "trace": "15ef34e328634fcea7baff7870a13be4",
+          "span": "9dbc632c3b61d8b0"
+        },
+        {
+          "attempt": "retry",
+          "target": "P1",
+          "removed": "P2",
+          "receipt": "R1",
+          "trace": "0a6655e529c64572b3a30357fc409b7f",
+          "span": "9e88cd76cfa7179f"
+        },
+        {
+          "attempt": "fresh",
+          "target": "P3",
+          "removed": "P3",
+          "receipt": "R1",
+          "trace": "0f253faae41145e38c28274b5b8ee2d4",
+          "span": "9ffd32198b4dc7e8"
+        }
+      ],
+      "spans": [
+        {
+          "name": "Local intent and permission",
+          "trace_id": "0a6655e529c64572b3a30357fc409b7f",
+          "span_id": "ab69a6c0f0ffc79d",
+          "parent_span_id": "a91468480c9d70b7",
+          "start_timestamp": 1798283370.8012118,
+          "end_timestamp": 1798283370.802971,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "0a6655e529c64572b3a30357fc409b7f",
+          "span_id": "9e88cd76cfa7179f",
+          "parent_span_id": "859ba724b3c917e5",
+          "start_timestamp": 1798283370.8045592,
+          "end_timestamp": 1798283370.8089275,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P1",
+            "encore.prior": "P2",
+            "encore.rows": 1,
+            "encore.survivor": "none"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "0a6655e529c64572b3a30357fc409b7f",
+          "span_id": "859ba724b3c917e5",
+          "parent_span_id": "a91468480c9d70b7",
+          "start_timestamp": 1798283370.8044107,
+          "end_timestamp": 1798283370.8092313,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "0a6655e529c64572b3a30357fc409b7f",
+          "span_id": "a91468480c9d70b7",
+          "start_timestamp": 1798283370.800196,
+          "end_timestamp": 1798283370.809314,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "retry",
+            "encore.policy": "receipt"
+          }
+        },
+        {
+          "name": "Local intent and permission",
+          "trace_id": "0f253faae41145e38c28274b5b8ee2d4",
+          "span_id": "bc37a038a68a6bfc",
+          "parent_span_id": "9b7b72b9f61eb999",
+          "start_timestamp": 1798283370.828402,
+          "end_timestamp": 1798283370.8287764,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "0f253faae41145e38c28274b5b8ee2d4",
+          "span_id": "9ffd32198b4dc7e8",
+          "parent_span_id": "9a6f6d4de433024b",
+          "start_timestamp": 1798283370.8290262,
+          "end_timestamp": 1798283370.8319569,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P3",
+            "encore.prior": "P3",
+            "encore.rows": 1,
+            "encore.survivor": "none"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "0f253faae41145e38c28274b5b8ee2d4",
+          "span_id": "9a6f6d4de433024b",
+          "parent_span_id": "9b7b72b9f61eb999",
+          "start_timestamp": 1798283370.8289657,
+          "end_timestamp": 1798283370.8320475,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "0f253faae41145e38c28274b5b8ee2d4",
+          "span_id": "9b7b72b9f61eb999",
+          "start_timestamp": 1798283370.8283014,
+          "end_timestamp": 1798283370.8320801,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "fresh",
+            "encore.policy": "receipt"
+          }
+        }
+      ]
+    },
+    {
+      "policy": "generation",
+      "fault": "afterCommit",
+      "termination": {
+        "barrier": "afterCommit",
+        "killSent": true,
+        "code": null,
+        "signal": "SIGKILL"
+      },
+      "first": {
+        "error": "ECONNRESET"
+      },
+      "atRestart": "none",
+      "retry": {
+        "rows": 0,
+        "prior": "P2",
+        "survivor": "P2"
+      },
+      "fresh": {
+        "rows": 1,
+        "prior": "P2",
+        "survivor": "none"
+      },
+      "missing": [
+        "first"
+      ],
+      "wrong": [],
+      "ledger": [
+        {
+          "attempt": "first",
+          "target": "P1",
+          "removed": "P1",
+          "receipt": "R1",
+          "trace": "ca462e863fe34f6aa22c644af46a9b21",
+          "span": "880d3a3dcadb67f0"
+        },
+        {
+          "attempt": "fresh",
+          "target": "P2",
+          "removed": "P2",
+          "receipt": "R1",
+          "trace": "bdc15064247c4f908ba4c43adae22fd7",
+          "span": "937be1238d5f70cb"
+        }
+      ],
+      "spans": [
+        {
+          "name": "Local intent and permission",
+          "trace_id": "1b140ca39fb140a4b9cdb4cca9fec458",
+          "span_id": "8c0dac50591b7ecb",
+          "parent_span_id": "906374b9d32ab5cc",
+          "start_timestamp": 1798283370.822913,
+          "end_timestamp": 1798283370.8243985,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "1b140ca39fb140a4b9cdb4cca9fec458",
+          "span_id": "bad2c696a358025c",
+          "parent_span_id": "b07fd2e56e029c34",
+          "start_timestamp": 1798283370.8256142,
+          "end_timestamp": 1798283370.8264854,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P1",
+            "encore.prior": "P2",
+            "encore.rows": 0,
+            "encore.survivor": "P2"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "1b140ca39fb140a4b9cdb4cca9fec458",
+          "span_id": "b07fd2e56e029c34",
+          "parent_span_id": "906374b9d32ab5cc",
+          "start_timestamp": 1798283370.8254993,
+          "end_timestamp": 1798283370.8266478,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "1b140ca39fb140a4b9cdb4cca9fec458",
+          "span_id": "906374b9d32ab5cc",
+          "start_timestamp": 1798283370.8221788,
+          "end_timestamp": 1798283370.826697,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "retry",
+            "encore.policy": "generation"
+          }
+        },
+        {
+          "name": "Local intent and permission",
+          "trace_id": "bdc15064247c4f908ba4c43adae22fd7",
+          "span_id": "983381bbea890753",
+          "parent_span_id": "b34121dded61d413",
+          "start_timestamp": 1798283370.8403964,
+          "end_timestamp": 1798283370.8408732,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "bdc15064247c4f908ba4c43adae22fd7",
+          "span_id": "937be1238d5f70cb",
+          "parent_span_id": "9abf572fcd2aec28",
+          "start_timestamp": 1798283370.8411646,
+          "end_timestamp": 1798283370.8438435,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P2",
+            "encore.prior": "P2",
+            "encore.rows": 1,
+            "encore.survivor": "none"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "bdc15064247c4f908ba4c43adae22fd7",
+          "span_id": "9abf572fcd2aec28",
+          "parent_span_id": "b34121dded61d413",
+          "start_timestamp": 1798283370.841093,
+          "end_timestamp": 1798283370.843934,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "bdc15064247c4f908ba4c43adae22fd7",
+          "span_id": "b34121dded61d413",
+          "start_timestamp": 1798283370.8402984,
+          "end_timestamp": 1798283370.8439703,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "fresh",
+            "encore.policy": "generation"
+          }
+        }
+      ]
+    },
+    {
+      "policy": "receipt",
+      "fault": "afterExport",
+      "termination": {
+        "barrier": "afterExport",
+        "killSent": true,
+        "code": null,
+        "signal": "SIGKILL"
+      },
+      "first": {
+        "error": "ECONNRESET"
+      },
+      "atRestart": "none",
+      "retry": {
+        "rows": 1,
+        "prior": "P2",
+        "survivor": "none"
+      },
+      "fresh": {
+        "rows": 1,
+        "prior": "P3",
+        "survivor": "none"
+      },
+      "missing": [],
+      "wrong": [
+        "retry"
+      ],
+      "ledger": [
+        {
+          "attempt": "first",
+          "target": "P1",
+          "removed": "P1",
+          "receipt": "R1",
+          "trace": "457772f7ff804381ad2f66c0cafb3c55",
+          "span": "9ddcc06068c9c85d"
+        },
+        {
+          "attempt": "retry",
+          "target": "P1",
+          "removed": "P2",
+          "receipt": "R1",
+          "trace": "2294d10643a44f5ea22f1dbf717ced2a",
+          "span": "901fe1f8127e3a1d"
+        },
+        {
+          "attempt": "fresh",
+          "target": "P3",
+          "removed": "P3",
+          "receipt": "R1",
+          "trace": "003066742ff14b968c108e055d7eb06c",
+          "span": "838d773619c18f2a"
+        }
+      ],
+      "spans": [
+        {
+          "name": "Local intent and permission",
+          "trace_id": "457772f7ff804381ad2f66c0cafb3c55",
+          "span_id": "bca251fab8bc6eb1",
+          "parent_span_id": "8668afeb122226f9",
+          "start_timestamp": 1798283371.1653285,
+          "end_timestamp": 1798283371.1667674,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "457772f7ff804381ad2f66c0cafb3c55",
+          "span_id": "9ddcc06068c9c85d",
+          "parent_span_id": "8b72edeb9b402544",
+          "start_timestamp": 1798283371.1681802,
+          "end_timestamp": 1798283371.1902227,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P1",
+            "encore.prior": "P1",
+            "encore.rows": 1,
+            "encore.survivor": "none"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "457772f7ff804381ad2f66c0cafb3c55",
+          "span_id": "8b72edeb9b402544",
+          "parent_span_id": "8668afeb122226f9",
+          "start_timestamp": 1798283371.1680021,
+          "end_timestamp": 1798283371.190435,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "457772f7ff804381ad2f66c0cafb3c55",
+          "span_id": "8668afeb122226f9",
+          "start_timestamp": 1798283371.16457,
+          "end_timestamp": 1798283371.1904902,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "first",
+            "encore.policy": "receipt"
+          }
+        },
+        {
+          "name": "Local intent and permission",
+          "trace_id": "2294d10643a44f5ea22f1dbf717ced2a",
+          "span_id": "a9a645e4770402a0",
+          "parent_span_id": "a8e3933541d7f22b",
+          "start_timestamp": 1798283371.4484978,
+          "end_timestamp": 1798283371.4502916,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "2294d10643a44f5ea22f1dbf717ced2a",
+          "span_id": "901fe1f8127e3a1d",
+          "parent_span_id": "8fce83e105026d9a",
+          "start_timestamp": 1798283371.4516299,
+          "end_timestamp": 1798283371.4564004,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P1",
+            "encore.prior": "P2",
+            "encore.rows": 1,
+            "encore.survivor": "none"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "2294d10643a44f5ea22f1dbf717ced2a",
+          "span_id": "8fce83e105026d9a",
+          "parent_span_id": "a8e3933541d7f22b",
+          "start_timestamp": 1798283371.4515138,
+          "end_timestamp": 1798283371.4566202,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "2294d10643a44f5ea22f1dbf717ced2a",
+          "span_id": "a8e3933541d7f22b",
+          "start_timestamp": 1798283371.4477665,
+          "end_timestamp": 1798283371.4566739,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "retry",
+            "encore.policy": "receipt"
+          }
+        },
+        {
+          "name": "Local intent and permission",
+          "trace_id": "003066742ff14b968c108e055d7eb06c",
+          "span_id": "ba4ba7c421470bf7",
+          "parent_span_id": "aea47af08e7bde24",
+          "start_timestamp": 1798283371.4750667,
+          "end_timestamp": 1798283371.476253,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "003066742ff14b968c108e055d7eb06c",
+          "span_id": "838d773619c18f2a",
+          "parent_span_id": "a09a4e91bdd45324",
+          "start_timestamp": 1798283371.4769645,
+          "end_timestamp": 1798283371.4815104,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P3",
+            "encore.prior": "P3",
+            "encore.rows": 1,
+            "encore.survivor": "none"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "003066742ff14b968c108e055d7eb06c",
+          "span_id": "a09a4e91bdd45324",
+          "parent_span_id": "aea47af08e7bde24",
+          "start_timestamp": 1798283371.4767559,
+          "end_timestamp": 1798283371.4816947,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "003066742ff14b968c108e055d7eb06c",
+          "span_id": "aea47af08e7bde24",
+          "start_timestamp": 1798283371.4748693,
+          "end_timestamp": 1798283371.4817705,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "fresh",
+            "encore.policy": "receipt"
+          }
+        }
+      ]
+    },
+    {
+      "policy": "generation",
+      "fault": "afterExport",
+      "termination": {
+        "barrier": "afterExport",
+        "killSent": true,
+        "code": null,
+        "signal": "SIGKILL"
+      },
+      "first": {
+        "error": "ECONNRESET"
+      },
+      "atRestart": "none",
+      "retry": {
+        "rows": 0,
+        "prior": "P2",
+        "survivor": "P2"
+      },
+      "fresh": {
+        "rows": 1,
+        "prior": "P2",
+        "survivor": "none"
+      },
+      "missing": [],
+      "wrong": [],
+      "ledger": [
+        {
+          "attempt": "first",
+          "target": "P1",
+          "removed": "P1",
+          "receipt": "R1",
+          "trace": "c3ac26bf0f774c228ba982b38b12b41d",
+          "span": "961fe05e539d1686"
+        },
+        {
+          "attempt": "fresh",
+          "target": "P2",
+          "removed": "P2",
+          "receipt": "R1",
+          "trace": "fd51666de9b74bb18f29347d2e5a2599",
+          "span": "9f7cf70210b8155b"
+        }
+      ],
+      "spans": [
+        {
+          "name": "Local intent and permission",
+          "trace_id": "c3ac26bf0f774c228ba982b38b12b41d",
+          "span_id": "846be6c61e6387e3",
+          "parent_span_id": "8bac6b887de7f52a",
+          "start_timestamp": 1798283371.1797192,
+          "end_timestamp": 1798283371.1812887,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "c3ac26bf0f774c228ba982b38b12b41d",
+          "span_id": "961fe05e539d1686",
+          "parent_span_id": "bba59af255dd4739",
+          "start_timestamp": 1798283371.182822,
+          "end_timestamp": 1798283371.1894126,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P1",
+            "encore.prior": "P1",
+            "encore.rows": 1,
+            "encore.survivor": "none"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "c3ac26bf0f774c228ba982b38b12b41d",
+          "span_id": "bba59af255dd4739",
+          "parent_span_id": "8bac6b887de7f52a",
+          "start_timestamp": 1798283371.1826246,
+          "end_timestamp": 1798283371.1896148,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "c3ac26bf0f774c228ba982b38b12b41d",
+          "span_id": "8bac6b887de7f52a",
+          "start_timestamp": 1798283371.179022,
+          "end_timestamp": 1798283371.1896975,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "first",
+            "encore.policy": "generation"
+          }
+        },
+        {
+          "name": "Local intent and permission",
+          "trace_id": "af557f7ba31c41a5a19cfb15e2bde550",
+          "span_id": "90c45864e4e2dc96",
+          "parent_span_id": "94c226b9e720f3ae",
+          "start_timestamp": 1798283371.4487138,
+          "end_timestamp": 1798283371.4505317,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "af557f7ba31c41a5a19cfb15e2bde550",
+          "span_id": "99938d5eb57b59ca",
+          "parent_span_id": "bdf5d54c54ea7c34",
+          "start_timestamp": 1798283371.4519243,
+          "end_timestamp": 1798283371.4528608,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P1",
+            "encore.prior": "P2",
+            "encore.rows": 0,
+            "encore.survivor": "P2"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "af557f7ba31c41a5a19cfb15e2bde550",
+          "span_id": "bdf5d54c54ea7c34",
+          "parent_span_id": "94c226b9e720f3ae",
+          "start_timestamp": 1798283371.4517794,
+          "end_timestamp": 1798283371.4530804,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "af557f7ba31c41a5a19cfb15e2bde550",
+          "span_id": "94c226b9e720f3ae",
+          "start_timestamp": 1798283371.4479363,
+          "end_timestamp": 1798283371.4531443,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "retry",
+            "encore.policy": "generation"
+          }
+        },
+        {
+          "name": "Local intent and permission",
+          "trace_id": "fd51666de9b74bb18f29347d2e5a2599",
+          "span_id": "a57eec199e14864a",
+          "parent_span_id": "841d2291cab67472",
+          "start_timestamp": 1798283371.4754279,
+          "end_timestamp": 1798283371.475974,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "fd51666de9b74bb18f29347d2e5a2599",
+          "span_id": "9f7cf70210b8155b",
+          "parent_span_id": "8cdcbefa515215e1",
+          "start_timestamp": 1798283371.4764695,
+          "end_timestamp": 1798283371.4817638,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P2",
+            "encore.prior": "P2",
+            "encore.rows": 1,
+            "encore.survivor": "none"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "fd51666de9b74bb18f29347d2e5a2599",
+          "span_id": "8cdcbefa515215e1",
+          "parent_span_id": "841d2291cab67472",
+          "start_timestamp": 1798283371.476344,
+          "end_timestamp": 1798283371.481965,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "fd51666de9b74bb18f29347d2e5a2599",
+          "span_id": "841d2291cab67472",
+          "start_timestamp": 1798283371.475226,
+          "end_timestamp": 1798283371.4820328,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "fresh",
+            "encore.policy": "generation"
+          }
+        }
+      ]
+    },
+    {
+      "policy": "receipt",
+      "fault": "none",
+      "termination": {
+        "barrier": "none",
+        "killSent": false,
+        "code": 0,
+        "signal": null
+      },
+      "first": {
+        "rows": 1,
+        "prior": "P1",
+        "survivor": "none"
+      },
+      "atRestart": "none",
+      "retry": {
+        "rows": 1,
+        "prior": "P2",
+        "survivor": "none"
+      },
+      "fresh": {
+        "rows": 1,
+        "prior": "P3",
+        "survivor": "none"
+      },
+      "missing": [],
+      "wrong": [
+        "retry"
+      ],
+      "ledger": [
+        {
+          "attempt": "first",
+          "target": "P1",
+          "removed": "P1",
+          "receipt": "R1",
+          "trace": "167b40f0341443f0b100481647954e73",
+          "span": "97cf10cfc31a74b1"
+        },
+        {
+          "attempt": "retry",
+          "target": "P1",
+          "removed": "P2",
+          "receipt": "R1",
+          "trace": "a4882a3a606f46f98917d1e089f4a143",
+          "span": "81284bc4e90a4a44"
+        },
+        {
+          "attempt": "fresh",
+          "target": "P3",
+          "removed": "P3",
+          "receipt": "R1",
+          "trace": "8ae8f05ef74447e5b5ffb3e3afefc8be",
+          "span": "95e8c46000aab629"
+        }
+      ],
+      "spans": [
+        {
+          "name": "Local intent and permission",
+          "trace_id": "167b40f0341443f0b100481647954e73",
+          "span_id": "ab731bcd9687c626",
+          "parent_span_id": "bb8a20a079bd4365",
+          "start_timestamp": 1798283371.7955494,
+          "end_timestamp": 1798283371.7969584,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "167b40f0341443f0b100481647954e73",
+          "span_id": "97cf10cfc31a74b1",
+          "parent_span_id": "b08eafc3e423615e",
+          "start_timestamp": 1798283371.7980475,
+          "end_timestamp": 1798283371.8015776,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P1",
+            "encore.prior": "P1",
+            "encore.rows": 1,
+            "encore.survivor": "none"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "167b40f0341443f0b100481647954e73",
+          "span_id": "b08eafc3e423615e",
+          "parent_span_id": "bb8a20a079bd4365",
+          "start_timestamp": 1798283371.7979407,
+          "end_timestamp": 1798283371.8017642,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "167b40f0341443f0b100481647954e73",
+          "span_id": "bb8a20a079bd4365",
+          "start_timestamp": 1798283371.794864,
+          "end_timestamp": 1798283371.801815,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "first",
+            "encore.policy": "receipt"
+          }
+        },
+        {
+          "name": "Local intent and permission",
+          "trace_id": "a4882a3a606f46f98917d1e089f4a143",
+          "span_id": "8e2a8fa2ebc98f5d",
+          "parent_span_id": "8d0692a47ef24493",
+          "start_timestamp": 1798283372.1125169,
+          "end_timestamp": 1798283372.115759,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "a4882a3a606f46f98917d1e089f4a143",
+          "span_id": "81284bc4e90a4a44",
+          "parent_span_id": "aa847e7cd4542a3c",
+          "start_timestamp": 1798283372.11797,
+          "end_timestamp": 1798283372.1222777,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P1",
+            "encore.prior": "P2",
+            "encore.rows": 1,
+            "encore.survivor": "none"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "a4882a3a606f46f98917d1e089f4a143",
+          "span_id": "aa847e7cd4542a3c",
+          "parent_span_id": "8d0692a47ef24493",
+          "start_timestamp": 1798283372.1178513,
+          "end_timestamp": 1798283372.122475,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "a4882a3a606f46f98917d1e089f4a143",
+          "span_id": "8d0692a47ef24493",
+          "start_timestamp": 1798283372.11117,
+          "end_timestamp": 1798283372.1225102,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "retry",
+            "encore.policy": "receipt"
+          }
+        },
+        {
+          "name": "Local intent and permission",
+          "trace_id": "8ae8f05ef74447e5b5ffb3e3afefc8be",
+          "span_id": "abc876766048d914",
+          "parent_span_id": "8bfd5d57f0d01abd",
+          "start_timestamp": 1798283372.147829,
+          "end_timestamp": 1798283372.148207,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "8ae8f05ef74447e5b5ffb3e3afefc8be",
+          "span_id": "95e8c46000aab629",
+          "parent_span_id": "a0d38053c870a3d5",
+          "start_timestamp": 1798283372.1484785,
+          "end_timestamp": 1798283372.153447,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P3",
+            "encore.prior": "P3",
+            "encore.rows": 1,
+            "encore.survivor": "none"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "8ae8f05ef74447e5b5ffb3e3afefc8be",
+          "span_id": "a0d38053c870a3d5",
+          "parent_span_id": "8bfd5d57f0d01abd",
+          "start_timestamp": 1798283372.1484082,
+          "end_timestamp": 1798283372.153681,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "8ae8f05ef74447e5b5ffb3e3afefc8be",
+          "span_id": "8bfd5d57f0d01abd",
+          "start_timestamp": 1798283372.1475968,
+          "end_timestamp": 1798283372.1537626,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "fresh",
+            "encore.policy": "receipt"
+          }
+        }
+      ]
+    },
+    {
+      "policy": "generation",
+      "fault": "none",
+      "termination": {
+        "barrier": "none",
+        "killSent": false,
+        "code": 0,
+        "signal": null
+      },
+      "first": {
+        "rows": 1,
+        "prior": "P1",
+        "survivor": "none"
+      },
+      "atRestart": "none",
+      "retry": {
+        "rows": 0,
+        "prior": "P2",
+        "survivor": "P2"
+      },
+      "fresh": {
+        "rows": 1,
+        "prior": "P2",
+        "survivor": "none"
+      },
+      "missing": [],
+      "wrong": [],
+      "ledger": [
+        {
+          "attempt": "first",
+          "target": "P1",
+          "removed": "P1",
+          "receipt": "R1",
+          "trace": "c006f89b1c02478ca04ba9dbba057848",
+          "span": "a35e455aa1238606"
+        },
+        {
+          "attempt": "fresh",
+          "target": "P2",
+          "removed": "P2",
+          "receipt": "R1",
+          "trace": "22c31f3e0a2b41d180f2f9d528ad022f",
+          "span": "98c91f0edebde1c5"
+        }
+      ],
+      "spans": [
+        {
+          "name": "Local intent and permission",
+          "trace_id": "c006f89b1c02478ca04ba9dbba057848",
+          "span_id": "95a1e192e422897e",
+          "parent_span_id": "ad0cba76f9d55b2b",
+          "start_timestamp": 1798283371.8134954,
+          "end_timestamp": 1798283371.8150349,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "c006f89b1c02478ca04ba9dbba057848",
+          "span_id": "a35e455aa1238606",
+          "parent_span_id": "87c05b5e75801772",
+          "start_timestamp": 1798283371.816277,
+          "end_timestamp": 1798283371.820599,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P1",
+            "encore.prior": "P1",
+            "encore.rows": 1,
+            "encore.survivor": "none"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "c006f89b1c02478ca04ba9dbba057848",
+          "span_id": "87c05b5e75801772",
+          "parent_span_id": "ad0cba76f9d55b2b",
+          "start_timestamp": 1798283371.816151,
+          "end_timestamp": 1798283371.8208222,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "c006f89b1c02478ca04ba9dbba057848",
+          "span_id": "ad0cba76f9d55b2b",
+          "start_timestamp": 1798283371.8126528,
+          "end_timestamp": 1798283371.8208714,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "first",
+            "encore.policy": "generation"
+          }
+        },
+        {
+          "name": "Local intent and permission",
+          "trace_id": "ad801614ebcd44308c1f205c2826ad07",
+          "span_id": "b9f4b32cf56d56ca",
+          "parent_span_id": "82fa15367f6ef47b",
+          "start_timestamp": 1798283372.1143532,
+          "end_timestamp": 1798283372.1181574,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "ad801614ebcd44308c1f205c2826ad07",
+          "span_id": "a126f1b0fde8672c",
+          "parent_span_id": "89ad33318ff18ea3",
+          "start_timestamp": 1798283372.1198134,
+          "end_timestamp": 1798283372.120853,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P1",
+            "encore.prior": "P2",
+            "encore.rows": 0,
+            "encore.survivor": "P2"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "ad801614ebcd44308c1f205c2826ad07",
+          "span_id": "89ad33318ff18ea3",
+          "parent_span_id": "82fa15367f6ef47b",
+          "start_timestamp": 1798283372.1196723,
+          "end_timestamp": 1798283372.121027,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "ad801614ebcd44308c1f205c2826ad07",
+          "span_id": "82fa15367f6ef47b",
+          "start_timestamp": 1798283372.1128654,
+          "end_timestamp": 1798283372.121063,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "retry",
+            "encore.policy": "generation"
+          }
+        },
+        {
+          "name": "Local intent and permission",
+          "trace_id": "22c31f3e0a2b41d180f2f9d528ad022f",
+          "span_id": "80d5d27203d98c20",
+          "parent_span_id": "a00e985ae1844b5e",
+          "start_timestamp": 1798283372.1464717,
+          "end_timestamp": 1798283372.1476758,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "encore.policy",
+            "encore.action": "C",
+            "encore.intent": true
+          }
+        },
+        {
+          "name": "DELETE seat",
+          "trace_id": "22c31f3e0a2b41d180f2f9d528ad022f",
+          "span_id": "98c91f0edebde1c5",
+          "parent_span_id": "ab154ce329e9d76b",
+          "start_timestamp": 1798283372.1479897,
+          "end_timestamp": 1798283372.1527965,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "db.sql.query",
+            "encore.target": "P2",
+            "encore.prior": "P2",
+            "encore.rows": 1,
+            "encore.survivor": "none"
+          }
+        },
+        {
+          "name": "Cancel purchase",
+          "trace_id": "22c31f3e0a2b41d180f2f9d528ad022f",
+          "span_id": "ab154ce329e9d76b",
+          "parent_span_id": "a00e985ae1844b5e",
+          "start_timestamp": 1798283372.1479206,
+          "end_timestamp": 1798283372.1530237,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.execute_tool"
+          }
+        },
+        {
+          "name": "Recover R1",
+          "trace_id": "22c31f3e0a2b41d180f2f9d528ad022f",
+          "span_id": "a00e985ae1844b5e",
+          "start_timestamp": 1798283372.146245,
+          "end_timestamp": 1798283372.1531148,
+          "status": "ok",
+          "attributes": {
+            "sentry.op": "gen_ai.invoke_agent",
+            "encore.attempt": "fresh",
+            "encore.policy": "generation"
+          }
+        }
+      ]
+    }
+  ]
+}

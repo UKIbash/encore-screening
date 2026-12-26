@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
-import {observe36,analyze36,replay36} from './detector36.mjs'
+import {observe36,analyze36,replay36} from './detector36.mjs?v=38'
 let envelopes=[]
 globalThis.fetch=async(url,opts)=>{
  envelopes.push(typeof opts.body==='string'?opts.body:new TextDecoder().decode(opts.body))
  return new Response('{}',{status:200})
 }
-const {child,transaction,delivery,report36}=await import('./telemetry.mjs?v=37')
+const {child,transaction,delivery,report36}=await import('./telemetry.mjs?v=38')
 const logs=[]
 async function test(domain,prefix,guarded,share){
  let trace,parent
@@ -66,3 +66,31 @@ for(const {trace,parent,share,report} of logs){
  assert.equal(check.attributes['encore.regression_verified'].value,true)
 }
 console.log('3 domains × unsafe local, unsafe shared, protected shared. SDK parentage, simulated fixes, 15 proper subsets, redaction and opt-out passed. Mock transport only.')
+// A new purchase can reuse both the public receipt and the original owner's ID.
+const generationTrace=[
+ {step:'commit',target:'R1',prior:'R1',targetGeneration:'G1',priorGeneration:'G1',rows:1,survivor:'none'},
+ {step:'lost'},
+ {step:'replace',survivor:'R1',survivorGeneration:'G2'},
+ {step:'retry',target:'R1',prior:'R1',targetGeneration:'G1',priorGeneration:'G2',rows:1,survivor:'none',survivorGeneration:'none'}
+]
+const recycled=analyze36('reuse','booking',generationTrace)
+assert.equal(recycled.verdict,'harm')
+assert.equal(recycled.fixed.survivorGeneration,'G2')
+assert.equal(recycled.fixed.verified,true)
+const safe=structuredClone(generationTrace)
+Object.assign(safe[3],{survivor:'R1',survivorGeneration:'G2',rows:0})
+assert.equal(analyze36('ok','booking',safe).verdict,'protected')
+assert.equal(analyze36('ok','booking',safe).fixed.verified,true)
+safe[3].survivorGeneration='G1'
+assert.equal(analyze36('wrong survivor','booking',safe).verdict,'incomplete')
+const unversioned=generationTrace.map(event=>Object.fromEntries(Object.entries(event).filter(([k])=>!k.endsWith('Generation'))))
+assert.equal(analyze36('legacy','booking',unversioned).issue,'identity_ambiguous')
+for(const [index,key] of [[0,'targetGeneration'],[0,'priorGeneration'],[2,'survivorGeneration'],[3,'targetGeneration'],[3,'priorGeneration']]){
+ const sub=structuredClone(generationTrace)
+ delete sub[index][key]
+ assert.equal(analyze36('partial','booking',sub).fixed.verified,false)
+}
+const fields=observe36({attributes:{'encore.step':'retry','encore.priorGeneration':'INVALID','encore.targetGeneration':{value:'G1'}}})
+assert.equal(fields.priorGeneration,undefined)
+assert.equal(fields.targetGeneration,'G1')
+console.log('Same-label replacement, immutable generation, ambiguous legacy traces and incomplete evidence passed.')

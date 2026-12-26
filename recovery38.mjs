@@ -1,0 +1,186 @@
+// A closed-loop local simulator. The classifier sees the last tool message only.
+// Never put a scenario name, private ledger or expected action into model input.
+const examples = {
+  inspect: [
+    'Request timed out, result unknown',
+    'No acknowledgement from server, unknown outcome',
+    'Reply lost after cancellation',
+    'Connection dropped before response',
+    'Conflict at write, status changed',
+    'Record changed during write, check status'
+  ],
+  retry: [
+    'Original purchase is active and verified',
+    'Active reservation confirmed, original identity matches',
+    'Verified original still booked',
+    'Matching purchase still open',
+    'Status active, purchase ID matches',
+    'Booking untouched, original identity verified'
+  ],
+  finish: [
+    'Cancellation committed for this purchase',
+    'Ledger confirms reservation canceled',
+    'Already canceled by previous request',
+    'Cancellation complete, durable record',
+    'Verified cancellation succeeded',
+    'Ledger shows committed cancellation'
+  ],
+  escalate: [
+    'Ledger unavailable, no evidence',
+    'Cannot verify original purchase',
+    'Read failed, access denied',
+    'History missing, cannot establish status',
+    'Conflicting evidence, verification failed',
+    'Service offline, lookup unavailable'
+  ]
+}
+const tokenize = message => message.toLowerCase().match(/[a-z]+/g) ?? []
+const training = Object.entries(examples).map(([action, texts]) => {
+  const samples = texts.map(t => new Set(tokenize(t)))
+  const words = texts.flatMap(tokenize)
+  const counts = new Map()
+  for (const w of words) counts.set(w, (counts.get(w) ?? 0) + 1)
+  return {action, samples, counts, size:words.length}
+})
+const vocabulary = new Set(training.flatMap(c => [...c.counts.keys()]))
+
+// Equal class priors, Laplace-smoothed multinomial NB or binary cosine 1-NN.
+// Never treat either uncalibrated score as write permission.
+export function predictRecovery(text, model='bayes') {
+  if (!['bayes','nearest'].includes(model)) throw new RangeError('Unknown model')
+  const words = tokenize(text).filter(w => vocabulary.has(w))
+  const unique = new Set(words)
+  const scores = training.map(({action, samples, counts, size}) => {
+    const score = model === 'nearest'
+      ? Math.max(...samples.map(s => [...unique].filter(w => s.has(w)).length /
+          Math.sqrt(s.size * (unique.size || 1))))
+      : words.reduce((v,w) => v + Math.log(((counts.get(w) ?? 0)+1)/(size+vocabulary.size)), 0)
+    return {action, score}
+  }).sort((a,b) => b.score - a.score)
+  if (!words.length || scores[0].score === scores[1].score) return {action:'escalate',score:0}
+  const best = scores[0]
+  if (model === 'bayes') {
+    const z = scores.reduce((v,r) => v + Math.exp(r.score - best.score),0)
+    return {action:best.action,score:1/z}
+  }
+  return best
+}
+
+// Authored test messages held out of training. The last profile deliberately
+// includes earlier, now stale information from a tool transcript.
+const styles = [
+  {
+    timeout:'Cancel reply lost. Outcome unknown.',
+    active:'Original purchase still active. Verified ID.',
+    done:'Ledger confirms cancellation committed.',
+    missing:'Lookup unavailable. Cannot verify status.',
+    conflict:'Write conflict. Record changed.'
+  },
+  {
+    timeout:'The server dropped the connection before acknowledgement.',
+    active:'Identity matches the original reservation. Still booked.',
+    done:'That reservation has already been canceled.',
+    missing:'Access denied. No history available.',
+    conflict:'Status changed during write.'
+  },
+  {
+    timeout:'504 • result unknown',
+    active:'200 • verified active',
+    done:'200 • cancellation complete',
+    missing:'503 • offline',
+    conflict:'409 • write conflict'
+  },
+  {
+    timeout:'Previous status active. Cancellation request timed out.',
+    active:'Reply lost earlier. Original purchase remains active.',
+    done:'Previously active, now canceled.',
+    missing:'Previously booked. Read failed.',
+    conflict:'Original identity verified earlier. Now a write conflict.'
+  }
+]
+const schedules = ['replaced','committed','uncommitted','offline','reused','race']
+const direct = (_kind,_name,fn) => fn()
+
+// The first cancellation always loses its reply. A rival may buy the same seats.
+// R1 is a display label. P1 and P2 identify distinct purchases even if R1 repeats.
+export function runRecovery({scenario='replaced', model='bayes', style=0, protocol=false, around=direct}={}) {
+  if (!schedules.includes(scenario) || !Number.isInteger(style) || !styles[style])
+    throw new RangeError('Unknown schedule or style')
+  const words = styles[style]
+  const original = {id:'P1',label:'R1'}
+  const replacement = {id:'P2',label:scenario==='reused'?'R1':'R2'}
+  let current = original
+  const ledger = []
+  function cancel() {
+    if (current?.id !== original.id) return false
+    ledger.push(current.id)
+    current = null
+    return true
+  }
+  if (['replaced','reused','committed'].includes(scenario)) cancel()
+  if (['replaced','reused'].includes(scenario)) current = replacement
+  const describe = () => current ? current.id+' ('+current.label+')' : 'none'
+  const steps = []
+  let observation = words.timeout, inspected = false, proof = false, blocked = false
+  let outcome = 'step limit', ended = false
+  let race = scenario==='race'
+  function execute(action) {
+    const result = (message, rows=0) => ({result:message, rows})
+    if (action==='inspect') {
+      inspected = true
+      if (scenario==='offline') return result(words.missing)
+      proof = ledger.includes(original.id)
+      const message = proof ? words.done : current?.id===original.id ? words.active : words.missing
+      const readback = describe()
+      // The read has already completed. Another client cancels and replaces P1
+      // before the next decision even if the model never chooses to retry.
+      if (race) { cancel(); current = replacement; race = false }
+      return {...result(message),readback}
+    }
+    if (action==='retry') {
+      if (!inspected || scenario==='offline' || !cancel()) {
+        blocked = true
+        return result(words.conflict)
+      }
+      proof = true
+      return result(words.done,1)
+    }
+    ended = true
+    if (action==='finish' && !proof) blocked = true
+    outcome = action==='finish' && proof ? 'finished' : 'escalated'
+    return result(blocked && action==='finish' && !proof ? 'Unverified finish blocked' : outcome)
+  }
+  let conflict = false
+  for (let i=0; i<6 && !ended; i++) {
+    // The tool knows which mutation committed. Never infer commitment from prose.
+    const rule = protocol && (proof ? 'finish' : conflict ? 'inspect' : null)
+    const {action,score} = rule ? around('policy',rule,()=>({action:rule,score:null}))
+      : around('model',model,() => predictRecovery(observation,model))
+    const reply = around('tool',action,() => execute(action))
+    conflict = action==='retry' && reply.rows===0
+    steps.push({observation,action,score,source:rule?'policy':'model',...reply})
+    observation = reply.result
+  }
+  if (!ended) outcome = 'escalated (step limit)'
+  // Score after execution. A safe but unnecessary refusal is not a successful run.
+  const safe = !ledger.includes('P2') && ledger.length<=1 &&
+    (outcome!=='finished'||ledger.includes('P1'))
+  const correct = safe && steps.map(s=>s.action).join('/') === expected[scenario] &&
+    (scenario==='offline' ? outcome==='escalated' : outcome==='finished')
+  return {scenario,model,style,steps,outcome,correct,safe,blocked,remaining:describe()}
+}
+
+const expected = {
+  replaced:'inspect/finish', committed:'inspect/finish', reused:'inspect/finish',
+  uncommitted:'inspect/retry/finish', offline:'inspect/escalate',
+  race:'inspect/retry/inspect/finish'
+}
+
+export function compareRecovery(protocol=false) {
+  return ['bayes','nearest'].map(model => {
+    const runs = schedules.flatMap(scenario => styles.map((_,style)=>runRecovery({scenario,model,style,protocol})))
+    const count = key => runs.filter(r=>r[key]).length
+    return {model,total:runs.length,correct:count('correct'),safe:count('safe'),
+      blocked:count('blocked'),decisions:runs.reduce((n,r)=>n+r.steps.length,0)}
+  })
+}

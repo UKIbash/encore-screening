@@ -1,4 +1,4 @@
-import {transaction, child, delivery, report36} from './telemetry.mjs?v=37'
+import {transaction, child, delivery, report36} from './telemetry.mjs?v=38'
 import {classify, permitted} from './classifier36.mjs?v=36'
 import {infer, authorize} from './router.mjs?v=36'
 
@@ -101,7 +101,7 @@ function panel(name,label,title){
 root.innerHTML=`
  <small class="eyebrow36">Live experiment · Sentry SDK + IndexedDB</small>
  <h1>Can a successful retry erase a new purchase?</h1>
- <p id="question36"></p>
+ <p id="question36"></p><p><a href="#ledger">Kill a worker after commit and find the missing span &rarr;</a></p>
  <div class="control36"><label for="domain36">Scenario</label>
  <select id="domain36"><option value="booking">Booking</option><option value="refund">Refund</option><option value="cloud">Cloud resource</option></select>
  <button type="button" class="primary" id="run36">Run Failure Experiment</button>

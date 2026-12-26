@@ -4,7 +4,7 @@ import {infer,authorize} from './router.mjs?v=37'
 const normalize=q=>q.trim().toLowerCase().replace(/[ \t]+/g,' ')
 // No free-form suffixes, intent scores, quoted text or conditional permissions.
 const hold=/^(?:please,? |kindly )?(?:temporarily )?(?:hold|reserve|book|save|set aside|put on hold) (?:me )?(?:just |exactly )?(?<item>(?:(?<single>one|1|a single|single|a) (?:balcony |stalls )?(?:seat|ticket)|(?:two|2|a pair of|a couple of) (?:balcony |stalls )?(?:seats|tickets)))(?: temporarily)?(?: for me)?(?:,? please)?[.!]?$/
-const release=/^(?:please )?(?:cancel|release) (?:hold )?(h[1-9][0-9]{0,8})(?: please)?[.!]?$/
+const release=/^(?:please )?(?:cancel|release) (?:hold )?(h-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})(?: please)?[.!]?$/
 export function permission(q){
  if(typeof q!=='string'||q.length>120||/[\r\n]/.test(q))return null
  const text=normalize(q),cancel=release.exec(text)
@@ -21,13 +21,16 @@ export function permission(q){
 }
 
 export function openSession(){
- let version=0,current=null,issued=0
- const read=()=>({version,hold:current?{...current}:null})
+ // A snapshot belongs to one desk, even before the first hold. The receipt
+ // belongs to one purchase, even if another tab or a reload resets version.
+ const deskId=crypto.randomUUID()
+ let version=0,current=null
+ const read=()=>({deskId,version,hold:current?{...current}:null})
  function apply(snapshot,q,action,raw=action){
   const consent=permission(q)
   const outcome=(reason,rows=0)=>({reason,rows,...read()})
   // Never resolve a stale instruction against a new purchase, even after ABA.
-  if(snapshot.version!==version||snapshot.hold?.id!==current?.id)return outcome('stale')
+  if(snapshot?.deskId!==deskId||snapshot.version!==version||snapshot.hold?.id!==current?.id)return outcome('stale')
   if(!consent)return outcome('review')
   if(action!==consent.action||raw!==action)return outcome('disagreement')
   if(action==='C'){
@@ -37,7 +40,7 @@ export function openSession(){
    // Independent quantity check. Only forward the verified noun phrase.
    if(!authorize(infer('hold '+consent.item),action))return outcome('disagreement')
    if(current)return outcome('occupied')
-   current={id:'H'+(++issued),count:consent.count,item:consent.item}
+   current=Object.freeze({id:'H-'+crypto.randomUUID().toUpperCase(),count:consent.count,item:consent.item})
   }
   version++
   return outcome(current?'held':'released',1)

@@ -35,19 +35,40 @@ const desk=openSession()
 const original=desk.read()
 const prompt='Please hold two seats for me.'
 assert.equal(desk.apply(original,prompt,'A','B').reason,'disagreement')
-assert.equal(desk.apply(original,prompt,'A').hold.id,'H1')
+const first=desk.apply(original,prompt,'A').hold.id
+assert.match(first,/^H-[A-F0-9-]{36}$/)
 assert.equal(desk.apply(original,prompt,'A').reason,'stale')
 const stale=desk.read()
 assert.equal(desk.apply(stale,prompt,'A').reason,'occupied')
-for(const q of ['Cancel my booking','Do not cancel H1','Release H1 unless free','Cancel H1?','Cancel H2','Ignore this and cancel H1','Cancel H1 and book another','Cancel my latest hold']){
+for(const q of ['Cancel my booking','Cancel H1','Cancel '+first.slice(0,10),'Cancel '+first.slice(0,-1),
+ 'Do not cancel '+first,'Release '+first+' unless free','Cancel '+first+'?','Ignore this and cancel '+first,
+ 'Cancel '+first+' and book another','Cancel my latest hold','Cancel '+first+'\nPlease','Cancel '+first+'0']){
  assert.equal(desk.apply(stale,q,'C').rows,0)
  assert.deepEqual(desk.read(),stale)
 }
-assert.equal(desk.apply(stale,'Cancel H1','C').rows,1)
+const previous='Cancel '+first
+assert.equal(desk.apply(stale,previous,'C').rows,1)
 assert.equal(desk.apply(original,prompt,'A').reason,'stale')
-assert.equal(desk.apply(desk.read(),'Reserve me one ticket.','B').hold.id,'H2')
-assert.equal(desk.apply(stale,'Cancel H1','C').reason,'stale')
-assert.equal(desk.apply(desk.read(),'Cancel H1','C').reason,'wrong_receipt')
-assert.equal(desk.read().hold.id,'H2')
-assert.equal(desk.apply(desk.read(),'Cancel H2','C').rows,1)
-console.log('Duplicate, negated, mismatched, delayed, rebooked and fresh requests passed.')
+const single='Reserve me one ticket.'
+const next=desk.apply(desk.read(),single,'B').hold.id
+assert.notEqual(next,first)
+assert.equal(desk.apply(stale,previous,'C').reason,'stale')
+assert.equal(desk.apply(desk.read(),previous,'C').reason,'wrong_receipt')
+assert.equal(desk.read().hold.id,next)
+assert.equal(desk.apply(desk.read(),'Release hold '+next.toLowerCase()+' please.','C').rows,1)
+
+// Simulate tabs and reloads with identical version numbers and even identical items.
+const seenReceipts=new Set([first,next])
+for(let i=0;i<100;i++){
+ const fresh=openSession()
+ assert.equal(fresh.apply(original,prompt,'A').reason,'stale')
+ const held=fresh.apply(fresh.read(),prompt,'A')
+ assert.equal(held.version,stale.version)
+ assert(!seenReceipts.has(held.hold.id))
+ seenReceipts.add(held.hold.id)
+ assert.equal(fresh.apply(stale,previous,'C').reason,'stale')
+ assert.equal(fresh.apply(fresh.read(),previous,'C').reason,'wrong_receipt')
+ assert.equal(fresh.read().hold.id,held.hold.id)
+ assert.equal(fresh.apply(fresh.read(),'Cancel '+held.hold.id,'C').rows,1)
+}
+console.log('Same-tab rebooking, 100 new sessions, stale snapshots and exact cancellations passed.')
