@@ -57,7 +57,11 @@ jobs:
           node classifier36-test.mjs
           unzip -q -j sgd.zip '*/train/dialogues_*.json' -d train
           node reliability36.mjs cases.json train
-          curl -fsSL --retry 5 https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv -o hotels.csv
+          # Keep the independent SHA-256 check in hotel35.py for both transports.
+          revision=d75aaa0d31596ad6487ae0db20138067d301e031
+          dataset=data/2020/2020-02-11/hotels.csv
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/rfordatascience/tidytuesday/$revision/$dataset" -o hotels.csv ||
+            curl -fsSL --retry 3 -H 'Accept: application/vnd.github.raw+json' "https://api.github.com/repos/rfordatascience/tidytuesday/contents/$dataset?ref=$revision" -o hotels.csv
           python hotel35.py hotels.csv > reproduced.json
           python -c "import json; assert json.load(open('hotel35.json')) == json.load(open('reproduced.json'))"
           git diff --exit-code --stat -- predictions.csv
