@@ -16,7 +16,7 @@ We froze the quantized Qwen2.5-0.5B weights. We changed the instruction and fitt
 
 [See every decision](scores34.json). The extra cases use 16 unique messages per label, excluding earlier texts and training commands. They include domains outside the demo. We selected by ascending SHA-256 of v34 plus key within each class, up to 120 characters, from the same external manifest as before. These are exploratory results. During development we saw partial scores, so this is not a blind evaluation. The old prompt was only scored on the first 24. Agreement trades coverage for fewer mistakes. Quantity labels do not confer permission to book.
 
-Use the manifest below, then run **node extract34.mjs manifest.json subset.json** with Chrome and Playwright, followed by **node fit34.mjs** on a scratch copy. The [browser worker](worker34.mjs) runs locally. The 108 calls include training. Expect timing differences.
+Use the manifest below, then run **node extract34.mjs cases.json subset.json** with Chrome and Playwright, followed by **node fit34.mjs** on a scratch copy. The [browser worker](worker34.mjs) runs locally. The 108 calls include training. Expect timing differences.
 
 ## When does a stronger write check go too far?
 
