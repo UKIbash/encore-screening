@@ -4,6 +4,25 @@
 
 This is a self-run evaluation on external labels. The authors of the datasets did not evaluate Encore. These are language components, not thousands of bookings or Qwen calls. The model and label mapping were committed locally in [7192324](https://github.com/UKIbash/encore-screening/commit/7192324) before the first full scoring run. The overlap audit followed that run.
 
+## Can Qwen leave counting to code?
+
+[126 predictions](scores35.json) · [Hybrid logic](hybrid35.mjs) · [Frozen selection and rule](https://github.com/UKIbash/encore-screening/commit/abda775)
+
+Qwen's three-class linear readout frequently swapped one and two. The hybrid keeps a Qwen cancellation prediction. Otherwise a deterministic parser reads the quantity or asks for review. The original prediction must still agree before any tool can write. Qwen weights are unchanged. There is no independent quantity vote because the instant router uses that same parser.
+
+| Set | Qwen + trained readout | Hybrid | Instant |
+|---|---:|---:|---:|
+| Prior 72 decisions replayed | 42 | 62 | 71 |
+| 18 new pairs | 6 | 16 | 17 |
+| 18 new singles | 9 | 14 | 16 |
+| 6 new cancellations | 5 | 5 | 6 |
+| 12 unsupported counts | 0 | 9 | 12 |
+| Total new cases | 20/54 | 44/54 | 51/54 |
+
+The earlier readout cannot output review. Excluding unsupported counts gives 20/42 versus 35/42. Another exploratory prompt using digits got 38/72 on the old set. The 54 new Chrome decisions used different texts from the same public datasets, already used to evaluate the instant router. The prompts contain no booking authorization labels. The revised policy allowed **zero of 126** through the hybrid. This is a severe usability cost if users expect free-form requests to execute. Only explicit, narrowly worded commands may pass. See **node policy-test.mjs** for 590 separate policy cases. The interactive demo already holds R1, so a hold command cannot create a second reservation there.
+
+After creating cases.json below, run **python select35.py cases.json fresh.json**, **node sample35.mjs fresh.json** (Chrome, Playwright and a 513 MB download) and **node score35.mjs cases.json new-predictions.json**. The last step recomputes hybrid outcomes from the old and new predictions.
+
 ## Historical production records
 
 [Interactive study](https://ukibash.github.io/encore-screening/?v=35#lab) · [Counts](hotel35.json) · [Independent Python and SQL implementations](hotel35.py)

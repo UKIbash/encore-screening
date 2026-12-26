@@ -78,7 +78,7 @@ table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1p
 <label for="domain33">Inspect a domain</label> <select id="domain33"><option>Restaurant</option><option>Event</option><option>Movie</option><option>Flight</option><option>Ride</option></select>
 <p id="count33" role="status">185 of 203 matched · 18 misses</p></article></div>
 <h3>What changed for Qwen?</h3>
-<p>Across 72 examples, the trained Qwen head matched 42 labels. Using Qwen for cancellation intent and rules for seat counts raised that to 62. The new authorization check paused on all 72. A matching label alone cannot authorize a write.</p>
+<p>On 54 new examples the trained Qwen head matched 20 labels. Using Qwen for cancellation intent and rules for seat counts raised that to 44. The instant router matched 51. All 54 paused under the stricter hybrid policy. These labels describe language, not permission to write.</p>
 <h3>Two clients, one locked row</h3>
 <p>Across 120 replacement tests in local PostgreSQL, the seat check deleted 40 of 40 replacements, the customer check deleted 20 of 40, and the receipt check deleted 0 of 40. All 30 valid cancellations worked. Half the replacement tests verified a real lock wait.</p>
 <p><a href="https://github.com/UKIbash/encore-screening/blob/main/evaluation.md">Reproduce the tests and inspect individual predictions</a></p></details>

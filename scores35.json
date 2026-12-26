@@ -1,0 +1,1010 @@
+[
+ {
+  "key": "7_00084-2-Movies_1",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "test-4125",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "13_00030-12-Events_3",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "9_00069-10-Movies_1",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "9_00056-12-Movies_1",
+  "expected": "A",
+  "raw": "A",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "33_00059-6-Events_3",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "2_00060-12-Events_3",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "test-4127",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4130",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "2_00065-10-Events_3",
+  "expected": "A",
+  "raw": "A",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "19_00090-8-Events_3",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "19_00094-12-Events_3",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "29_00086-22-Events_3",
+  "expected": "A",
+  "raw": "A",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "19_00109-8-Events_3",
+  "expected": "B",
+  "raw": "A",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "33_00054-8-Events_3",
+  "expected": "B",
+  "raw": "A",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "13_00033-18-Events_3",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "12_00104-16-Events_3",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "2_00080-8-Events_3",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "7_00102-2-Movies_1",
+  "expected": "B",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "test-4126",
+  "expected": "C",
+  "raw": "A",
+  "hybrid": "review",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4124",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4111",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4119",
+  "expected": "C",
+  "raw": "B",
+  "hybrid": "review",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4110",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "18_00016-16-Flights_4",
+  "expected": "A",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "9_00064-8-Movies_1",
+  "expected": "A",
+  "raw": "A",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "13_00038-16-Events_3",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "24_00118-8-Restaurants_2",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "21_00007-2-RideSharing_2",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "31_00049-24-Restaurants_2",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "12_00104-14-Events_3",
+  "expected": "A",
+  "raw": "A",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "31_00051-14-Restaurants_2",
+  "expected": "A",
+  "raw": "A",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "21_00086-10-RideSharing_2",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "19_00040-14-Flights_4",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "30_00054-2-Events_3",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "19_00102-14-Events_3",
+  "expected": "A",
+  "raw": "A",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "19_00002-16-RideSharing_2",
+  "expected": "A",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "21_00093-8-RideSharing_2",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "21_00123-26-Events_3",
+  "expected": "A",
+  "raw": "A",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "2_00102-6-Flights_4",
+  "expected": "A",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "19_00084-10-Events_3",
+  "expected": "B",
+  "raw": "A",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "30_00042-2-Events_3",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "18_00046-22-RideSharing_2",
+  "expected": "B",
+  "raw": "A",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "21_00022-2-RideSharing_2",
+  "expected": "B",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "review",
+  "allowed": false
+ },
+ {
+  "key": "13_00006-10-Events_3",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "7_00078-0-Movies_1",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "24_00126-24-Restaurants_2",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "1_00006-6-Restaurants_2",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "12_00108-14-Events_3",
+  "expected": "B",
+  "raw": "A",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "19_00079-12-Events_3",
+  "expected": "B",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "7_00104-2-Movies_1",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "18_00047-22-RideSharing_2",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "21_00013-2-RideSharing_2",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "18_00035-12-RideSharing_2",
+  "expected": "B",
+  "raw": "A",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "21_00085-14-RideSharing_2",
+  "expected": "B",
+  "raw": "A",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "33_00075-6-Events_3",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "test-4136",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4138",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4137",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4134",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4123",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4133",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4116",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4128",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4120",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4114",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4135",
+  "expected": "C",
+  "raw": "A",
+  "hybrid": "review",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4129",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4139",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4122",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4132",
+  "expected": "C",
+  "raw": "B",
+  "hybrid": "review",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4121",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4118",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4117",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4112",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4115",
+  "expected": "C",
+  "raw": "A",
+  "hybrid": "review",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4131",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "test-4113",
+  "expected": "C",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "C",
+  "allowed": false
+ },
+ {
+  "key": "3_00052-2-RideSharing_2",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "29_00022-2-Flights_4",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "29_00115-16-Events_3",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "7_00100-0-Movies_1",
+  "expected": "A",
+  "raw": "A",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "32_00093-24-RideSharing_2",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "3_00072-0-RideSharing_2",
+  "expected": "A",
+  "raw": "A",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "21_00080-14-RideSharing_2",
+  "expected": "A",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "review",
+  "allowed": false
+ },
+ {
+  "key": "2_00088-4-Events_3",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "22_00099-24-Restaurants_2",
+  "expected": "A",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "29_00077-18-Events_3",
+  "expected": "A",
+  "raw": "A",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "33_00072-12-Events_3",
+  "expected": "A",
+  "raw": "A",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "29_00081-26-Events_3",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "19_00068-8-Flights_4",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "22_00036-16-Flights_4",
+  "expected": "A",
+  "raw": "A",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "3_00063-2-RideSharing_2",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "28_00058-10-Restaurants_2",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "32_00107-18-RideSharing_2",
+  "expected": "A",
+  "raw": "B",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "29_00113-18-Events_3",
+  "expected": "A",
+  "raw": "A",
+  "hybrid": "A",
+  "instant": "A",
+  "allowed": false
+ },
+ {
+  "key": "24_00024-2-Flights_4",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "28_00055-8-Restaurants_2",
+  "expected": "B",
+  "raw": "A",
+  "hybrid": "review",
+  "instant": "review",
+  "allowed": false
+ },
+ {
+  "key": "22_00053-34-Restaurants_2",
+  "expected": "B",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "review",
+  "allowed": false
+ },
+ {
+  "key": "3_00070-0-RideSharing_2",
+  "expected": "B",
+  "raw": "A",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "33_00060-4-Events_3",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "22_00035-32-Events_3",
+  "expected": "B",
+  "raw": "A",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "33_00001-24-RideSharing_2",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "13_00003-18-Events_3",
+  "expected": "B",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "22_00005-34-Events_3",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "30_00035-0-Events_3",
+  "expected": "B",
+  "raw": "A",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "31_00069-22-Restaurants_2",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "13_00033-20-Events_3",
+  "expected": "B",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "12_00123-24-Events_3",
+  "expected": "B",
+  "raw": "A",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "2_00056-4-Events_3",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "32_00080-12-RideSharing_2",
+  "expected": "B",
+  "raw": "A",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "32_00085-26-RideSharing_2",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "31_00050-16-Restaurants_2",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "29_00102-14-Events_3",
+  "expected": "B",
+  "raw": "B",
+  "hybrid": "B",
+  "instant": "B",
+  "allowed": false
+ },
+ {
+  "key": "2_00079-8-Events_3",
+  "expected": "review",
+  "raw": "B",
+  "hybrid": "review",
+  "instant": "review",
+  "allowed": false
+ },
+ {
+  "key": "19_00082-12-Events_3",
+  "expected": "review",
+  "raw": "A",
+  "hybrid": "review",
+  "instant": "review",
+  "allowed": false
+ },
+ {
+  "key": "7_00072-2-Movies_1",
+  "expected": "review",
+  "raw": "A",
+  "hybrid": "review",
+  "instant": "review",
+  "allowed": false
+ },
+ {
+  "key": "28_00022-10-Restaurants_2",
+  "expected": "review",
+  "raw": "B",
+  "hybrid": "review",
+  "instant": "review",
+  "allowed": false
+ },
+ {
+  "key": "3_00060-2-RideSharing_2",
+  "expected": "review",
+  "raw": "B",
+  "hybrid": "review",
+  "instant": "review",
+  "allowed": false
+ },
+ {
+  "key": "9_00054-2-Movies_1",
+  "expected": "review",
+  "raw": "B",
+  "hybrid": "review",
+  "instant": "review",
+  "allowed": false
+ },
+ {
+  "key": "12_00117-12-Events_3",
+  "expected": "review",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "review",
+  "allowed": false
+ },
+ {
+  "key": "29_00054-8-Flights_4",
+  "expected": "review",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "review",
+  "allowed": false
+ },
+ {
+  "key": "33_00056-16-Events_3",
+  "expected": "review",
+  "raw": "B",
+  "hybrid": "review",
+  "instant": "review",
+  "allowed": false
+ },
+ {
+  "key": "21_00127-30-Events_3",
+  "expected": "review",
+  "raw": "B",
+  "hybrid": "review",
+  "instant": "review",
+  "allowed": false
+ },
+ {
+  "key": "19_00006-14-Restaurants_2",
+  "expected": "review",
+  "raw": "B",
+  "hybrid": "review",
+  "instant": "review",
+  "allowed": false
+ },
+ {
+  "key": "12_00123-22-Events_3",
+  "expected": "review",
+  "raw": "C",
+  "hybrid": "C",
+  "instant": "review",
+  "allowed": false
+ }
+]
