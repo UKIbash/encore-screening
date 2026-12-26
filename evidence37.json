@@ -1,0 +1,46 @@
+{
+  "codes": [
+    200,
+    200,
+    200,
+    200
+  ],
+  "evidence": [
+    {
+      "kind": "duplicate",
+      "credits": 2,
+      "trace": "355c957ca65a48fcae74770c72400f04",
+      "root": "b1b816b16b0078f0",
+      "retry": "b59b599edc692df5",
+      "regression": "979ac759be16a3f8",
+      "issue": "duplicate"
+    },
+    {
+      "kind": "duplicate",
+      "credits": 1,
+      "trace": "06553c834f7b4c228c70ea678da01564",
+      "root": "80e9ddc6ffaef73d",
+      "retry": "bb68c8e21455e3f0",
+      "regression": "a83105f4cdb63a30",
+      "issue": "once"
+    },
+    {
+      "kind": "missing",
+      "credits": 0,
+      "trace": "75d56a7d40204c29b1f61168eb75d0a7",
+      "root": "ab0a4a4a47a50401",
+      "retry": "a561e41c323e9e1e",
+      "regression": "a55aab50d85b21bf",
+      "issue": "missing"
+    },
+    {
+      "kind": "missing",
+      "credits": 1,
+      "trace": "cc505993ccd94124b62717d33347261b",
+      "root": "97b580b18eb5a4ac",
+      "retry": "a5f48df34e514a85",
+      "regression": "a0a502694132f473",
+      "issue": "once"
+    }
+  ]
+}

@@ -18,7 +18,7 @@ Run **node execution37-test.mjs** and **node execution37-external.mjs dev** usin
 
 ## Live detector and independent readback
 
-[Run one experiment](https://ukibash.github.io/encore-screening/?v=37#experiment) · [Sanitized SDK summaries, six traces](evidence36.json) · [Clean runner](https://github.com/UKIbash/encore-screening/actions/runs/51932214760)
+[Run one experiment](https://ukibash.github.io/encore-screening/?v=37#experiment) · [Sanitized SDK summaries, six traces](evidence36.json) · [Clean runner](https://github.com/UKIbash/encore-screening/actions/runs/51934104365)
 
 One click dispatches two real in-browser policies against separate IndexedDB records with the same synthetic starting state. A multinomial naïve Bayes classifier trained on 32 authored examples proposes a tool. An independent allowlist checks it. No external booking, payment or cloud resource is touched. The browser Qwen model is a separate optional live path.
 
