@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,"><title>Encore · Six saved Sentry traces</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#302050,transparent 55%),#0b0914;color:#f9f6ff;font:16px/1.55 system-ui,sans-serif;min-height:100vh}
+main{max-width:1140px;width:92%;margin:auto;padding:24px 0 50px}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #504565;padding-bottom:18px}a{color:#e4d6ff;text-underline-offset:4px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-.04em;margin:24px 0 10px}h2{font-size:22px;line-height:1.2;margin:6px 0}
+p{margin:10px 0;color:#dbd6e8}nav{justify-content:flex-start;margin:20px 0}
+nav a{font-weight:600;padding:10px 15px;border:1px solid #7d669c;background:#221936;border-radius:10px;text-decoration:none}
+nav a[aria-current]{background:#d8baff;color:#201333}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0}
+article{overflow-wrap:anywhere;border:1px solid #53466b;border-top:3px solid #ffb5ce;border-radius:16px;background:#171327;padding:18px}
+article+article{border-top-color:#82e1cf}
+small,code,time,pre{font:13px/1.5 ui-monospace,monospace;color:#d9c5fa}
+small{font-weight:700;letter-spacing:.06em}details{border-top:1px solid #4a405d}summary{cursor:pointer;padding:12px 0;font-weight:600}summary:hover{color:#d0baff}
+time{float:right;margin:2px 0 0 8px}pre{white-space:pre-wrap;background:#100e19;padding:12px;border-radius:9px}
+.child{margin-left:10px;border-left:2px solid #6a538a;padding-left:14px}
+:focus-visible{outline:3px solid #ffe299;outline-offset:3px}#note{padding:12px 16px;border-radius:12px;background:#28203b}
+@media(max-width:740px){#pair{grid-template-columns:1fr}nav a{padding:9px 10px;font-size:14px}article{padding:14px}}
+</style></head>
+<body><main><header><a href="./?v=41#experiment">← Encore / Live experiment</a><a href="evidence38.json">Raw span trees</a></header>
+<h1>When the trace says “no retry”</h1>
+<p>Compare the root with the actual tool calls. Expand any span to see its IDs, timings and recorded fields.</p>
+<nav aria-label="Compare saved traces"><a href="#decisions">Agent decisions</a><a href="#receipt">Reused receipt</a><a href="#crash">Worker crash</a></nav>
+<p id="note" role="status">Loading six saved traces…</p>
+<div id="pair"></div>
+<p>These are sanitized outbound Sentry SDK records from synthetic runs. The six saved ingest responses were HTTP 200. This viewer cannot confirm hosted retention. Duration is calculated from each span’s timestamps.</p>
+<a href="https://github.com/UKIbash/encore-screening/blob/main/verify40.mjs">Check the original evidence offline</a>
+</main><script type="module" src="traces41.mjs"></script></body></html>

@@ -19,7 +19,7 @@ el('ledger').innerHTML=`
 <button class="primary" id="run38">Kill worker &amp; reconcile</button></div>
 <p role="status" id="status38"></p>
 <div id="out38" class="grid"></div>
-<p class="note38">Synthetic transactions in this browser. Only completed spans are captured locally. No payment provider or telemetry upload. <a href="sandbox38.json">Inspect the separate HTTP crash runs</a> · <a href="evidence38.json">Six sanitized Sentry uploads</a> · <a href="https://github.com/UKIbash/encore-screening/blob/main/sandbox38.mjs">Reproduce in Node</a></p>
+<p class="note38">Synthetic transactions in this browser. Only completed spans are captured locally. No payment provider or telemetry upload. <a href="sandbox38.json">Inspect the separate HTTP crash runs</a> · <a href="traces.html#crash">Compare the six saved Sentry traces</a> · <a href="https://github.com/UKIbash/encore-screening/blob/main/sandbox38.mjs">Reproduce in Node</a></p>
 <hr>
 <small>02 / Agent recovery · local classifiers</small>
 <h2>Who decides whether to retry?</h2>
