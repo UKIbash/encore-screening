@@ -1,7 +1,7 @@
 const updatedPrompt="Classify the user request into A, B, or C. Respond with one letter.\nA: book two seats\nB: book one seat\nC: cancel, refund, or release a reservation\nExamples:\nReserve a pair -> A\nOne ticket please -> B\nCancel my ticket -> C"
 import {infer,authorize} from './router.mjs?v=37'
 import {propose,offer,choices} from './hybrid35.mjs?v=37'
-import {transaction,child,delivery,report36} from './telemetry.mjs?v=38'
+import {transaction,child,delivery,report36} from './telemetry.mjs?v=40'
 const el=k=>document.getElementById(k)
 import {openSession,permission} from './execution37.mjs?v=38'
 const desk=openSession(),sessionId=crypto.randomUUID()

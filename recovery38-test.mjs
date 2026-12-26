@@ -91,7 +91,7 @@ for(const row of compareRecovery(true)){
   assert.equal(row.correct,24)
   assert.equal(row.safe,24)
   const race=runRecovery({scenario:'race',style:3,model:row.model,protocol:true})
-  assert.deepEqual(race.steps.map(s=>s.source),['model','model','policy','policy'])
+  assert.deepEqual(race.steps.map(s=>s.source),['model','policy','policy'])
   assert.equal(race.remaining,'P2 (R2)')
 }
 console.log('Protocol regression checks passed on the same 24 cases per model')

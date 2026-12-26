@@ -1,4 +1,4 @@
-import {transaction,child,delivery,report36} from './telemetry.mjs?v=38'
+import {transaction,child,delivery,report36} from './telemetry.mjs?v=40'
 import {classify,permitted} from './classifier36.mjs?v=36'
 
 // A unique request key owns a list of issued credits. All mutations and

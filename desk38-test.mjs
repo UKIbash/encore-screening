@@ -16,7 +16,7 @@ for(const width of [1440,390]){
   assert.match(name,/^[\w-]+\.[\w]+$/)
   return route.fulfill({path:fileURLToPath(new URL('./'+name,import.meta.url))})
  })
- await p.goto(base+'?v=39#ledger',{waitUntil:'domcontentloaded'})
+ await p.goto(base+'?v=40#ledger',{waitUntil:'domcontentloaded'})
  await p.addScriptTag({path:createRequire(import.meta.url).resolve('axe-core/axe.min.js')})
  async function check(){
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
@@ -45,6 +45,11 @@ for(const width of [1440,390]){
   for(const data of await p.locator('#decisions38 pre').allTextContents()){
    const {run,capture,trace}=JSON.parse(data)
    assert.ok(run.safe && capture.length>run.steps.length && trace)
+   const root=capture.find(x=>!x.parent_span_id)
+   assert.equal(root.facts['encore.detector_scope'],'decision')
+   assert.equal(root.facts['encore.detector'],'not_applicable')
+   assert.equal(root.facts['encore.retry_calls'],run.steps.filter(x=>x.action==='retry').length)
+   if(scenario==='reused'&&run.model==='bayes')assert.equal(root.facts['encore.retry_proposals'],5)
   }
   if(scenario==='reused')await check()
  }
@@ -54,9 +59,14 @@ for(const width of [1440,390]){
  await p.click('#compare38')
  await p.waitForSelector('#compare38:enabled')
  for(const data of await p.locator('#decisions38 pre').allTextContents()){
-  const {run}=JSON.parse(data)
-  assert.deepEqual(run.steps.map(s=>s.source),['model','model','policy','policy'])
+  const {run,capture}=JSON.parse(data)
+  assert.deepEqual(run.steps.map(s=>s.source),['model','policy','policy'])
   assert.ok(run.correct)
+  const root=capture.find(x=>!x.parent_span_id)
+  assert.equal(root.facts['encore.retry_proposals'],1)
+  assert.equal(root.facts['encore.retry_calls'],0)
+  assert.equal(run.steps[1].proposed,'retry')
+  assert.equal(run.steps[1].readback,'P2 (R2)')
  }
  assert.equal(await p.locator('#decisions38 pre').count(),3)
  await check()

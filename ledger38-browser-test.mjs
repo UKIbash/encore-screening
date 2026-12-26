@@ -44,7 +44,8 @@ try{
    if(span!==root)assert.equal(span.parent_span_id,root.span_id)
    assert.ok(span.end_timestamp>=span.start_timestamp)
   }
-  if(r.mode==='reuse')assert.equal(root.attributes['encore.detector'],r.verdict)
+  assert.equal(root.attributes['encore.detector_scope'],'journal')
+  assert.equal(root.attributes['encore.detector'],r.verdict)
   assert.equal(r.capture.find(x=>x.attributes['sentry.op']==='encore.reconcile').attributes['encore.verdict'],r.verdict)
   console.log(r.mode,r.guarded,r.verdict,r.findings.join(','),r.capture.length,'SDK spans')
  }

@@ -2,6 +2,58 @@ const $=id=>document.getElementById(id)
 const make=(p,t,s,c='')=>{const e=document.createElement(t);e.textContent=s;e.className=c;p.append(e);return e}
 let timer
 const names={customer:'Customer',receipt:'Receipt',seat:'Seats only',same:'Ada',other:'Ben',early:'Early',no_retry:'Reply'}
+// Keep every hash and anchor directly addressable. The native picker gives
+// small screens a complete index even when only part of the rail fits.
+const rail40=$('views40'), links40=[...rail40.querySelectorAll('a')], picker40=$('jump40')
+const prev40=$('prev40'), next40=$('next40')
+for(const link of links40)picker40.add(new Option(link.textContent,link.hash))
+function edges40(){
+ const left=rail40.scrollLeft
+ prev40.disabled=left<1
+ next40.disabled=left+rail40.clientWidth>=rail40.scrollWidth-1
+}
+function show40(link){
+ if(!link)return
+ const box=rail40.getBoundingClientRect(),target=link.getBoundingClientRect()
+ if(target.left<box.left+4)rail40.scrollLeft+=target.left-box.left-4
+ else if(target.right>box.right-4)rail40.scrollLeft+=target.right-box.right+4
+ edges40()
+}
+function current40(){return links40.find(a=>a.hasAttribute('aria-current'))}
+function fit40(){
+ // Measure the entire link row, irrespective of whether the arrows are present.
+ const needs=links40.at(-1).offsetLeft+links40.at(-1).offsetWidth+4>$('rail40').clientWidth
+ prev40.hidden=next40.hidden=!needs
+ picker40.hidden=!needs
+ show40(current40())
+}
+function advance40(direction){
+ const view=rail40.getBoundingClientRect()
+ const ordered=direction>0?links40:[...links40].reverse()
+ const next=ordered.find(link=>{
+  const box=link.getBoundingClientRect()
+  return direction>0?box.right>view.right-3:box.left<view.left+3
+ })
+ if(next)show40(next)
+}
+next40.onclick=()=>advance40(1)
+prev40.onclick=()=>advance40(-1)
+rail40.addEventListener('scroll',edges40,{passive:true})
+rail40.addEventListener('focusin',e=>show40(e.target))
+function return40(){
+ window.scrollTo(0,0)
+ const link=current40()
+ show40(link)
+ link?.focus({preventScroll:true})
+}
+$('back40').onclick=return40
+picker40.onchange=()=>{
+ const hash=picker40.value
+ picker40.selectedIndex=0
+ if(hash===location.hash)return40()
+ else location.hash=hash
+}
+new ResizeObserver(fit40).observe($('rail40'))
 function tab(){
  const active=location.hash==='#audit39'?'experiment':['experiment','ledger','patterns','lab','model','mystery','film','live','verify'].find(k=>'#'+k===location.hash)||(location.hash?'retry':'experiment')
  for(const s of document.querySelectorAll('section'))s.hidden=s.id!==active
@@ -9,6 +61,7 @@ function tab(){
   if(a.hash==='#'+active)a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')
  }
+ fit40()
  if(active!=='film')document.querySelector('video').pause()
  draw()
  if(location.hash==='#audit39')document.getElementById('audit39')?.scrollIntoView()

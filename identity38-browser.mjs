@@ -35,7 +35,7 @@ try{
    await p.waitForSelector('#run25:enabled')
    return p.innerText('#result25')
   }
-  const url=base+'?v=38#live'
+  const url=base+'?v=40#live'
   await page.goto(url,{waitUntil:'domcontentloaded'})
   const first=await begin(page,'#pair37')
   const old='Cancel '+first

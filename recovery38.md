@@ -54,4 +54,4 @@ The test also injects every six-choice script over the four actions in every sch
 
 ## Correcting the loop
 
-Turn on **Use commit & conflict rules**. A verified commit forces finish and a rejected retry triggers another inspection. The transcript labels these policy actions separately. All three combined systems follow the expected paths in 24/24 reruns each. This is a regression check after inspecting the failures. The original baselines remain reproducible with policy overrides off.
+Turn on **Verify decisions against the ledger**. A verified commit forces finish. When a rebooking changes the version after inspection, the gate stops the proposed retry before tool dispatch and requests a new read. See the [evidence requirements and failure controls](safety40.md). The transcript labels these policy actions separately. All three combined systems follow the expected paths in 24/24 reruns each. This is a regression check after inspecting the failures. The original baselines remain reproducible with policy overrides off.

@@ -1,4 +1,4 @@
-import {transaction,child,onLocalSpan38} from './telemetry.mjs?v=38'
+import {transaction,child,onLocalSpan38} from './telemetry.mjs?v=40'
 import {connect38,mutate38,snapshot38} from './ledger38-db.mjs'
 
 /** Single-operation oracle. Join by attempt, never by span order or title.
@@ -33,7 +33,7 @@ export function workerTrial38(id,terminate=true){
  const records=[]
  let interrupted
  return new Promise((resolve,reject)=>{
-  const worker=new Worker(new URL('./ledger38-worker.mjs',import.meta.url),{type:'module'})
+  const worker=new Worker(new URL('./ledger38-worker.mjs?v=40',import.meta.url),{type:'module'})
   const timer=setTimeout(()=>finish(),15000)
   function finish(signal){
    clearTimeout(timer)
@@ -102,13 +102,14 @@ export async function runLedger38(mode,guarded=false,share=false){
     return {span:s.span_id,attempt:a['encore.attempt'],generation:a['encore.generation'],rows:a['encore.rows'],claim:a['encore.claim']}
    })
    const result=reconcile38({authorized,commits:snapshot.commits,spans})
+   root.setAttribute('encore.detector',result.verdict)
    await child('encore.reconcile','Compare journal with completed spans',id,s=>{
     detail(s,{verdict:result.verdict,findings:result.findings.join(',')||'none',
      authorized,commits:snapshot.commits.length,completed:spans.length,
      survivor:snapshot.survivor,credits:snapshot.credits})
    })
    outcome={trace,mode,guarded,authorized,expected:1,spans,...snapshot,...result,interrupted,capture}
-  },share===true,reuse?'booking':'refund')
+  },share===true,reuse?'booking':'refund','journal')
   return outcome
  }finally{
   off()

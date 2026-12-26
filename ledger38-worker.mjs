@@ -1,6 +1,6 @@
 // Run a real transaction in a disposable worker. The coordinator receives only
 // a fault-injection signal, never the tool result. The fault run ends before the tool span can finish.
-import {transaction,child,onLocalSpan38} from './telemetry.mjs?v=38'
+import {transaction,child,onLocalSpan38} from './telemetry.mjs?v=40'
 import {connect38,mutate38} from './ledger38-db.mjs'
 self.onmessage=async ({data:id})=>{
  try{

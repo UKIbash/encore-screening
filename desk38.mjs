@@ -1,5 +1,5 @@
-import {runRecovery,compareRecovery} from './recovery38.mjs?v=39'
-import {transaction,child,onLocalSpan38,delivery} from './telemetry.mjs?v=38'
+import {runRecovery,compareRecovery} from './recovery38.mjs?v=40'
+import {transaction,child,onLocalSpan38,delivery} from './telemetry.mjs?v=40'
 const el=id=>document.getElementById(id)
 const scenarios={
  missing:['Worker crash','A worker credits $25 and dies after the commit. The retry sees no completed credit span. Does it pay again?'],
@@ -26,10 +26,10 @@ el('ledger').innerHTML=`
 <p>Three models read the same first message. Each chooses its next move from the latest tool response. A separate receipt check can refuse a write. Compare their decisions below.</p>
 <div class="controls38"><label for="scenario38">Fault</label><select id="scenario38">${options(cases)}</select>
 <label for="style38">Tool wording</label><select id="style38">${options(['Standard','Variant 2','Variant 3','Variant 4'])}</select>
-<label><input type="checkbox" id="protocol38"> Use commit &amp; conflict rules</label><button class="primary" id="compare38">Compare agents</button></div>
+<label><input type="checkbox" id="protocol38"> Verify decisions against the ledger</label><button class="primary" id="compare38">Compare agents</button></div>
 <p role="status" id="recoveryStatus38"></p>
 <div id="decisions38" class="grid"></div>
-<p class="note38">In-memory simulation with local classifiers, separate from Qwen. No API fees or LLM token counts. These are regression results. The 24 cases combine six schedules with four wordings. Try “Reuse a receipt number” with variant 4, then enable the rules. A verified commit ends recovery. A write conflict forces a fresh read. On 120 separate synthetic messages, time-aware TF-IDF halved mistaken retry predictions from 16 to 8 compared with naive Bayes. It got 76 actions right overall versus 77. <a href="https://github.com/UKIbash/encore-screening/blob/main/proof39.md">Predictions and errors</a>. <a href="https://github.com/UKIbash/encore-screening/blob/main/recovery38.md">Method and limitations</a></p>`
+<p class="note38">In-memory simulation with local classifiers, separate from Qwen. No API fees or LLM token counts. These are regression results. The 24 cases combine six schedules with four wordings. Try “Reuse a receipt number” with variant 4, then enable verification. With verification on, a stale read forces inspection before another write. A verified commit ends recovery. A write conflict forces a fresh read. On 120 separate synthetic messages, time-aware TF-IDF halved mistaken retry predictions from 16 to 8 compared with naive Bayes. It got 76 actions right overall versus 77. <a href="https://github.com/UKIbash/encore-screening/blob/main/proof39.md">Predictions and errors</a>. <a href="https://github.com/UKIbash/encore-screening/blob/main/recovery38.md">Method and limitations</a></p>`
 function add(parent,tag,text,cls){
  const e=document.createElement(tag); e.textContent=text; if(cls)e.className=cls
  parent.append(e); return e
@@ -67,7 +67,7 @@ el('run38').onclick=async()=>{
  el('run38').disabled=el('mode38').disabled=true
  el('out38').replaceChildren(); el('status38').textContent='Writing, interrupting and reading the ledger…'
  try{
-  const {runLedger38}=await import('./ledger38.mjs')
+  const {runLedger38}=await import('./ledger38.mjs?v=40')
   const a=await runLedger38(mode,false), b=await runLedger38(mode,true)
   render(a);render(b)
   el('status38').textContent=mode==='missing'?'Both workers stopped after commit. Only the guarded retry checked the ledger first.':'Compared both runs with the independent ledger.'
@@ -82,7 +82,8 @@ export async function agent(model,total,share=false){
  const off=onLocalSpan38(s=>{
   if(s.trace_id!==trace)return
   const {span_id,parent_span_id,attributes,name,start_timestamp,end_timestamp}=s
-  capture.push({trace_id:trace,span_id,parent_span_id,op:attributes["sentry.op"],name,start_timestamp,end_timestamp})
+  const facts=Object.fromEntries(Object.entries(attributes).filter(([k])=>k.startsWith('encore.')).map(([k,v])=>[k,v?.value??v]))
+  capture.push({trace_id:trace,span_id,parent_span_id,op:attributes["sentry.op"]?.value??attributes["sentry.op"],name,start_timestamp,end_timestamp,facts})
  })
  try{
   await transaction(id,root=>{
@@ -94,7 +95,11 @@ export async function agent(model,total,share=false){
      s.setAttribute('encore.'+kind,kind==='tool'?out.result:out.action)
      return out
     })})
-  },share===true)
+   root.setAttribute('encore.detector','not_applicable')
+   root.setAttribute('encore.retry_proposals',run.steps.filter(x=>(x.proposed??x.action)==='retry').length)
+   root.setAttribute('encore.retry_calls',run.steps.filter(x=>x.action==='retry').length)
+   root.setAttribute('encore.outcome',run.outcome)
+  },share===true,'booking','decision')
  }finally{off()}
  const card=add(el('decisions38'),'article','')
  add(card,'small',({bayes:'Multinomial naive Bayes',nearest:'Cosine nearest neighbor',robust:'Time-aware TF-IDF'})[model])
@@ -103,6 +108,7 @@ export async function agent(model,total,share=false){
  const list=add(card,'ol','','steps38')
  for(const step of run.steps){
   const li=add(list,'li',step.observation+' ')
+  if(step.proposed)add(li,'div','Proposed '+step.proposed+' · '+step.reason,'bad38')
   add(li,'b','→ '+step.action+' ('+step.source+') ')
   add(li,'div',step.result+' · '+step.rows+' rows','note38')
  }
