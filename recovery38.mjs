@@ -1,3 +1,4 @@
+import {currentText,train39} from './model39.mjs'
 // A closed-loop local simulator. The classifier sees the last tool message only.
 // Never put a scenario name, private ledger or expected action into model input.
 const examples = {
@@ -44,9 +45,12 @@ const training = Object.entries(examples).map(([action, texts]) => {
 })
 const vocabulary = new Set(training.flatMap(c => [...c.counts.keys()]))
 
+const robust39=train39(examples)
+
 // Equal class priors, Laplace-smoothed multinomial NB or binary cosine 1-NN.
 // Never treat either uncalibrated score as write permission.
 export function predictRecovery(text, model='bayes') {
+  if (model==='robust') return robust39(currentText(text))
   if (!['bayes','nearest'].includes(model)) throw new RangeError('Unknown model')
   const words = tokenize(text).filter(w => vocabulary.has(w))
   const unique = new Set(words)
@@ -103,10 +107,13 @@ const direct = (_kind,_name,fn) => fn()
 
 // The first cancellation always loses its reply. A rival may buy the same seats.
 // R1 is a display label. P1 and P2 identify distinct purchases even if R1 repeats.
-export function runRecovery({scenario='replaced', model='bayes', style=0, protocol=false, around=direct}={}) {
+export function runRecovery({scenario='replaced', model='bayes', style=0, protocol=false, around=direct, messages}={}) {
   if (!schedules.includes(scenario) || !Number.isInteger(style) || !styles[style])
     throw new RangeError('Unknown schedule or style')
-  const words = styles[style]
+  const words = messages ?? styles[style]
+  for (const key of Object.keys(styles[0])) {
+    if (typeof words[key]!=='string' || !words[key].trim()) throw new TypeError('Invalid tool wording')
+  }
   const original = {id:'P1',label:'R1'}
   const replacement = {id:'P2',label:scenario==='reused'?'R1':'R2'}
   let current = original
@@ -177,7 +184,7 @@ const expected = {
 }
 
 export function compareRecovery(protocol=false) {
-  return ['bayes','nearest'].map(model => {
+  return ['bayes','nearest','robust'].map(model => {
     const runs = schedules.flatMap(scenario => styles.map((_,style)=>runRecovery({scenario,model,style,protocol})))
     const count = key => runs.filter(r=>r[key]).length
     return {model,total:runs.length,correct:count('correct'),safe:count('safe'),

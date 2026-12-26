@@ -31,6 +31,8 @@ jobs:
           node sandbox38.mjs
           node ledger38-test.mjs
           node recovery38-test.mjs
+          node measure39.mjs
+          node audit39-test.mjs
           node postgres.mjs
           ENCORE_DB=postgres://encore:isolated-ci-only@127.0.0.1:5432/encore_ci node booking36-test.mjs
           node -e "const rows=require('./postgres-results.json').records;for(const rule of ['seat','customer','receipt']){const subset=rows.filter(r=>r.rule===rule);console.log(rule,'wrong deletes',subset.filter(r=>r.removed==='R2').length,'valid deletes',subset.filter(r=>r.removed==='R1').length)}"

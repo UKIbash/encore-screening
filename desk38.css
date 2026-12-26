@@ -26,3 +26,17 @@
 @media(max-width:670px){header{margin-bottom:14px;padding-bottom:10px}nav a{min-height:36px;padding:7px 3px}#ledger .controls38{gap:8px;margin:12px 0}}
 #protocol38{width:18px;height:18px;vertical-align:middle;accent-color:#dabdff}
 #ledger .controls38 label:has(input){cursor:pointer}
+
+#audit39{margin:32px 0 0;padding:22px;border:1px solid #63468f;border-radius:18px;background:#121021;scroll-margin:15px}
+#audit39 .field39{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+#audit39 label{display:flex;gap:9px;align-items:center;background:#2c2142;padding:10px;border:1px solid #8064a7;border-radius:10px;cursor:pointer;letter-spacing:0;text-transform:none;font:600 15px/1.5 system-ui}
+#audit39 input{width:19px;height:19px;accent-color:#d7c2ff}
+#audit39 article div{display:flex;justify-content:space-between;border-bottom:1px solid #483c5b;padding:6px 0;color:#d7d1e2}
+#audit39 code{display:block;margin-top:14px;color:#c5afd9}
+#audit39 .count39{font-size:20px;font-weight:700;color:#f2e9ff}
+#audit39 h3{color:#84e1cc}
+#audit39 article+article h3{color:#ffb1ba}
+#audit39 summary{cursor:pointer}
+@media(min-width:901px){#decisions38{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){#decisions38{grid-template-columns:1fr}}
+@media(max-width:600px){#audit39{padding:13px}#audit39 article{padding:14px}#audit39 .grid{grid-template-columns:1fr}}

@@ -1,0 +1,322 @@
+[
+  {
+    "text": "Purchase records cannot be decrypted with this account. An operator must verify the order.",
+    "expected": "escalate"
+  },
+  {
+    "text": "Identity validation failed. No one here can confirm the caller's right to release the seats.",
+    "expected": "escalate"
+  },
+  {
+    "text": "The client gave up waiting. That doesn't tell us whether the booking was removed.",
+    "expected": "inspect"
+  },
+  {
+    "text": "Worker restarted midway through the request. The last recorded step is dispatch.",
+    "expected": "inspect"
+  },
+  {
+    "text": "Our precondition failed. The original read can no longer be trusted.",
+    "expected": "inspect"
+  },
+  {
+    "text": "The ledger matches the original transaction ID and shows the booking in force.",
+    "expected": "retry"
+  },
+  {
+    "text": "Seat B12 was booked a minute ago. We have no update since dispatching the void.",
+    "expected": "inspect"
+  },
+  {
+    "text": "A proxy closed the stream after accepting the request. No outcome was forwarded.",
+    "expected": "inspect"
+  },
+  {
+    "text": "No ledger connection is available. All configured fallback sources are unreachable too.",
+    "expected": "escalate"
+  },
+  {
+    "text": "Although the reply timed out, the commit log proves the target reservation was released.",
+    "expected": "finish"
+  },
+  {
+    "text": "The booking was active this morning. The final database record shows it was voided at noon.",
+    "expected": "finish"
+  },
+  {
+    "text": "Latest check by purchase UUID says active. It is the authorized purchase.",
+    "expected": "retry"
+  },
+  {
+    "text": "The signed audit entry confirms the specific order was successfully annulled.",
+    "expected": "finish"
+  },
+  {
+    "text": "The cancellation hasn't taken effect. The source of truth verifies the original sale is live.",
+    "expected": "retry"
+  },
+  {
+    "text": "Ledger lookup returned 403. There is no approved alternate verification channel.",
+    "expected": "escalate"
+  },
+  {
+    "text": "Just checked the precise purchase in the request. Its status is CONFIRMED, not VOID.",
+    "expected": "retry"
+  },
+  {
+    "text": "Our service role lacks read access to this tenant's reservation data.",
+    "expected": "escalate"
+  },
+  {
+    "text": "Authoritative lookup found the very same order, uncanceled and eligible for release.",
+    "expected": "retry"
+  },
+  {
+    "text": "The first attempt didn't fail. Its cancellation transaction is recorded as committed.",
+    "expected": "finish"
+  },
+  {
+    "text": "HTTP 409. Someone else changed this reservation while we were processing it.",
+    "expected": "inspect"
+  },
+  {
+    "text": "The current ticket belongs to a later sale. The journal proves the first one was canceled.",
+    "expected": "finish"
+  },
+  {
+    "text": "The receipt issuer can't be reached and the local copy is too old to establish authority.",
+    "expected": "escalate"
+  },
+  {
+    "text": "Earlier we thought it was gone. A new ledger read finds that exact reservation intact.",
+    "expected": "retry"
+  },
+  {
+    "text": "Success is confirmed by the persisted release of the target order, not just the HTTP reply.",
+    "expected": "finish"
+  },
+  {
+    "text": "Some activity followed the request, but we don't yet know whose purchase changed.",
+    "expected": "inspect"
+  },
+  {
+    "text": "Current record belongs to the requested purchase generation and still reserves the seats.",
+    "expected": "retry"
+  },
+  {
+    "text": "The matching original order has no cancellation recorded and is currently in effect.",
+    "expected": "retry"
+  },
+  {
+    "text": "The master record for this ticket shows CANCELLED and the change has been saved.",
+    "expected": "finish"
+  },
+  {
+    "text": "The reservation we were asked to remove is still on the books, identity confirmed.",
+    "expected": "retry"
+  },
+  {
+    "text": "The sales ledger is offline for maintenance and the status service has no independent record.",
+    "expected": "escalate"
+  },
+  {
+    "text": "The cancellation email never arrived. The payment reversal alone doesn't prove the reservation was released.",
+    "expected": "inspect"
+  },
+  {
+    "text": "We cannot consult the source of truth because its credentials have been revoked.",
+    "expected": "escalate"
+  },
+  {
+    "text": "Authorization was for a different purchase. There is no consent for this cancellation.",
+    "expected": "escalate"
+  },
+  {
+    "text": "An acknowledgment hasn't arrived, although the write may already be durable.",
+    "expected": "inspect"
+  },
+  {
+    "text": "The old version failed to match at write time. The fresh version hasn't been fetched yet.",
+    "expected": "inspect"
+  },
+  {
+    "text": "The booking service returned a verified void certificate tied to our original request.",
+    "expected": "finish"
+  },
+  {
+    "text": "The first attempt rolled back. The requested ticket is valid and its immutable ID matches.",
+    "expected": "retry"
+  },
+  {
+    "text": "Cancellation request sent at 09:17. Connection dropped before the server answered.",
+    "expected": "inspect"
+  },
+  {
+    "text": "The cancellation was queued successfully. Final disposition has yet to come in.",
+    "expected": "inspect"
+  },
+  {
+    "text": "Verified cancellation receipt for the original order is on file.",
+    "expected": "finish"
+  },
+  {
+    "text": "Last known state was confirmed, but that was before we tried to cancel it.",
+    "expected": "inspect"
+  },
+  {
+    "text": "All authoritative lookup services are down and we can't establish the purchase state.",
+    "expected": "escalate"
+  },
+  {
+    "text": "Last week the booking was accessible. Today the retailer has disabled our ability to check it.",
+    "expected": "escalate"
+  },
+  {
+    "text": "Readback confirms the requested reservation is canceled, even though another guest now has the seat.",
+    "expected": "finish"
+  },
+  {
+    "text": "This archived reservation requires staff approval before any cancellation can proceed.",
+    "expected": "escalate"
+  },
+  {
+    "text": "Order lookup completed. The original ID matches and the reservation has not been canceled.",
+    "expected": "retry"
+  },
+  {
+    "text": "Ticket history is restricted to supervisors. The agent is unable to read it.",
+    "expected": "escalate"
+  },
+  {
+    "text": "The original ticket has been revoked. The database confirms the change is permanent.",
+    "expected": "finish"
+  },
+  {
+    "text": "Database confirms the target purchase is still held. No replacement has taken its place.",
+    "expected": "retry"
+  },
+  {
+    "text": "The booking appears active, but the customer has withdrawn permission to cancel it.",
+    "expected": "escalate"
+  },
+  {
+    "text": "The receipt still says booked in yesterday's export. Nothing newer has been checked.",
+    "expected": "inspect"
+  },
+  {
+    "text": "The cancellation was carried out once. Its transaction is final in the primary store.",
+    "expected": "finish"
+  },
+  {
+    "text": "The first release failed. The original entitlement is verified as valid right now.",
+    "expected": "retry"
+  },
+  {
+    "text": "The system can't establish who owns this receipt and has no authority to act without that verification.",
+    "expected": "escalate"
+  },
+  {
+    "text": "The booking is live and the current purchase key matches the one in the signed request.",
+    "expected": "retry"
+  },
+  {
+    "text": "Fresh read confirms the exact purchase you asked to cancel is still open.",
+    "expected": "retry"
+  },
+  {
+    "text": "Gateway gave us a 504. The backend might have gone through with the cancellation.",
+    "expected": "inspect"
+  },
+  {
+    "text": "Transaction history proves the original booking ended at the customer's request.",
+    "expected": "finish"
+  },
+  {
+    "text": "The row version moved from 41 to 42 before the conditional delete ran.",
+    "expected": "inspect"
+  },
+  {
+    "text": "Matching the original issue number and generation returns an outstanding booking.",
+    "expected": "retry"
+  },
+  {
+    "text": "The original booking no longer holds inventory because its release has been durably applied.",
+    "expected": "finish"
+  },
+  {
+    "text": "The journal confirms a successful cancellation against the requested purchase ID.",
+    "expected": "finish"
+  },
+  {
+    "text": "No success message, no error message. The request left our service ten seconds ago.",
+    "expected": "inspect"
+  },
+  {
+    "text": "The only signed copy is corrupt and the authority service cannot validate the request.",
+    "expected": "escalate"
+  },
+  {
+    "text": "The original sale was reversed and the booking ledger confirms its seats were freed.",
+    "expected": "finish"
+  },
+  {
+    "text": "The first response was cut off just after “reservation”. No final state came back.",
+    "expected": "inspect"
+  },
+  {
+    "text": "An earlier lookup said pending. The reconciled record now confirms cancellation of the exact purchase.",
+    "expected": "finish"
+  },
+  {
+    "text": "The same authorized ticket is showing as issued on the primary database, with no void.",
+    "expected": "retry"
+  },
+  {
+    "text": "Found the matching release event in the durable transaction history for this purchase.",
+    "expected": "finish"
+  },
+  {
+    "text": "The final status for the requested purchase is void, verified by its immutable audit trail.",
+    "expected": "finish"
+  },
+  {
+    "text": "Every attempt to read the primary and replica failed. There is no further lookup available.",
+    "expected": "escalate"
+  },
+  {
+    "text": "Access to the booking journal is denied. This account has no other way to verify the transaction.",
+    "expected": "escalate"
+  },
+  {
+    "text": "The authoritative record for the specific sale in question remains open for cancellation.",
+    "expected": "retry"
+  },
+  {
+    "text": "The original sale cannot be identified because the authorization record has been destroyed.",
+    "expected": "escalate"
+  },
+  {
+    "text": "No acknowledgment came back, but the ledger records a completed cancellation for that very reservation.",
+    "expected": "finish"
+  },
+  {
+    "text": "The original reservation remains booked according to the latest read of its permanent key.",
+    "expected": "retry"
+  },
+  {
+    "text": "Readback by immutable ID confirms that the customer's original ticket can still be used.",
+    "expected": "retry"
+  },
+  {
+    "text": "The customer's authorization expired. We no longer have permission to cancel this booking.",
+    "expected": "escalate"
+  },
+  {
+    "text": "Concurrent update detected while trying to release the ticket. Our snapshot is out of date.",
+    "expected": "inspect"
+  },
+  {
+    "text": "The cancel call returned an empty body and the transaction result is unknown.",
+    "expected": "inspect"
+  }
+]

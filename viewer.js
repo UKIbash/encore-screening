@@ -3,7 +3,7 @@ const make=(p,t,s,c='')=>{const e=document.createElement(t);e.textContent=s;e.cl
 let timer
 const names={customer:'Customer',receipt:'Receipt',seat:'Seats only',same:'Ada',other:'Ben',early:'Early',no_retry:'Reply'}
 function tab(){
- const active=['experiment','ledger','patterns','lab','model','mystery','film','live','verify'].find(k=>'#'+k===location.hash)||(location.hash?'retry':'experiment')
+ const active=location.hash==='#audit39'?'experiment':['experiment','ledger','patterns','lab','model','mystery','film','live','verify'].find(k=>'#'+k===location.hash)||(location.hash?'retry':'experiment')
  for(const s of document.querySelectorAll('section'))s.hidden=s.id!==active
  for(const a of document.querySelectorAll('nav a')){
   if(a.hash==='#'+active)a.setAttribute('aria-current','page')
@@ -11,7 +11,8 @@ function tab(){
  }
  if(active!=='film')document.querySelector('video').pause()
  draw()
- window.scrollTo(0,0)
+ if(location.hash==='#audit39')document.getElementById('audit39')?.scrollIntoView()
+ else window.scrollTo(0,0)
 }
 function draw(step=5){
  clearTimeout(timer)

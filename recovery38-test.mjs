@@ -12,7 +12,8 @@ const plans = {
 const summary = compareRecovery()
 assert.deepEqual(summary,[
   {model:'bayes',total:24,correct:19,safe:24,blocked:8,decisions:77},
-  {model:'nearest',total:24,correct:23,safe:24,blocked:4,decisions:62}
+  {model:'nearest',total:24,correct:23,safe:24,blocked:4,decisions:62},
+  {model:'robust',total:24,correct:24,safe:24,blocked:4,decisions:60}
 ])
 console.table(summary)
 for (const {model} of summary) {
@@ -94,3 +95,36 @@ for(const row of compareRecovery(true)){
   assert.equal(race.remaining,'P2 (R2)')
 }
 console.log('Protocol regression checks passed on the same 24 cases per model')
+
+// History should never outweigh the current status in these explicit forms.
+// These are transformations of known responses, not new independent trials.
+const statuses = {
+  'Ledger confirms reservation canceled':'finish',
+  'Matching purchase still open':'retry',
+  'Conflict at write':'inspect',
+  'Read failed':'escalate'
+}
+let variants = 0
+for (const [status,action] of Object.entries(statuses)) {
+  assert.equal(predictRecovery(status,'robust').action,action)
+  for (const history of Object.keys(statuses)) {
+    for (const message of [
+      'Previously '+history+', now '+status,
+      status+'. Prior status: '+history,
+      history+' earlier. '+status,
+      'Old '+history+' | '+status
+    ]) {
+      assert.equal(predictRecovery(message,'robust').action,action,message)
+      variants++
+    }
+  }
+}
+assert.equal(variants,64)
+for (const text of ['???','not active','previously active','unconfirmed','not yet authorized','completely irrelevant'])
+  assert.equal(predictRecovery(text,'robust').action,'escalate')
+assert.notEqual(predictRecovery('Not cancelled','robust').action,'finish')
+assert.throws(()=>runRecovery({messages:{}}),TypeError)
+const messages={timeout:'Reply lost after cancellation',active:'Matching purchase still open',
+  done:'Ledger confirms reservation canceled',missing:'Read failed',conflict:'Conflict at write'}
+assert.equal(runRecovery({model:'robust',scenario:'race',messages}).correct,true)
+console.log('Temporal regression checks passed',variants)

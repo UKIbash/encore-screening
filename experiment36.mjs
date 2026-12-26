@@ -101,7 +101,7 @@ function panel(name,label,title){
 root.innerHTML=`
  <small class="eyebrow36">Live experiment · Sentry SDK + IndexedDB</small>
  <h1>Can a successful retry erase a new purchase?</h1>
- <p id="question36"></p><p><a href="#ledger">Kill a worker after commit and find the missing span &rarr;</a></p>
+ <p id="question36"></p><p><a href="#ledger">Kill a worker after commit &rarr;</a> &nbsp; <a href="#audit39" id="jump39">Which fields prove it?</a></p>
  <div class="control36"><label for="domain36">Scenario</label>
  <select id="domain36"><option value="booking">Booking</option><option value="refund">Refund</option><option value="cloud">Cloud resource</option></select>
  <button type="button" class="primary" id="run36">Run Failure Experiment</button>
@@ -110,7 +110,7 @@ root.innerHTML=`
  <div class="grid">${panel('before','01 / Original','Match by name')}${panel('after','02 / Fixed','Match by permanent ID')}</div>
  <div id="verdict36" role="status"></div>
 <p class="row"><a href="cancel-before.jpg">Original Qwen trace</a> · <a href="cancel-after.jpg">Guarded trace</a> · <a href="#patterns">Detect missing or duplicate credits</a></p>
- <p class="note36" id="scope36"></p>`
+ <p class="note36" id="scope36"></p><div id="audit39"></div>`
 const domain=pick('#domain36'),run=pick('#run36'),consent=pick('#share36'),verdict=pick('#verdict36')
 function reset(){
  const d=domains[domain.value]
@@ -172,3 +172,21 @@ run.onclick=async()=>{
  }
 }
 reset()
+
+const audit=document.getElementById('audit39')
+const jump=document.getElementById('jump39')
+jump.onclick=e=>{
+ e.preventDefault()
+ if(location.hash!=='#audit39')location.hash='#audit39'
+ audit.tabIndex=-1
+ audit.focus({preventScroll:true})
+ audit.scrollIntoView({block:'start'})
+}
+Promise.all([import('./audit39.mjs'),fetch('./sandbox38.json').then(r=>{
+ if(!r.ok)throw Error('Missing local captures')
+ return r.json()
+})]).then(([{showProof},{trials}])=>{
+ showProof(audit,trials)
+ if(location.hash==='#audit39')audit.scrollIntoView()
+})
+.catch(()=>{audit.textContent='Saved trace evidence unavailable. Reload the page to try again.'})

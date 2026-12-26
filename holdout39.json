@@ -1,0 +1,162 @@
+[
+  {
+    "text": "We recovered the missing confirmation from the issuer. The release of that ticket was finalized.",
+    "expected": "finish"
+  },
+  {
+    "text": "The void was reversed on rollback. The latest result shows that specific ticket is active again.",
+    "expected": "retry"
+  },
+  {
+    "text": "No cancellation rights were granted for this itinerary. The owner only authorized viewing it.",
+    "expected": "escalate"
+  },
+  {
+    "text": "The issuer account has been suspended, preventing further verification of the order.",
+    "expected": "escalate"
+  },
+  {
+    "text": "Cancel endpoint closed the socket mid-response. The final line with the outcome is missing.",
+    "expected": "inspect"
+  },
+  {
+    "text": "The exact sale covered by this request has just been checked. The ticket remains unrevoked.",
+    "expected": "retry"
+  },
+  {
+    "text": "The earlier release never went through. The verified original booking still occupies seat C8.",
+    "expected": "retry"
+  },
+  {
+    "text": "The receipt number was recycled. The audit trail conclusively shows our original purchase was canceled.",
+    "expected": "finish"
+  },
+  {
+    "text": "The person requesting the void failed the ownership check. Their authority cannot be established.",
+    "expected": "escalate"
+  },
+  {
+    "text": "Request and reservation refer to the same purchase generation. Current status is HELD.",
+    "expected": "retry"
+  },
+  {
+    "text": "The cancellation instruction is marked executed in the durable journal against the matching order.",
+    "expected": "finish"
+  },
+  {
+    "text": "The customer explicitly rescinded the cancellation instruction. We no longer have consent to act.",
+    "expected": "escalate"
+  },
+  {
+    "text": "Confirmed on the issuer's system just now. The original pass remains in use and qualifies for cancellation.",
+    "expected": "retry"
+  },
+  {
+    "text": "No result was delivered after the user requested a void. The lookup hasn't run yet.",
+    "expected": "inspect"
+  },
+  {
+    "text": "The agent got a network error, yet the stored outcome for this request is RELEASED.",
+    "expected": "finish"
+  },
+  {
+    "text": "Both sources of booking truth are inaccessible. There is no usable record left to consult.",
+    "expected": "escalate"
+  },
+  {
+    "text": "A fresh query by signed transaction reference found the same purchase outstanding and cancellable.",
+    "expected": "retry"
+  },
+  {
+    "text": "A new sale now occupies the seat. The requested sale has a verified final void entry.",
+    "expected": "finish"
+  },
+  {
+    "text": "A version mismatch prevented our update. The record may already have changed hands.",
+    "expected": "inspect"
+  },
+  {
+    "text": "The current database row matches the authorized purchase in full and keeps the reservation open.",
+    "expected": "retry"
+  },
+  {
+    "text": "The release job left the queue, but there's no indication yet of success or failure.",
+    "expected": "inspect"
+  },
+  {
+    "text": "Two agents edited this booking simultaneously and our copy is stale. No current details yet.",
+    "expected": "inspect"
+  },
+  {
+    "text": "The only status in the trace predates the cancellation call. A newer revision exists.",
+    "expected": "inspect"
+  },
+  {
+    "text": "The server sent a provisional acknowledgment. We've yet to learn what happened to the ticket.",
+    "expected": "inspect"
+  },
+  {
+    "text": "We lost the response in transit. Either the previous write succeeded or nothing changed.",
+    "expected": "inspect"
+  },
+  {
+    "text": "The reservation vault won't accept our service token. A human with access must check the record.",
+    "expected": "escalate"
+  },
+  {
+    "text": "The authoritative booking register still lists the exact requested reservation as valid for admission.",
+    "expected": "retry"
+  },
+  {
+    "text": "Our order key and the live reservation's immutable key are identical. It is still booked.",
+    "expected": "retry"
+  },
+  {
+    "text": "Cancel returned HTTP 202 and an operation number. The final result hasn't arrived.",
+    "expected": "inspect"
+  },
+  {
+    "text": "The audit log is sealed by the venue. We cannot independently resolve the missing response.",
+    "expected": "escalate"
+  },
+  {
+    "text": "The venue requires a manager's countersignature for this release. We don't have one.",
+    "expected": "escalate"
+  },
+  {
+    "text": "The first void cleared after the client disconnected. The committed change is visible on readback.",
+    "expected": "finish"
+  },
+  {
+    "text": "A signed event confirms the requested ticket was invalidated successfully and the change persisted.",
+    "expected": "finish"
+  },
+  {
+    "text": "The first call missed. A direct lookup confirms the target purchase is still in good standing.",
+    "expected": "retry"
+  },
+  {
+    "text": "The service has lost its right to view ticket status and has no permitted backup.",
+    "expected": "escalate"
+  },
+  {
+    "text": "The original reservation was successfully canceled according to the persisted transaction record.",
+    "expected": "finish"
+  },
+  {
+    "text": "The page timed out at checkout. We can't infer from that whether the seats were freed.",
+    "expected": "inspect"
+  },
+  {
+    "text": "Checked with the reservation system. The seat assignment for that exact booking has already been rescinded.",
+    "expected": "finish"
+  },
+  {
+    "text": "The old pending state is obsolete. The primary now confirms the requested reservation's termination.",
+    "expected": "finish"
+  },
+  {
+    "text": "The only database that can establish whether this ticket is valid is unreachable after failover.",
+    "expected": "escalate"
+  }
+]

@@ -16,7 +16,7 @@ for(const width of [1440,390]){
   assert.match(name,/^[\w-]+\.[\w]+$/)
   return route.fulfill({path:fileURLToPath(new URL('./'+name,import.meta.url))})
  })
- await p.goto(base+'?v=38#ledger',{waitUntil:'domcontentloaded'})
+ await p.goto(base+'?v=39#ledger',{waitUntil:'domcontentloaded'})
  await p.addScriptTag({path:createRequire(import.meta.url).resolve('axe-core/axe.min.js')})
  async function check(){
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
@@ -41,7 +41,7 @@ for(const width of [1440,390]){
   await p.selectOption('#style38',scenario==='reused'?'3':'0')
   await p.click('#compare38')
   await p.waitForSelector('#compare38:enabled')
-  assert.equal(await p.locator('#decisions38 article').count(),2,await p.innerText('#recoveryStatus38'))
+  assert.equal(await p.locator('#decisions38 article').count(),3,await p.innerText('#recoveryStatus38'))
   for(const data of await p.locator('#decisions38 pre').allTextContents()){
    const {run,capture,trace}=JSON.parse(data)
    assert.ok(run.safe && capture.length>run.steps.length && trace)
@@ -58,8 +58,19 @@ for(const width of [1440,390]){
   assert.deepEqual(run.steps.map(s=>s.source),['model','model','policy','policy'])
   assert.ok(run.correct)
  }
- assert.equal(await p.locator('#decisions38 pre').count(),2)
+ assert.equal(await p.locator('#decisions38 pre').count(),3)
  await check()
+ await p.click('nav a[href="#experiment"]')
+ await p.click('#jump39')
+ assert.ok(p.url().endsWith('#audit39'))
+ const count=p.locator('#audit39 .count39')
+ await count.waitFor()
+ for(const [key,n] of [[null,42],['target',18],['prior',0],['target',9]]){
+  if(key)await p.click('#audit39 input[value='+key+']')
+  assert.ok((await count.innerText()).startsWith(n+' / 42'))
+ }
+ await check()
+ await p.locator('#audit39').screenshot({path:'../work/fields-'+width+'.png'})
  assert.deepEqual(errors,[])
  await p.close()
  console.log(width,'passed')

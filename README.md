@@ -8,6 +8,10 @@ Ada cancels her booking. The database commits, the reply gets lost and Ada buys 
 
 [Explore historical hotel records and shrink a simulated failure](https://ukibash.github.io/encore-screening/?v=38#lab). The same receipt number may belong to a different purchase. See how the buyer and receipt checks behave in both minimal event orders.
 
+## Which fields prove it?
+
+[Try hiding a field](https://ukibash.github.io/encore-screening/?v=39#audit39). Of 19 writes recorded by a SQLite trigger, two had no exported SQL span. Among the other 17 writes, each of 14 valid writes looked just like three wrong deletions by status, row count and survivor. Try separating all 42 pairs by revealing the authorized and current purchase IDs. [How it works and what four classifiers missed on 120 unseen messages](proof39.md)
+
 ## Break the trace
 
 [Kill a worker after commit](https://ukibash.github.io/encore-screening/?v=38#ledger). A barrier stops a worker after IndexedDB commits but before its tool span ends. Both cards show one completed credit tool span. Compare the ledger rows and expand the SDK evidence. No customer funds move.
