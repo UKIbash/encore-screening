@@ -26,11 +26,12 @@ jobs:
         run: |
           npm install --no-audit --no-fund --ignore-scripts pg@8.23.1
           node postgres.mjs
+          ENCORE_DB=postgres://encore:isolated-ci-only@127.0.0.1:5432/encore_ci node booking36-test.mjs
           node -e "const rows=require('./postgres-results.json').records;for(const rule of ['seat','customer','receipt']){const subset=rows.filter(r=>r.rule===rule);console.log(rule,'wrong deletes',subset.filter(r=>r.removed==='R2').length,'valid deletes',subset.filter(r=>r.removed==='R1').length)}"
       - name: Rebuild model and verify external labels against published predictions
         run: |
-          curl -fsSL --retry 3 https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json -o data_full.json
-          curl -fsSL --retry 3 https://codeload.github.com/google-research-datasets/dstc8-schema-guided-dialogue/zip/e852981ae34990f4358979625854259302feaa78 -o sgd.zip
+          curl -fsSL --retry 5 https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json -o data_full.json
+          curl -fsSL --retry 5 https://codeload.github.com/google-research-datasets/dstc8-schema-guided-dialogue/zip/e852981ae34990f4358979625854259302feaa78 -o sgd.zip
           unzip -q -j sgd.zip '*/test/dialogues_*.json' -d test
           python3 train.py data_full.json
           python3 manifest.py data_full.json test cases.json subset.json
@@ -38,7 +39,11 @@ jobs:
           node audit33.mjs data_full.json cases.json
           node policy-test.mjs
           node discover35-test.mjs
-          curl -fsSL --retry 3 https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv -o hotels.csv
+          node detector36-test.mjs
+          node classifier36-test.mjs
+          unzip -q -j sgd.zip '*/train/dialogues_*.json' -d train
+          node reliability36.mjs cases.json train
+          curl -fsSL --retry 5 https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv -o hotels.csv
           python hotel35.py hotels.csv > reproduced.json
           python -c "import json; assert json.load(open('hotel35.json')) == json.load(open('reproduced.json'))"
           git diff --exit-code --stat -- predictions.csv

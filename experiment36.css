@@ -1,0 +1,53 @@
+#experiment{--mist:#c5b0ff;--positive:#8ff3d9;--danger:#ffafbd;overflow-wrap:anywhere}
+#experiment .eyebrow36{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+#experiment .eyebrow36::before{content:"";width:8px;height:8px;background:#b29aff;box-shadow:0 0 0 4px #9978ff24,0 0 12px #b899ff;border-radius:50%;margin-left:5px}
+#experiment h1{max-width:920px;text-wrap:balance}
+#experiment #question36{max-width:830px;font-size:clamp(16px,1.5vw,18px);color:#e3d9f7}
+.control36{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:24px 0}
+.control36 button{background:linear-gradient(105deg,#ceadff,#ecdaff);box-shadow:0 5px 24px #a46eff2a;transition:box-shadow .2s}
+.control36 button:hover{box-shadow:0 5px 24px #a46eff65}
+#experiment select{min-width:155px}
+#experiment .consent36{display:inline-flex;align-items:center;gap:8px;text-transform:none;font:500 14px/1.4 system-ui;letter-spacing:0;color:#e8deff;min-height:44px;cursor:pointer}
+.consent36 input{width:18px;height:18px;accent-color:#cfaaff;margin:0;flex-shrink:0}
+.journey36{padding:0;margin:15px 0 22px;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.journey36 li{display:flex;align-items:center;gap:8px;position:relative;font-size:14px;font-weight:550;color:#ebe5fa}
+.journey36 b{display:grid;place-items:center;color:#ceb8ff;background:#231933;border:1px solid #6f5893;width:32px;height:32px;flex:none;border-radius:10px;font:600 12px ui-monospace,monospace}
+#experiment[data-status=done] .journey36 b{background:#51347c;border-color:#936bd4;color:white}
+#experiment[data-status=done] .journey36 li:last-child b{border-color:#fa9faa;color:#ffb9c7;background:#421c31}
+#experiment article{border-radius:17px;min-width:0;position:relative;background:linear-gradient(125deg,#251d39,#171322)}
+#experiment article h2{margin:5px 0 10px;font-size:clamp(20px,2vw,26px)}
+#experiment article[data-rows="1"]{background:linear-gradient(120deg,#341e31,#1b1322);border-color:#995367}
+#experiment article[data-rows="1"] h2{color:var(--danger)}
+#experiment article[data-rows="0"]{background:linear-gradient(120deg,#152c31,#141422);border-color:#41887d}
+#experiment article[data-rows="0"] h2{color:var(--positive)}
+#experiment .slot36{color:#d9d1ec}
+#experiment dl{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px;margin:0}
+#experiment dl div{background:#0c081647;border-radius:9px;padding:10px}
+#experiment dt{font-size:13px;color:#e0d8ed}
+#experiment dd{font:600 18px/1.4 ui-monospace,monospace;color:#fff;margin:3px 0 0}
+#experiment details{margin:10px 0 0;padding:8px 0 0;border:none;background:none}
+#experiment summary{cursor:pointer;font-size:14px;color:#e8dfff}
+#experiment .trace36{white-space:pre-wrap;overflow-wrap:anywhere;color:#e5dbfa;font:12px/1.85 ui-monospace,monospace;padding-top:10px}
+#verdict36{background:linear-gradient(110deg,#332051,#191524);border:1px solid #664c94;border-radius:14px;padding:14px 18px;color:#f2eaff}
+#experiment[data-status=error] #verdict36{border-color:#eda7b8;color:#ffd3da}
+#experiment .note36{font-size:14px;margin:14px 0 0}
+@media(max-width:840px){.journey36{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+ .control36{margin:14px 0;gap:8px;justify-content:space-between}
+ .control36 button{width:100%}
+ .journey36{gap:10px;margin:12px 0}
+ .journey36 li{font-size:13px}
+ .journey36 b{height:26px;width:26px}
+ #experiment .grid{gap:10px;margin:12px 0}
+ #experiment article{padding:14px}
+ #experiment dl div{padding:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #experiment[data-status=running] .journey36 li{animation:blink36 1.3s ease infinite alternate}
+ #experiment[data-status=running] .journey36 li:nth-child(2){animation-delay:.18s}
+ #experiment[data-status=running] .journey36 li:nth-child(3){animation-delay:.36s}
+ #experiment[data-status=running] .journey36 li:nth-child(4){animation-delay:.54s}
+ #experiment article[data-rows]{animation:reveal36 .32s ease-out}
+ @keyframes blink36{to{color:#bfa6f6}}
+ @keyframes reveal36{from{opacity:.4;transform:translateY(4px)}}
+}
