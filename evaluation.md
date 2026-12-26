@@ -4,7 +4,35 @@
 
 This is a self-run evaluation on external labels. The authors of the datasets did not evaluate Encore. These are language components, not thousands of bookings or Qwen calls. The model and label mapping were committed locally in [7192324](https://github.com/UKIbash/encore-screening/commit/7192324) before the first full scoring run. The overlap audit followed that run.
 
-## Can Qwen leave counting to code?
+## Live detector and independent readback
+
+[Run one experiment](https://ukibash.github.io/encore-screening/?v=36#experiment) · [Sanitized SDK summaries, six traces](evidence36.json) · [Clean runner](https://github.com/UKIbash/encore-screening/actions/runs/51932214760)
+
+One click dispatches two real in-browser policies against separate IndexedDB records with the same synthetic starting state. A multinomial naïve Bayes classifier trained on 32 authored examples proposes a tool. An independent allowlist checks it. No external booking, payment or cloud resource is touched. The browser Qwen model is a separate optional live path.
+
+The Sentry SDK spanEnd listener in [telemetry.mjs](telemetry.mjs) observes completed spans for this page only. [Detector](detector36.mjs) extracts four ordered events, checks the write against the authorized ID, and replays the guarded outcome in memory. The experiment then executes a separate guarded IndexedDB transaction and reads back the result. An encore.regression span names the retry in encore.detected_span. The two spans must share the same parent. The experiment requires storage access. No Sentry upload occurs without opt-in. The historical search and detector cover a specific lost-response pattern, not arbitrary application faults.
+
+I checked the six outbound browser envelopes, including parent IDs, row changes and detector attributes. Sentry returned HTTP 200 for all six. These are sanitized client observations, not exports from the hosted dashboard. To test locally run **node detector36-test.mjs** (mock transport), **node classifier36-test.mjs**, and **node experiment36-test.mjs** with Playwright and Chrome installed. The browser test uses local assets unless HOSTED=1.
+
+## Qwen, clarification and abstentions
+
+The revised [hybrid](hybrid35.mjs) uses explicit language and counts to make suggestions. It still requires agreement with the original decision to act directly. Supported indirect requests can offer a separate confirmation or dismissal. A confirmed cancellation is scoped to the original receipt and does not trigger another Qwen inference. Editing the request or changing a control clears the offer.
+
+| Comparison | Matching labels | Immediate write permission |
+|---|---:|---:|
+| Previous policy on 126 saved Qwen outputs | 106 | 0 |
+| New policy on those same outputs | 120 | 0 |
+| Fresh offline 1.5B forced-choice comparison on 54 previous messages | 29 | No tools connected |
+
+All six remaining misses were review decisions. Only four of 126 messages produced a confirmation offer. Zero automatic dispatch is a major limitation for natural conversation. The 120 matches reflect rules and reuse of old predictions, not improved model weights. The larger model used a different four-choice prompt, so this does not isolate model size. [Predictions](large36.json) · [Runner](large36.py). Use the pinned model snapshot in the standard Hugging Face Windows cache and run **python large36.py fresh.json** after selecting the previous cases below.
+
+**node reliability36.mjs cases.json train** replays these predictions and tests 1,010 authored requests across all three possible model choices (100 explicit, 210 confirmation cases, 700 refusals). Use the train folder from the same pinned Google archive below. Separately the quantity parser matched 3,101 of 3,171 unique labeled messages from 127 train files after excluding earlier texts and authored training commands. This external component test measures neither Qwen decisions nor authorization. No customer data was collected.
+
+## PostgreSQL service
+
+[Service](booking36.mjs) · [Integration test](booking36-test.mjs). Install pg 8.23.1. Point ENCORE_DB at a dedicated disposable PostgreSQL database, then run **node booking36-test.mjs**. The test starts an authenticated loopback HTTP service, races 32 requests against one purchase, restarts the service after a new purchase, then sends 100 stale retries. Exactly one original cancellation committed. The replacement survived every stale request. A fresh cancellation succeeded. The server checks a bearer token, binds only to loopback, and stores synthetic UUIDs. To run it separately, set ENCORE_KEY to a private random token of at least 32 characters and run **node booking36.mjs**. Do not expose it to the public internet. GitHub Pages runs the browser demo only. This is a controlled service test without a booking partner or live customers.
+
+## Earlier release · Can Qwen leave counting to code?
 
 [126 predictions](scores35.json) · [Hybrid logic](hybrid35.mjs) · [Frozen selection and rule](https://github.com/UKIbash/encore-screening/commit/abda775)
 
@@ -25,7 +53,7 @@ After creating cases.json below, run **python select35.py cases.json fresh.json*
 
 ## Historical production records
 
-[Interactive study](https://ukibash.github.io/encore-screening/?v=35#lab) · [Counts](hotel35.json) · [Independent Python and SQL implementations](hotel35.py)
+[Interactive study](https://ukibash.github.io/encore-screening/?v=36#lab) · [Counts](hotel35.json) · [Independent Python and SQL implementations](hotel35.py)
 
 Antonio, de Almeida and Nunes published [119,390 anonymized hotel reservations](https://doi.org/10.1016/j.dib.2018.11.126) from two Portuguese hotels. Derived analysis under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Download [the pinned input](https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv) and run **python hotel35.py hotels.csv**. The program verifies the input hash and compares linked row pairs and date gaps with a second implementation in SQLite.
 

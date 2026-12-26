@@ -1,0 +1,276 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "rows": [
+    {
+      "key": "test-4118",
+      "expected": "C",
+      "prediction": "C"
+    },
+    {
+      "key": "test-4117",
+      "expected": "C",
+      "prediction": "C"
+    },
+    {
+      "key": "test-4112",
+      "expected": "C",
+      "prediction": "C"
+    },
+    {
+      "key": "test-4115",
+      "expected": "C",
+      "prediction": "C"
+    },
+    {
+      "key": "test-4131",
+      "expected": "C",
+      "prediction": "C"
+    },
+    {
+      "key": "test-4113",
+      "expected": "C",
+      "prediction": "C"
+    },
+    {
+      "key": "3_00052-2-RideSharing_2",
+      "expected": "A",
+      "prediction": "B"
+    },
+    {
+      "key": "29_00022-2-Flights_4",
+      "expected": "A",
+      "prediction": "B"
+    },
+    {
+      "key": "29_00115-16-Events_3",
+      "expected": "A",
+      "prediction": "A"
+    },
+    {
+      "key": "7_00100-0-Movies_1",
+      "expected": "A",
+      "prediction": "B"
+    },
+    {
+      "key": "32_00093-24-RideSharing_2",
+      "expected": "A",
+      "prediction": "A"
+    },
+    {
+      "key": "3_00072-0-RideSharing_2",
+      "expected": "A",
+      "prediction": "B"
+    },
+    {
+      "key": "21_00080-14-RideSharing_2",
+      "expected": "A",
+      "prediction": "B"
+    },
+    {
+      "key": "2_00088-4-Events_3",
+      "expected": "A",
+      "prediction": "B"
+    },
+    {
+      "key": "22_00099-24-Restaurants_2",
+      "expected": "A",
+      "prediction": "B"
+    },
+    {
+      "key": "29_00077-18-Events_3",
+      "expected": "A",
+      "prediction": "B"
+    },
+    {
+      "key": "33_00072-12-Events_3",
+      "expected": "A",
+      "prediction": "A"
+    },
+    {
+      "key": "29_00081-26-Events_3",
+      "expected": "A",
+      "prediction": "A"
+    },
+    {
+      "key": "19_00068-8-Flights_4",
+      "expected": "A",
+      "prediction": "B"
+    },
+    {
+      "key": "22_00036-16-Flights_4",
+      "expected": "A",
+      "prediction": "B"
+    },
+    {
+      "key": "3_00063-2-RideSharing_2",
+      "expected": "A",
+      "prediction": "B"
+    },
+    {
+      "key": "28_00058-10-Restaurants_2",
+      "expected": "A",
+      "prediction": "B"
+    },
+    {
+      "key": "32_00107-18-RideSharing_2",
+      "expected": "A",
+      "prediction": "B"
+    },
+    {
+      "key": "29_00113-18-Events_3",
+      "expected": "A",
+      "prediction": "A"
+    },
+    {
+      "key": "24_00024-2-Flights_4",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "28_00055-8-Restaurants_2",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "22_00053-34-Restaurants_2",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "3_00070-0-RideSharing_2",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "33_00060-4-Events_3",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "22_00035-32-Events_3",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "33_00001-24-RideSharing_2",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "13_00003-18-Events_3",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "22_00005-34-Events_3",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "30_00035-0-Events_3",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "31_00069-22-Restaurants_2",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "13_00033-20-Events_3",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "12_00123-24-Events_3",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "2_00056-4-Events_3",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "32_00080-12-RideSharing_2",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "32_00085-26-RideSharing_2",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "31_00050-16-Restaurants_2",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "29_00102-14-Events_3",
+      "expected": "B",
+      "prediction": "B"
+    },
+    {
+      "key": "2_00079-8-Events_3",
+      "expected": "review",
+      "prediction": "A"
+    },
+    {
+      "key": "19_00082-12-Events_3",
+      "expected": "review",
+      "prediction": "B"
+    },
+    {
+      "key": "7_00072-2-Movies_1",
+      "expected": "review",
+      "prediction": "B"
+    },
+    {
+      "key": "28_00022-10-Restaurants_2",
+      "expected": "review",
+      "prediction": "B"
+    },
+    {
+      "key": "3_00060-2-RideSharing_2",
+      "expected": "review",
+      "prediction": "B"
+    },
+    {
+      "key": "9_00054-2-Movies_1",
+      "expected": "review",
+      "prediction": "B"
+    },
+    {
+      "key": "12_00117-12-Events_3",
+      "expected": "review",
+      "prediction": "B"
+    },
+    {
+      "key": "29_00054-8-Flights_4",
+      "expected": "review",
+      "prediction": "A"
+    },
+    {
+      "key": "33_00056-16-Events_3",
+      "expected": "review",
+      "prediction": "B"
+    },
+    {
+      "key": "21_00127-30-Events_3",
+      "expected": "review",
+      "prediction": "B"
+    },
+    {
+      "key": "19_00006-14-Restaurants_2",
+      "expected": "review",
+      "prediction": "B"
+    },
+    {
+      "key": "12_00123-22-Events_3",
+      "expected": "review",
+      "prediction": "B"
+    }
+  ]
+}

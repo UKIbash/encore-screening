@@ -115,7 +115,7 @@ function reset(){
  const d=domains[domain.value]
  root.dataset.status='ready'
  pick('h1').textContent='Can a successful retry '+d.verb+' the wrong '+d.noun+'?'
- pick('#question36').textContent='“'+d.request+'.” The agent acts on '+d.id+'1. The reply disappears. '+d.alias+' is '+d.change+' as '+d.id+'2 before the retry.'
+ pick('#question36').textContent='“'+d.request+'.” The agent acts on '+d.id+'1. The reply disappears. '+d.alias+(domain.value==='booking'?' are ':' is ')+d.change+' as '+d.id+'2 before the retry.'
  pick('#scope36').textContent='Synthetic data · '+d.model+' classifies the request locally. A separate exact command check gates writes. The harness injects the lost reply and replacement. No external '+d.noun+' changes.'
  for(const card of root.querySelectorAll('[data-run]')){
   const before=card.dataset.run==='before'

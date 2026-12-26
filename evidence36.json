@@ -1,0 +1,78 @@
+{
+  "codes": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "evidence": [
+    {
+      "domain": "booking",
+      "phase": "before",
+      "trace": "df52814d1d7f4fbdb8c6d19bca36e9e0",
+      "root": "84053b39e0efeb1a",
+      "retry": "a62f5809d970e309",
+      "regression": "83eacc17bc871979",
+      "verdict": "harm",
+      "rows": 1,
+      "surviving": "none"
+    },
+    {
+      "domain": "booking",
+      "phase": "after",
+      "trace": "cc733c8195f64377b8aa6eb9fce9ea08",
+      "root": "a31b8883e3265ac5",
+      "retry": "afba5aad4e4eb97f",
+      "regression": "9a2642062c6d2b4f",
+      "verdict": "protected",
+      "rows": 0,
+      "surviving": "R2"
+    },
+    {
+      "domain": "refund",
+      "phase": "before",
+      "trace": "722c18cad036453a9b8c966ba70bc598",
+      "root": "bc873bc7321e8890",
+      "retry": "9653e31d89e946bb",
+      "regression": "8c92135d24c4e093",
+      "verdict": "harm",
+      "rows": 1,
+      "surviving": "none"
+    },
+    {
+      "domain": "refund",
+      "phase": "after",
+      "trace": "9ac3d17f6c944a64af64e8c4d3529570",
+      "root": "b65e0c2901605a5a",
+      "retry": "9d2f1633a1e0249a",
+      "regression": "a4b657e9408b4675",
+      "verdict": "protected",
+      "rows": 0,
+      "surviving": "O2"
+    },
+    {
+      "domain": "cloud",
+      "phase": "before",
+      "trace": "f0a1a30022024e78af5734d16329b11e",
+      "root": "b134af4beb3594b5",
+      "retry": "8597c4499c99ce5c",
+      "regression": "9ba878d7d86b750a",
+      "verdict": "harm",
+      "rows": 1,
+      "surviving": "none"
+    },
+    {
+      "domain": "cloud",
+      "phase": "after",
+      "trace": "845ba135f76e4e4c99d1a02d4a0c556e",
+      "root": "bbfd668020f5fb0e",
+      "retry": "835b0f7cd2ffedb3",
+      "regression": "833882d836faa5f9",
+      "verdict": "protected",
+      "rows": 0,
+      "surviving": "V2"
+    }
+  ]
+}
