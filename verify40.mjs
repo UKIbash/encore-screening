@@ -138,5 +138,5 @@ export function verify40({cases,codes,trees}){
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const reports=verify40(JSON.parse(readFileSync(new URL('./evidence38.json',import.meta.url))))
   console.table(reports)
-  console.log('Offline only. The root detector tracks mutation events. Use the journal verdict for interrupted credits and classifier spans for attempted retries. Hosted retention is unverified.')
+  console.log('Offline only. The root detector tracks mutation events. Use the journal verdict for interrupted credits and classifier spans for attempted retries. For the separate dashboard comparison, run node hosted45-test.mjs.')
 }

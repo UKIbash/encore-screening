@@ -32,7 +32,7 @@ Run `node verify40.mjs` and `node verify40-test.mjs` to check all six saved outb
 
 [Kill a worker after commit](https://ukibash.github.io/encore-screening/?v=40#ledger). A barrier stops a worker after IndexedDB commits but before its tool span ends. Both cards show one completed credit tool span. Compare the ledger rows and expand the SDK evidence. No customer funds move.
 
-- [Six synthetic uploads](evidence38.json) contain outbound SDK trees, parent IDs, timestamps, allowlisted fields, ledger entries and response codes. Sentry ingest returned HTTP 200 for all six. The interrupted span is intentionally absent. Delivery does not establish dashboard retention.
+- [Six synthetic uploads](evidence38.json) contain outbound SDK trees, parent IDs, timestamps, allowlisted fields, ledger entries and response codes. Sentry ingest returned HTTP 200 for all six. The interrupted span is intentionally absent. On December 27, 2026 we checked the six hosted waterfalls separately. All 46 IDs matched. Run `node hosted45-test.mjs` to compare the [transcribed observations](hosted45.json) with the SDK export. This is a dated check only.
 - [HTTP lab](sandbox38.md) covers three kill points plus a control. A SQLite trigger independently records each mutation. [Eight local trial records](sandbox38.json).
 - [Which model retries?](recovery38.md) compares two local classifiers. Toggle the commit rules to see when code takes over.
 - [Hold desk](https://ukibash.github.io/encore-screening/?v=40#live). Choose the available desk, hold two, cancel, refresh, choose the available desk again, hold one and replay the old cancellation. Each purchase has a fresh UUID.

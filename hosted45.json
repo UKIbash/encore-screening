@@ -1,0 +1,82 @@
+{
+  "checked_utc": "2026-12-27",
+  "method": "Sentry waterfall trace ID, count, root and selected span IDs transcribed from the dashboard",
+  "traces": [
+    {
+      "trace_id": "3d69b723fd554cc4997cb9ef79a391e4",
+      "root": "b490d30f107cf742",
+      "children": [
+        "90d4a4aae0eb5f38",
+        "a5ab8e5829dbc72c",
+        "ae72b0c07817ddf8",
+        "9296a181401c40f0",
+        "8cbe37f6804aaa53"
+      ]
+    },
+    {
+      "trace_id": "7ff23b0d02c34bd3a170f5d98092eef8",
+      "root": "a0ecced5ac30106e",
+      "children": [
+        "9ebbe34ba29cba61",
+        "b758a11c7db080d3",
+        "842cc9f25ce6cb3f",
+        "ab9b535d40b30c86",
+        "a4bf32c9d973f751"
+      ]
+    },
+    {
+      "trace_id": "6305b4eccda84a088ed0aa6daa409125",
+      "root": "8ab301ce66d84387",
+      "children": [
+        "af07b0204eb829a2",
+        "9008b66713610af0",
+        "8c02af95ce8ed32f",
+        "84c10886dd53ffe7",
+        "bab25cbf35cdbdf9",
+        "af31e9c5fb355766",
+        "9578c128f0d4ccc2"
+      ]
+    },
+    {
+      "trace_id": "92a3a2ccda9b495a8663409ed7042140",
+      "root": "aaa882f2b2048891",
+      "children": [
+        "ae862be2f2bbc096",
+        "b3c6a97578d534f1",
+        "9bac3c1a69eeb255",
+        "a0c0431d7f7b78f3",
+        "b81181374c885f3f",
+        "bcfcaa618594f0c5",
+        "953fb5a2a07ae82e"
+      ]
+    },
+    {
+      "trace_id": "53cd8d6bb06d43aa9b62ac97c1f6c382",
+      "root": "9ef2746d9415f20e",
+      "children": [
+        "ba5f267d84dbf792",
+        "a034baff508fa0bc",
+        "92072d994c2a5cb6",
+        "97cb8beb7e91d4ab",
+        "809f7aa5e61bdc8e",
+        "b8c69c81bbbb3e66",
+        "bf538b8280b3c5c7",
+        "bfc61964136bf18d",
+        "b9c057955dfaaaba",
+        "a5bd32f5e0a98d49",
+        "8caf0cf24f3eb84b",
+        "b23f0aa38aa361ad"
+      ]
+    },
+    {
+      "trace_id": "115bd9a8ed0242efaec402b0b965cc7d",
+      "root": "9019ddd9ff430ce5",
+      "children": [
+        "89bed765f40005b6",
+        "b6dadedb4937d1fa",
+        "969842d199a3808f",
+        "936d7f83ebbb4e4a"
+      ]
+    }
+  ]
+}

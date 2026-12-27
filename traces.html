@@ -39,11 +39,11 @@ summary::-webkit-details-marker{display:none}
 </style></head>
 <body><main><header><a href="./?v=41#experiment">← Encore / Live experiment</a><a href="evidence38.json">Raw span trees</a></header>
 <h1>When the trace says “no retry”</h1>
-<p>Six saved Sentry SDK exports · Synthetic runs · Hosted retention unverified</p>
+<p>Six synthetic runs · All 46 span IDs matched in hosted Sentry on December 27, 2026</p>
 <nav aria-label="Compare saved traces"><a href="#decisions">Agent decisions</a><a href="#receipt">Reused receipt</a><a href="#crash">Worker crash</a></nav>
 <p id="note" role="status">Loading six saved traces…</p>
 <div id="compare" hidden></div>
 <div id="pair"></div>
-<p>These are sanitized outbound Sentry SDK records from synthetic runs. Six HTTP 200 responses were saved as a batch. The archive is checked against a fixed SHA-256 digest before display. This viewer cannot confirm hosted retention. Duration is calculated from each span’s timestamps.</p>
+<p>These are sanitized outbound Sentry SDK records from synthetic runs. Six HTTP 200 responses were saved as a batch. The archive is checked against a fixed SHA-256 digest before display. We opened each Sentry waterfall and compared its trace ID, root and child span IDs with the archive. <a href="hosted45.json">Dashboard observations</a> · <a href="https://github.com/UKIbash/encore-screening/blob/main/hosted45-test.mjs">Recheck the comparison</a>. This is a dated check, not a live dashboard connection. Duration is calculated from each span’s timestamps.</p>
 <a href="https://github.com/UKIbash/encore-screening/blob/main/verify40.mjs">Check the original evidence offline</a>
 </main><script type="module" src="traces41.mjs?v=42"></script></body></html>

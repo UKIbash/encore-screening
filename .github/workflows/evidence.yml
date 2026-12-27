@@ -37,6 +37,7 @@ jobs:
           node measure39.mjs
           node audit39-test.mjs
           node verify40-test.mjs
+          node hosted45-test.mjs
           node safety40-test.mjs
           node postgres.mjs
           ENCORE_DB=postgres://encore:isolated-ci-only@127.0.0.1:5432/encore_ci node booking36-test.mjs

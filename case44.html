@@ -42,6 +42,6 @@
 <p>In eight local HTTP trials a database trigger recorded 19 deletions. Two workers died after commit, before the SQL span closed. Without the journal, the missing spans could have looked like missing writes.</p>
 <p>In another experiment the browser detector reported <code>no_retry</code> despite five retry proposals. All five were blocked before the write. The updated detector counts model proposals and dispatched calls separately.</p>
 <p><a href="./?v=44#audit39">Run the field comparison</a> · <a href="traces.html#decisions">Inspect the six browser captures</a></p>
-<p>The six browser exports received HTTP 200 at upload. Dashboard retention is unverified. The hosted screenshots above come from the separate Python experiment.</p>
+<p>On December 27, 2026 we matched all six trace IDs and all 46 span IDs in the hosted Sentry waterfalls against the browser exports. The hosted screenshots above come from the separate Python experiment.</p>
 </section><footer>Encore · <a href="https://github.com/UKIbash/encore-screening">Source and tests</a> · <a href="./?v=44#experiment">Run the interactive demo</a></footer>
 </main><script type="module" src="case44.mjs"></script></body></html>
