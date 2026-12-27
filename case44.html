@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encore · The cancellation that worked twice</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 100% 30% at 80% 0,#2b1e49,transparent),#0e0b16;color:#faf7ff;font:18px/1.6 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:26px clamp(17px,5vw,50px) 70px}a{color:#d7bfff;text-underline-offset:4px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2{letter-spacing:-.04em;line-height:1.1;text-wrap:balance}h1{font-size:clamp(38px,6vw,62px);margin:35px 0 22px}h2{font-size:clamp(27px,4vw,38px);margin:12px 0 18px}p{max-width:68ch;color:#dcd7e9}small,code{font:600 15px/1.5 ui-monospace,monospace;color:#ceb5ff}section{margin:40px 0;border-top:1px solid #514465;padding-top:30px}fieldset,figure{margin:20px 0;border:1px solid #69577d;border-radius:16px;background:#1a1526;padding:18px;min-width:0}legend{font-weight:bold}img{display:block;width:100%;height:auto;border-radius:8px}button,select{font:inherit;padding:12px 15px;background:#241c33;color:#faf7ff;border:1px solid #957db6;border-radius:11px;cursor:pointer;max-width:100%}button[aria-pressed=true]{background:#dbc7ff;color:#1a102c;font-weight:bold}button:hover{border-color:white}button:disabled{opacity:.65;cursor:wait}:focus-visible{outline:3px solid #7ef2d1;outline-offset:4px}strong{color:#85f5d6}figcaption,footer,details{font-size:16px;color:#d8d3e6}figcaption{margin-bottom:15px}summary{cursor:pointer;color:#d9c3ff}output{display:block;font-weight:650;margin-top:14px}#tiles{display:grid;grid-template-columns:repeat(18,1fr);gap:5px;margin:18px 0}#tiles span{display:grid;place-items:center;min-height:38px;border-radius:5px;background:#164139;color:#a2ffe5}#tiles .lost{background:#5f243e;color:#ffc8de}#outcome{color:#ffb3cf}#outcome.safe{color:#8af9d9}label{display:block;margin:0 0 10px}select{width:100%}#controls{display:flex;flex-wrap:wrap;gap:8px}#controls button{flex:1}#controls button[aria-pressed=false]{font-weight:500}table{width:100%;font-size:16px;text-align:right;border-collapse:collapse;margin:14px 0}td,th{border-bottom:1px solid #594967;padding:8px}td:first-child,th:first-child{text-align:left}footer{border-top:1px solid #514465;padding-top:20px} @media(max-width:540px){body{font-size:16px}fieldset,figure{padding:12px}#tiles{grid-template-columns:repeat(9,1fr)}th,td{padding:6px 2px}table{font-size:14px}}
+</style></head><body>
+<main>
+<header><a href="./?v=44#experiment">← Run Encore</a><small>FIELD NOTES / 01</small></header>
+<h1>The cancellation that worked twice</h1>
+<p>Ada canceled two seats. The database committed, but the reply never arrived. She bought the same seats again. The retry returned OK and deleted her new booking.</p>
+<p><strong>Both purchases belonged to Ada.</strong> Checking the customer could never have caught this.</p>
+<section><small>01 / HOSTED SENTRY SCREENSHOTS</small>
+<h2>Find the write that crossed the line</h2>
+<p>In this controlled experiment Qwen2.5-1.5B chose hold and cancel. The test harness scheduled the retry. I followed the second cancel tool into its SQL span. Both traces reported zero issues.</p>
+<div id="controls" role="group" aria-label="Compare SQL spans"><button aria-pressed="true" disabled>Before</button><button aria-pressed="false" disabled>After</button></div>
+<figure><figcaption aria-live="polite" id="caption">7bb07f3a · Target R1 · Found R2 · 1 row deleted</figcaption>
+<a id="full" href="cancel-before.jpg"><img id="shot" src="cancel-before.jpg" alt="Original Sentry SQL span showing the replacement deletion. Open full size."></a></figure>
+<p>The fix adds the authorized receipt to the delete predicate. A check made earlier can go stale before the write. With the fix, SQLite reported zero rows changed and a fresh read found R2.</p>
+<p>Across 12 runs, median model and tool time was 1.74 seconds. Each run used 150 input tokens and two output tokens. Local inference cost $0 in API fees, excluding hardware and electricity.</p>
+<a href="alert-18.jpg">See the hosted regression alert</a>
+</section>
+<section id="orders"><small>02 / REAL ORDERS · SIMULATED RETRIES</small>
+<h2>Would a perfect basket match be enough?</h2>
+<p>Olist published 99,441 anonymized orders. We found 18 pairs where the same buyer placed an earlier order ultimately marked canceled and a later one marked delivered. One pair matched down to the freight charge.</p>
+<p>Try matching more fields. For each pair, a local SQLite test placed only the later order in a disposable table and replayed a cancellation targeting the earlier order.</p>
+<fieldset><legend>Replay the saved results</legend>
+<label for="key">Require a match through</label>
+<select id="key" disabled><option>Buyer</option><option>+ Products and quantities</option><option>+ Seller per item</option><option>+ Price per item</option><option selected>+ Freight per item</option><option>+ Original order ID</option></select>
+<div id="tiles" aria-hidden="true"></div><output id="outcome" for="key">Loading the aggregate counts…</output>
+<p id="valid"></p>
+<details><summary>All six policies and controls</summary><table><thead><tr><th scope="col">Through</th><th scope="col">Wrong deletes</th><th scope="col">Valid deletes</th></tr></thead><tbody></tbody></table>Each symbol represents one pair, grouped by outcome. The valid control targets the later order itself. These are saved counts, with no customer identifiers.</details>
+</fieldset>
+<p>Of 625 canceled orders, 461 had item lines. The 18 pairs involve 15 earlier orders and 18 later orders. Python and SQL independently agreed on every pair. A trigger checked each deletion against a readback.</p>
+<p><strong>What the data can prove</strong> is that distinct purchases can look identical. Purchase times establish order, but the dataset doesn’t tell us when cancellation happened or whether a retry occurred. No live order was touched.</p>
+<a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist source</a> · <a href="https://github.com/UKIbash/encore-screening/blob/main/orders44.md">Reproduce the audit</a> · <a href="https://github.com/UKIbash/encore-screening/actions/runs/52141953410">Clean run</a> · <a href="olist44.json">Aggregate results</a>
+</section>
+<section><small>03 / MODEL CONTROL</small><h2>Did Qwen only repeat itself because it timed out?</h2>
+<p>In a separate two-turn test, Qwen chose cancel again even after receiving success. We rotated all four actions through every menu position. It picked cancel in 24 of 24 orders after success and 24 of 24 after timeout. A second numerical precision agreed on all 48 decisions. This is one prompt, not a population estimate.</p>
+<a href="qwen43.html">Inspect the model choices and local SDK spans</a>
+</section>
+<section><small>04 / WHERE TRACES STOP</small><h2>Two committed writes were missing</h2>
+<p>In eight local HTTP trials a database trigger recorded 19 deletions. Two workers died after commit, before the SQL span closed. Without the journal, the missing spans could have looked like missing writes.</p>
+<p>In another experiment the browser detector reported <code>no_retry</code> despite five retry proposals. All five were blocked before the write. The updated detector counts model proposals and dispatched calls separately.</p>
+<p><a href="./?v=44#audit39">Run the field comparison</a> · <a href="traces.html#decisions">Inspect the six browser captures</a></p>
+<p>The six browser exports received HTTP 200 at upload. Dashboard retention is unverified. The hosted screenshots above come from the separate Python experiment.</p>
+</section><footer>Encore · <a href="https://github.com/UKIbash/encore-screening">Source and tests</a> · <a href="./?v=44#experiment">Run the interactive demo</a></footer>
+</main><script type="module" src="case44.mjs"></script></body></html>

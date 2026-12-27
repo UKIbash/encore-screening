@@ -8,6 +8,10 @@ Ada cancels her booking. The database commits, the reply gets lost and Ada buys 
 
 [Explore historical hotel records and shrink a simulated failure](https://ukibash.github.io/encore-screening/?v=40#lab). The same receipt number may belong to a different purchase. See how the buyer and receipt checks behave in both minimal event orders.
 
+## Can real purchases look identical?
+
+[Read the investigation and compare six policies](https://ukibash.github.io/encore-screening/case44.html). In 99,441 anonymized Olist orders, one canceled and one later delivered order matched through buyer, products, quantities, sellers, prices and freight. The historical orders are real. The cancellation retries are local counterfactuals. [Method, controls and limits](orders44.md).
+
 ## Did Qwen choose to retry?
 
 [Compare three Qwen runs](https://ukibash.github.io/encore-screening/qwen43.html). In this separate two-turn experiment, Qwen chose cancel twice even after a success reply. An SQLite trigger recorded both deletions under the customer check. Adding the receipt check protected R2. Run `python verify42.py` to check the local SDK captures against fresh SQLite replays. [Method and limitations](autonomous42.md).

@@ -101,7 +101,7 @@ function panel(name,label,title){
 root.innerHTML=`
  <small class="eyebrow36">Live experiment · Sentry SDK + IndexedDB</small>
  <h1>Can a successful retry erase a new purchase?</h1>
- <p id="question36"></p><p><a href="qwen43.html">Did Qwen choose to retry?</a> &nbsp; <a href="#ledger">Kill a worker after commit &rarr;</a> &nbsp; <a href="#audit39" id="jump39">Which fields prove it?</a></p>
+ <p id="question36"></p><p><a href="case44.html">Read the investigation · 99,441 real orders</a> &nbsp; <a href="qwen43.html">Did Qwen choose to retry?</a> &nbsp; <a href="#ledger">Kill a worker after commit &rarr;</a> &nbsp; <a href="#audit39" id="jump39">Which fields prove it?</a></p>
  <div class="control36"><label for="domain36">Scenario</label>
  <select id="domain36"><option value="booking">Booking</option><option value="refund">Refund</option><option value="cloud">Cloud resource</option></select>
  <button type="button" class="primary" id="run36">Run Failure Experiment</button>
