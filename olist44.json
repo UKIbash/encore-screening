@@ -1,0 +1,46 @@
+{
+  "source": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+  "sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+  "counts": {
+    "orders": 99441,
+    "delivered": 96478,
+    "delivered_with_items": 96478,
+    "canceled": 625,
+    "canceled_with_items": 461
+  },
+  "pairs": 18,
+  "earlier_orders": 15,
+  "later_orders": 18,
+  "shadow": [
+    {
+      "through": "buyer",
+      "stale_deletes": 18,
+      "authorized_deletes": 18
+    },
+    {
+      "through": "products",
+      "stale_deletes": 2,
+      "authorized_deletes": 18
+    },
+    {
+      "through": "sellers",
+      "stale_deletes": 2,
+      "authorized_deletes": 18
+    },
+    {
+      "through": "prices",
+      "stale_deletes": 2,
+      "authorized_deletes": 18
+    },
+    {
+      "through": "freight",
+      "stale_deletes": 1,
+      "authorized_deletes": 18
+    },
+    {
+      "through": "receipt",
+      "stale_deletes": 0,
+      "authorized_deletes": 18
+    }
+  ]
+}

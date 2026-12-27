@@ -1,0 +1,22 @@
+name: Reproduce public order audit
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest olist44_test
+      - name: Fetch public source and compare aggregates
+        run: |
+          curl -fsSL --max-time 75 --retry 2 https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce -o "$RUNNER_TEMP/orders.zip"
+          python olist44.py "$RUNNER_TEMP/orders.zip" > calculated.json
+          diff -u olist44.json calculated.json
+          cat calculated.json
