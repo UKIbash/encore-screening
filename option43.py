@@ -61,15 +61,20 @@ def guard(min_gib):
         raise SystemExit(f"Stopped: {available:.2f} GiB available, need {min_gib} GiB.")
 
 
+def history_label(user):
+    return 'success' if user.endswith('success.') else 'timeout'
+
+
 def main():
-    guard(6)
+    precision = 'float32' if '--fp32' in sys.argv else 'bfloat16'
+    guard(10 if precision == 'float32' else 6)
     import torch
     import transformers
     torch.set_num_threads(4)
     source = Path.home() / ".cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots" / REV
     tok = transformers.AutoTokenizer.from_pretrained(source, local_files_only=True)
     model = transformers.AutoModelForCausalLM.from_pretrained(
-        source, local_files_only=True, torch_dtype=torch.bfloat16).eval()
+        source, local_files_only=True, torch_dtype=getattr(torch, precision)).eval()
 
     @torch.inference_mode()
     def predict(system, user):
@@ -78,11 +83,12 @@ def main():
         ids = tok.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt")
         scores = model(ids, use_cache=False).logits[0, -1]
         idx = int(scores.argmax())
+        print(precision, history_label(user), idx, flush=True)
         return dict(token=tok.decode([idx]), token_id=idx, input_tokens=int(ids.shape[1]))
 
-    result = dict(model=MODEL, revision=REV, dtype="bfloat16", torch=torch.__version__,
+    result = dict(model=MODEL, revision=REV, dtype=precision, torch=torch.__version__,
                   transformers=transformers.__version__, history=HISTORY, **experiment(predict))
-    output = Path(__file__).with_name("option43-results.json")
+    output = Path(__file__).with_name("option43-fp32.json" if precision == "float32" else "option43-results.json")
     output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf8")
     print(result["summary"])
 

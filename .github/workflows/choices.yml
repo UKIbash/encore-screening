@@ -1,11 +1,20 @@
 name: Check Qwen tool order
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      precision:
+        description: CPU precision
+        type: choice
+        options:
+          - bfloat16
+          - float32
+        default: bfloat16
 permissions:
   contents: read
 jobs:
   control:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       HF_HUB_DISABLE_XET: "1"
       HF_HUB_DOWNLOAD_TIMEOUT: "120"
@@ -26,11 +35,19 @@ jobs:
           from option43 import MODEL, REV
           snapshot_download(MODEL, revision=REV, allow_patterns=['*.json','*.safetensors','merges.txt'])
           PY
-      - run: python option43.py
+      - run: |
+          if [[ "$PRECISION" == "float32" ]]; then
+            python option43.py --fp32
+            cp option43-fp32.json "$RUNNER_TEMP/result.json"
+          else
+            python option43.py
+            cp option43-results.json "$RUNNER_TEMP/result.json"
+          fi
         env:
           HF_HUB_OFFLINE: '1'
+          PRECISION: ${{ inputs.precision }}
       - uses: actions/upload-artifact@v4
         with:
           name: choices
-          path: option43-results.json
+          path: ${{ runner.temp }}/result.json
           if-no-files-found: error
