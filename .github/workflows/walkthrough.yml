@@ -1,0 +1,23 @@
+name: Judge walkthrough
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: npm install --no-audit --no-fund --ignore-scripts playwright@1.66.1 axe-core@4.14.1
+      - name: Check published pages in Chrome
+        env:
+          ENCORE_DEPLOYED: '1'
+        run: |
+          node qwen43-test.mjs
+          node traces41-test.mjs
+          node identity38-browser.mjs
