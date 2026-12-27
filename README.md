@@ -8,6 +8,10 @@ Ada cancels her booking. The database commits, the reply gets lost and Ada buys 
 
 [Explore historical hotel records and shrink a simulated failure](https://ukibash.github.io/encore-screening/?v=40#lab). The same receipt number may belong to a different purchase. See how the buyer and receipt checks behave in both minimal event orders.
 
+## Did Qwen choose to retry?
+
+[Compare three Qwen runs](https://ukibash.github.io/encore-screening/qwen43.html). In this separate two-turn experiment, Qwen chose cancel twice even after a success reply. An SQLite trigger recorded both deletions under the customer check. Adding the receipt check protected R2. Run `python verify42.py` to check the local SDK captures against fresh SQLite replays. [Method and limitations](autonomous42.md).
+
 ## Can an agent propose five retries while its trace says no retry?
 
 Yes. The old browser detector counted recognized **mutation steps**. The recovery simulator recorded model proposals instead. In saved trace `53cd8d6b`, the root says `no_retry` while five retry actions reached a guard that refused every write. Likewise, the old refund roots could say `incomplete` while a separate journal comparison revealed harm. The original [outbound spans](evidence38.json) are unchanged.

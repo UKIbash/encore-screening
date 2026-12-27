@@ -6,7 +6,13 @@ const el=k=>document.getElementById(k)
 import {openSession,permission} from './execution37.mjs?v=38'
 const desk=openSession(),sessionId=crypto.randomUUID()
 let deskTurn=0,previousReceipt=null
-const preview=id=>id.slice(0,10)
+// H1 and H2 are walkthrough labels, never accepted as authority. Keep only
+// current and most recently released handles. Keys expire with this document.
+let issued=0,activeHandle,previousHandle
+const preview=id=>{
+ const handle=[activeHandle,previousHandle].find(h=>h?.id===id)
+ return (handle?'H'+handle.number+' · ':'')+id.slice(0,10)
+}
 // Retain only the last canceled synthetic receipt for a deliberate replay after reload.
 // A stored value never authorizes a cancellation. It must still match the active hold.
 const previousKey='encore.lastCanceled.v38'
@@ -16,6 +22,10 @@ try{
 }catch{/* In-memory replay still works when session storage is unavailable. */}
 const opener=document.createElement('div')
 opener.innerHTML='<div class="row"><label for="session37">Starting state</label><select id="session37"><option value="retry">R1 held · retry lab</option><option value="open">Available · hold desk</option></select></div><div id="desk37" hidden><p id="state37" role="status"></p><div class="row"><button id="pair37">Hold two</button><button id="single37">Hold one</button><button id="cancel37" hidden></button><button id="retry37" hidden></button></div><details id="receipt37" hidden><summary>Full hold receipt</summary><code style="overflow-wrap:anywhere;white-space:normal"></code><button id="copy37">Copy receipt ID</button><span id="copied37" role="status"></span></details></div>'
+const feedback=document.createElement('p')
+feedback.id='outcome42'
+feedback.hidden=true
+opener.querySelector('#desk37 .row').after(feedback)
 const field=el('request25')
 const originalSamples=field.nextElementSibling
 const title=document.querySelector('#live h1')
@@ -25,6 +35,7 @@ field.previousElementSibling.before(opener)
 const openMode=()=>el('session37').value==='open'
 function refreshDesk(){
  const hold=desk.read().hold
+ if(hold&&activeHandle?.id!==hold.id)activeHandle={id:hold.id,number:++issued}
  el('state37').textContent=hold?preview(hold.id)+' · '+hold.count+(hold.count===1?' seat':' seats')+' held in this tab':'Available · one temporary hold at a time'
  el('cancel37').hidden=!hold
  el('cancel37').textContent=hold?'Cancel '+preview(hold.id):''
@@ -39,7 +50,10 @@ let worker,abort,active=false,pending=null
 const panel=document.createElement('div')
 panel.id='clarify36'
 panel.hidden=true
-panel.innerHTML='<p role="status" id="question36"></p><div class="row"><button type="button" id="confirm36" class="primary"></button><button type="button" id="keep36">Keep R1 unchanged</button></div>'
+panel.tabIndex=-1
+panel.setAttribute('role','group')
+panel.setAttribute('aria-labelledby','questionLive42')
+panel.innerHTML='<p id="questionLive42"></p><div class="row"><button type="button" id="confirm36" class="primary"></button><button type="button" id="keep36">Keep R1 unchanged</button></div>'
 el('phase25').after(panel)
 function resetOffer(){
  pending=null
@@ -62,11 +76,15 @@ function clarify(id,request){
  const action=offer(request)
  if(!action)return
  pending={id,request,action}
- el('question36').textContent=action==='C'
+ el('questionLive42').textContent=action==='C'
   ?'Did you mean to cancel receipt R1? This second turn always uses the receipt guard.'
   :'Is this the quantity you meant? R1 already occupies these seats. No existing booking will be released.'
  el('confirm36').textContent=choices[action].label
  panel.hidden=false
+ if(location.hash==='#live'){
+  panel.focus({preventScroll:true})
+  panel.scrollIntoView({block:'nearest'})
+ }
 }
 function unload(){
  worker?.terminate();worker=null;abort?.()
@@ -95,6 +113,7 @@ async function run(turn=null,explicit=false){
  const request=turn?choices[turn.action].command:el('request25').value.trim()
  if(!request){say('Enter a booking request first.');return}
  const deskMode=openMode(),snap=deskMode?desk.read():null
+ feedback.hidden=true
  const llm=!turn&&!explicit&&el('engine25').value==='qwen',name=turn||explicit?'User confirmation':llm?'Qwen2.5 0.5B':'Encore intent + quantity'
  const id=deskMode?sessionId:turn?.id??crypto.randomUUID(),start=performance.now()
  const share=el('share31').checked
@@ -147,7 +166,10 @@ async function run(turn=null,explicit=false){
     s.setAttribute('encore.step','desk')
     if(label!=='review')s.setAttribute('gen_ai.tool.name',label)
     const r=desk.apply(snap,request,action,raw)
-    s.setAttribute('encore.target',consent?.action==='C'&&consent.id===snap.hold?.id?consent.id:'none')
+    // An explicit replay uses only the canceled synthetic receipt. A pasted
+    // foreign UUID is never forwarded to the trace.
+    const replay=explicit&&consent?.action==='C'&&consent.id===previousReceipt
+    s.setAttribute('encore.target',consent?.action==='C'&&(consent.id===snap.hold?.id||replay)?consent.id:'none')
     s.setAttribute('encore.prior',snap.hold?.id||'none')
     s.setAttribute('encore.survivor',r.hold?.id||'none')
     s.setAttribute('encore.rows',r.rows)
@@ -164,12 +186,19 @@ async function run(turn=null,explicit=false){
    }
    if(out.reason==='released'){
     previousReceipt=snap.hold.id
+    previousHandle=activeHandle
     try{sessionStorage.setItem(previousKey,previousReceipt)}catch{/* optional */}
    }
    refreshDesk()
    log(label+' · '+out.reason+' · '+out.rows+' row'+(out.rows===1?'':'s')+' changed')
    if(!out.rows)log(out.hold?'Your hold is unchanged. Use its Cancel button or the full receipt.':'No active hold. Try “Hold two seats”.')
    el('result25').textContent=messages[out.reason]
+   feedback.textContent=out.reason==='wrong_receipt'&&out.hold
+    ?'Receipt mismatch · 0 rows changed. '+preview(out.hold.id)+' is still held.'
+    :messages[out.reason]
+   if(out.reason==='review'&&/^(cancel|release) (hold )?h[0-9]+[.!]?$/i.test(request))
+    feedback.textContent='H1 and H2 are labels only. Use the Cancel or Retry old button with the full receipt.'
+   feedback.hidden=false
    root.setAttribute('encore.outcome',out.reason)
    complete=true
    return
@@ -250,7 +279,8 @@ el('session37').onchange=()=>{
  resetOffer()
  const available=openMode()
  title.textContent=available?'Can the agent act without asking?':originalTitle
- intro.textContent=available?'Hold two, cancel, then hold one. Retry the old cancellation. Buttons use the full receipt behind each short label. Holds expire on reload. This tab remembers only the last canceled ID for replay. No payment or external booking.':originalIntro
+ intro.textContent=available?'Hold two → Cancel H1 → Hold one → Retry old H1. H2 should survive. Use the buttons. H1 and H2 are labels only. Refresh clears holds but keeps the last canceled receipt in this tab.':originalIntro
+ feedback.hidden=true
  el('desk37').hidden=!available
  originalSamples.style.display=available?'none':''
  el('guard25').parentElement.style.display=available?'none':''
@@ -289,7 +319,7 @@ el('retry37').onclick=()=>{
 }
 el('run25').onclick=()=>run()
 el('engine25').onchange=()=>{el('options25').hidden=el('engine25').value!=='qwen';el('run25').textContent=el('engine25').value==='qwen'?'Run Qwen · 513 MB':'Run locally'}
-el('request25').onkeydown=e=>{if(e.key==='Enter')run()}
+el('request25').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!e.repeat)run()}
 for(const b of document.querySelectorAll('[data-ask]'))b.onclick=()=>{resetOffer();el('request25').value=b.dataset.ask;if(el('engine25').value==='fast')run();else say('Press Run Qwen to confirm the model download.')}
 el('copy31').onclick=async()=>{
  try{

@@ -26,3 +26,9 @@ main>section{scroll-margin-top:195px}
 }
 #experiment #question36+p a{display:inline-block;max-width:100%;padding-block:3px}
 @media(max-width:435px){#experiment #question36+p{font-size:15px;line-height:1.6}}
+
+/* Keep the outcome near the desk controls when the trace stacks below them. */
+#outcome42{padding:10px 12px;border-left:3px solid #c7a2ff;background:#2a1e42;overflow-wrap:anywhere}
+#clarify36{scroll-margin-block:14px}
+#clarify36:focus-visible{outline:2px solid #e6d8ff;outline-offset:4px}
+#desk37 button{overflow-wrap:anywhere}

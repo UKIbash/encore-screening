@@ -1,4 +1,4 @@
-import {runRecovery,compareRecovery} from './recovery38.mjs?v=40'
+import {runRecovery,compareRecovery} from './recovery38.mjs?v=43'
 import {transaction,child,onLocalSpan38,delivery} from './telemetry.mjs?v=40'
 const el=id=>document.getElementById(id)
 const scenarios={

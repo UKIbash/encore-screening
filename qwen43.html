@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encore · Did the timeout cause the retry?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#291d49,transparent 60%),#0d0b15;color:#faf8ff;font:17px/1.55 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:28px clamp(18px,4vw,52px) 64px}a,summary{color:#d1baff;text-underline-offset:4px}header,.tabs{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}small,b,code{font:600 14px/1.6 ui-monospace,monospace}small{color:#c4afff}h1{font-size:clamp(36px,6vw,60px);line-height:1.06;letter-spacing:-.045em;margin:44px 0 18px;max-width:760px}p{max-width:75ch;color:#d5d1e5}button,article{border:1px solid #675780;background:#191623;color:inherit;border-radius:14px;padding:13px 18px}button,summary{cursor:pointer;font:inherit;font-weight:600}button[aria-pressed=true]{background:#decfff;color:#211333}button:hover{border-color:white}:focus-visible{outline:3px solid #6df8d5;outline-offset:4px}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}article{padding:22px;overflow-wrap:anywhere}article p{margin:6px 0 16px}h2{font-size:25px;margin:0 0 16px}strong{display:block;color:#ffadca;font-size:23px}strong.safe{color:#79efd3}details{border-top:1px solid #514867;margin-top:16px;padding-top:14px}code{display:block;margin:8px 0;overflow-wrap:anywhere}footer{margin-top:30px} @media(max-width:680px){section{grid-template-columns:1fr}article{padding:16px}.tabs button{flex:1;font-size:15px;padding:12px 6px}}
+</style></head><body><main>
+<header><a href="./#experiment">← Encore</a><small>Qwen2.5-1.5B-Instruct</small></header>
+<h1>Did the timeout cause the retry?</h1>
+<p><b>Qwen canceled twice even after success.</b> We gave it two turns and one request. Between turns, the same customer bought the same seats again. Change one condition and follow the second call into SQLite.</p>
+<div class="tabs"><button aria-pressed="true" disabled>Change SQL guard</button><button aria-pressed="false" disabled>Change first reply</button></div>
+<p role="status" id="answer">Loading three recorded runs…</p>
+<section aria-label="Second call comparison"></section>
+<footer><small>RECORDED INFERENCE · LOCAL SENTRY SDK</small>
+<p>Three synthetic runs, one prompt. The test controls the timing and offers a second turn even after success. Qwen chooses cancel, inspect, finish or escalate. Only the database decides which rows match. This shows a possible failure, not its frequency.</p>
+<p>Switching views reads saved spans. These runs are separate from the hosted experiment where the harness schedules the retry.</p>
+<a href="autonomous42.json">Raw captures</a> · <a href="https://github.com/UKIbash/encore-screening/blob/main/autonomous42.md">Reproduce the runs</a> · <a href="traces.html">Browser traces</a></footer>
+</main><script type="module" src="qwen43.mjs"></script></body></html>

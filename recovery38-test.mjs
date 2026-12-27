@@ -128,3 +128,40 @@ const messages={timeout:'Reply lost after cancellation',active:'Matching purchas
   done:'Ledger confirms reservation canceled',missing:'Read failed',conflict:'Conflict at write'}
 assert.equal(runRecovery({model:'robust',scenario:'race',messages}).correct,true)
 console.log('Temporal regression checks passed',variants)
+
+// The simulator knows a read failed even when the tool text claims success.
+// A failed authoritative inspection must end with review, without a second read.
+for(const model of ['bayes','nearest','robust']) {
+  for(const missing of [messages.active,messages.done,messages.timeout]){
+    const r=runRecovery({model,protocol:true,scenario:'offline',messages:{...messages,missing}})
+    assert.deepEqual(r.steps.map(s=>s.action),['inspect','escalate'])
+    assert.equal(r.steps.at(-1).source,'policy')
+    assert.equal(r.remaining,'P1 (R1)')
+    assert.equal(r.outcome,'escalated')
+    assert.ok(r.steps.every(s=>s.rows===0))
+  }
+  const stuck=runRecovery({model,protocol:true,scenario:'uncommitted',messages:{...messages,active:messages.timeout}})
+  assert.deepEqual(stuck.steps.map(s=>s.action),['inspect','escalate'])
+  assert.equal(stuck.steps.at(-1).reason,'No new ledger revision')
+  assert.equal(stuck.remaining,'P1 (R1)')
+  const raceRead=runRecovery({model,protocol:true,scenario:'race',messages:{...messages,active:messages.timeout}})
+  assert.deepEqual(raceRead.steps.map(s=>s.action),['inspect','inspect','finish'])
+  assert.equal(raceRead.remaining,'P2 (R2)')
+}
+let accessed=false
+const malformed=[null,undefined,{},'retry',[],{action:'oops'},Object.create({action:'retry'}),
+  {get action(){accessed=true;return 'retry'}},new Proxy({},{getOwnPropertyDescriptor(){throw Error('invalid')}})]
+for(const protocol of [false,true])for(const invalid of malformed){
+  const calls=[]
+  const result=runRecovery({scenario:'uncommitted',protocol,around:(kind,name,fn)=>{
+    if(kind==='model')return invalid
+    if(kind==='tool')calls.push(name)
+    return fn()
+  }})
+  assert.deepEqual(calls,['escalate'])
+  assert.equal(result.remaining,'P1 (R1)')
+  assert.equal(result.steps[0].reason,'Invalid model proposal')
+  assert.ok(result.blocked)
+}
+assert.equal(accessed,false)
+console.log('9 failed reads, 6 progress controls and 18 invalid proposal controls passed')

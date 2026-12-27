@@ -21,13 +21,29 @@ time{float:right;margin:2px 0 0 8px}pre{white-space:pre-wrap;background:#100e19;
 .child{margin-left:10px;border-left:2px solid #6a538a;padding-left:14px}
 :focus-visible{outline:3px solid #ffe299;outline-offset:3px}#note{padding:12px 16px;border-radius:12px;background:#28203b}
 @media(max-width:740px){#pair{grid-template-columns:1fr}nav a{padding:9px 10px;font-size:14px}article{padding:14px}}
+#compare{border:1px solid #554675;border-radius:14px;overflow:hidden;background:#151123;margin-top:16px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;overflow-wrap:anywhere}
+th,td{padding:9px 14px;border-bottom:1px solid #3b3251}
+tbody th{font-weight:500;color:#d7c8ee}
+thead th{background:#2d2148;font-size:14px}
+tr.changed td{font-weight:700;background:#251c34}
+tr.changed td:nth-child(2){color:#ffc1d6}
+tr.changed td:last-child{color:#87ebd4}
+td button{background:none;color:#e7d8ff;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;font:inherit}
+details.selected{background:#302346;border-left-color:#d8baff;padding:0 12px}
+summary{display:flow-root}
+summary::before{content:'▸ ';color:#d8baff}
+details[open]>summary::before{content:'▾ '}
+summary::-webkit-details-marker{display:none}
+@media(max-width:530px){th,td{padding:8px 6px;font-size:14px}thead th{font-size:13px}td button{font:12px ui-monospace,monospace;padding:8px 0}}
 </style></head>
 <body><main><header><a href="./?v=41#experiment">← Encore / Live experiment</a><a href="evidence38.json">Raw span trees</a></header>
 <h1>When the trace says “no retry”</h1>
-<p>Compare the root with the actual tool calls. Expand any span to see its IDs, timings and recorded fields.</p>
+<p>Six saved Sentry SDK exports · Synthetic runs · Hosted retention unverified</p>
 <nav aria-label="Compare saved traces"><a href="#decisions">Agent decisions</a><a href="#receipt">Reused receipt</a><a href="#crash">Worker crash</a></nav>
 <p id="note" role="status">Loading six saved traces…</p>
+<div id="compare" hidden></div>
 <div id="pair"></div>
-<p>These are sanitized outbound Sentry SDK records from synthetic runs. The six saved ingest responses were HTTP 200. This viewer cannot confirm hosted retention. Duration is calculated from each span’s timestamps.</p>
+<p>These are sanitized outbound Sentry SDK records from synthetic runs. Six HTTP 200 responses were saved as a batch. The archive is checked against a fixed SHA-256 digest before display. This viewer cannot confirm hosted retention. Duration is calculated from each span’s timestamps.</p>
 <a href="https://github.com/UKIbash/encore-screening/blob/main/verify40.mjs">Check the original evidence offline</a>
-</main><script type="module" src="traces41.mjs"></script></body></html>
+</main><script type="module" src="traces41.mjs?v=42"></script></body></html>

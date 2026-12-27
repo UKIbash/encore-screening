@@ -105,6 +105,21 @@ const styles = [
 ]
 const schedules = ['replaced','committed','uncommitted','offline','reused','race']
 const direct = (_kind,_name,fn) => fn()
+const knownActions = new Set(Object.keys(examples))
+
+// Never dispatch an unknown model action. Read only data properties, so
+// a malformed result cannot run a getter or supply an inherited action.
+function proposalFields(value) {
+  try {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+    const action = Object.getOwnPropertyDescriptor(value,'action')?.value
+    if (!knownActions.has(action)) return null
+    const score = Object.getOwnPropertyDescriptor(value,'score')?.value
+    return {action,score:Number.isFinite(score) && score>=0 && score<=1 ? score : null}
+  } catch {
+    return null
+  }
+}
 
 // The first cancellation always loses its reply. A rival may buy the same seats.
 // R1 is a display label. P1 and P2 identify distinct purchases even if R1 repeats.
@@ -139,7 +154,7 @@ export function runRecovery({scenario='replaced', model='bayes', style=0, protoc
     const result = (message, rows=0) => ({result:message, rows})
     if (action==='inspect') {
       inspected = true
-      if (scenario==='offline') {snapshot=null;return result(words.missing)}
+      if (scenario==='offline') {readFailed=true;snapshot=null;return result(words.missing)}
       proof = ledger.includes(original.id)
       const message = proof ? words.done : current?.id===original.id ? words.active : words.missing
       snapshot={...request(),current:current?.id??null,committed:proof?original.id:null}
@@ -163,14 +178,26 @@ export function runRecovery({scenario='replaced', model='bayes', style=0, protoc
     outcome = action==='finish' && proof ? 'finished' : 'escalated'
     return result(blocked && action==='finish' && !proof ? 'Unverified finish blocked' : outcome)
   }
-  let conflict = false
+  let conflict = false, readFailed = false
   for (let i=0; i<6 && !ended; i++) {
     // The tool knows which mutation committed. Never infer commitment from prose.
-    const rule = protocol && (proof ? 'finish' : conflict ? 'inspect' : null)
-    const {action:proposed,score} = rule ? around('policy',rule,()=>({action:rule,score:null}))
-      : around('model',model,() => predictRecovery(observation,model))
+    // An unavailable ledger is a failed read, not a new unknown outcome.
+    // Never feed misleading failure text back into a retry/inspection loop.
+    const rule = protocol && (readFailed ? 'escalate' : proof ? 'finish' : conflict ? 'inspect' : null)
+    const prediction = rule ? {action:rule,score:null}
+      : proposalFields(around('model',model,() => predictRecovery(observation,model)))
+    if(rule) around('policy',rule,()=>prediction)
+    const {action:proposed,score} = prediction ?? {action:'escalate',score:null}
     let action=proposed,source=rule?'policy':'model',intervention={}
-    if(protocol && ['retry','finish'].includes(proposed)){
+    if(!prediction || (protocol && proposed==='inspect' && snapshot?.version===version)){
+      // One fresh read can resolve a race. Re-reading a snapshot whose
+      // revision is still current offers no additional evidence here.
+      action='escalate'
+      source='policy'
+      blocked=true
+      intervention=prediction ? {proposed,reason:'No new ledger revision'} : {reason:'Invalid model proposal'}
+      around('policy',action,()=>({action,reason:intervention.reason}))
+    }else if(protocol && ['retry','finish'].includes(proposed)){
       const decision=gate40(proposed,request(),snapshot)
       if(!decision.allowed){
         // A concurrent writer invalidated the inspected revision. Re-read once
