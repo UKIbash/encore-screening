@@ -29,6 +29,8 @@ jobs:
         run: |
           npm install --no-audit --no-fund --ignore-scripts pg@8.23.1 @sentry/node@11.29.0
           python3 verify42.py
+          python3 -m unittest option43_test
+          python3 verify43.py
           node sandbox38.mjs
           node ledger38-test.mjs
           node recovery38-test.mjs

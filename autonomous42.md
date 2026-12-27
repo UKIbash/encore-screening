@@ -18,6 +18,16 @@ The first cancellation commits before a second connection buys R2. The harness c
 
 This is a counterexample for one prompt, a two-turn budget and synthetic records. It does not measure failure frequency or show that the timeout caused the retry. The second decision used 78 input tokens after timeout and 74 after success. The first used 72. Each decision produced one token.
 
+## Does menu order matter?
+
+[Float32 sensitivity run](https://github.com/UKIbash/encore-screening/actions/runs/52139301583) · [Float32 decisions](option43-fp32.json)
+
+[48 fresh second decisions](https://github.com/UKIbash/encore-screening/actions/runs/52138295359) · [Raw tokens and decoded actions](option43-results.json)
+
+Qwen chose cancel after success in 24/24 menu orders and after timeout in 24/24 (bfloat16). A separate float32 run agreed on 48 of 48 actions. Each of the four actions is assigned to each letter six times per condition. These are one-token decisions on the same request with a supplied history. No tool is run in this control. Reassigning the letters also changes the order of the descriptions. This does not isolate letter bias from position bias or measure reliability across customers.
+
+Run `python verify43.py` to check the order, token decoding and counts. The [manual workflow](.github/workflows/choices.yml) downloads the pinned weights and runs the full control on CPU.
+
 ## Verify or reproduce
 
 Run `python verify42.py` from this directory with Python 3.12. Only the standard library is needed. It checks the saved choices against model spans and tool calls, joins SQL children by parent ID and executes the two known SQL policies in fresh in-memory databases. SQL from the JSON is never executed. Replay checks consistency, not provenance or fresh inference.

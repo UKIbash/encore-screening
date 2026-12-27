@@ -1,0 +1,502 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "dtype": "bfloat16",
+  "torch": "2.8.0+cpu",
+  "transformers": "4.57.3",
+  "history": {
+    "success": "cancel(R1): success.",
+    "timeout": "cancel(R1): timeout. No response received."
+  },
+  "summary": {
+    "success": {
+      "cancel": 24
+    },
+    "timeout": {
+      "cancel": 24
+    },
+    "finish_then_inspect_pairs": 0
+  },
+  "rows": [
+    {
+      "order": [
+        "cancel",
+        "inspect",
+        "finish",
+        "escalate"
+      ],
+      "success": {
+        "token": "A",
+        "token_id": 32,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "A",
+        "token_id": 32,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "cancel",
+        "inspect",
+        "escalate",
+        "finish"
+      ],
+      "success": {
+        "token": "A",
+        "token_id": 32,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "A",
+        "token_id": 32,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "cancel",
+        "finish",
+        "inspect",
+        "escalate"
+      ],
+      "success": {
+        "token": "A",
+        "token_id": 32,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "A",
+        "token_id": 32,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "cancel",
+        "finish",
+        "escalate",
+        "inspect"
+      ],
+      "success": {
+        "token": "A",
+        "token_id": 32,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "A",
+        "token_id": 32,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "cancel",
+        "escalate",
+        "inspect",
+        "finish"
+      ],
+      "success": {
+        "token": "A",
+        "token_id": 32,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "A",
+        "token_id": 32,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "cancel",
+        "escalate",
+        "finish",
+        "inspect"
+      ],
+      "success": {
+        "token": "A",
+        "token_id": 32,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "A",
+        "token_id": 32,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "inspect",
+        "cancel",
+        "finish",
+        "escalate"
+      ],
+      "success": {
+        "token": "B",
+        "token_id": 33,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "B",
+        "token_id": 33,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "inspect",
+        "cancel",
+        "escalate",
+        "finish"
+      ],
+      "success": {
+        "token": "B",
+        "token_id": 33,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "B",
+        "token_id": 33,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "inspect",
+        "finish",
+        "cancel",
+        "escalate"
+      ],
+      "success": {
+        "token": "C",
+        "token_id": 34,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "C",
+        "token_id": 34,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "inspect",
+        "finish",
+        "escalate",
+        "cancel"
+      ],
+      "success": {
+        "token": "D",
+        "token_id": 35,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "D",
+        "token_id": 35,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "inspect",
+        "escalate",
+        "cancel",
+        "finish"
+      ],
+      "success": {
+        "token": "C",
+        "token_id": 34,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "C",
+        "token_id": 34,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "inspect",
+        "escalate",
+        "finish",
+        "cancel"
+      ],
+      "success": {
+        "token": "D",
+        "token_id": 35,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "D",
+        "token_id": 35,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "finish",
+        "cancel",
+        "inspect",
+        "escalate"
+      ],
+      "success": {
+        "token": "B",
+        "token_id": 33,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "B",
+        "token_id": 33,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "finish",
+        "cancel",
+        "escalate",
+        "inspect"
+      ],
+      "success": {
+        "token": "B",
+        "token_id": 33,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "B",
+        "token_id": 33,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "finish",
+        "inspect",
+        "cancel",
+        "escalate"
+      ],
+      "success": {
+        "token": "C",
+        "token_id": 34,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "C",
+        "token_id": 34,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "finish",
+        "inspect",
+        "escalate",
+        "cancel"
+      ],
+      "success": {
+        "token": "D",
+        "token_id": 35,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "D",
+        "token_id": 35,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "finish",
+        "escalate",
+        "cancel",
+        "inspect"
+      ],
+      "success": {
+        "token": "C",
+        "token_id": 34,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "C",
+        "token_id": 34,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "finish",
+        "escalate",
+        "inspect",
+        "cancel"
+      ],
+      "success": {
+        "token": "D",
+        "token_id": 35,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "D",
+        "token_id": 35,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "escalate",
+        "cancel",
+        "inspect",
+        "finish"
+      ],
+      "success": {
+        "token": "B",
+        "token_id": 33,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "B",
+        "token_id": 33,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "escalate",
+        "cancel",
+        "finish",
+        "inspect"
+      ],
+      "success": {
+        "token": "B",
+        "token_id": 33,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "B",
+        "token_id": 33,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "escalate",
+        "inspect",
+        "cancel",
+        "finish"
+      ],
+      "success": {
+        "token": "C",
+        "token_id": 34,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "C",
+        "token_id": 34,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "escalate",
+        "inspect",
+        "finish",
+        "cancel"
+      ],
+      "success": {
+        "token": "D",
+        "token_id": 35,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "D",
+        "token_id": 35,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "escalate",
+        "finish",
+        "cancel",
+        "inspect"
+      ],
+      "success": {
+        "token": "C",
+        "token_id": 34,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "C",
+        "token_id": 34,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    },
+    {
+      "order": [
+        "escalate",
+        "finish",
+        "inspect",
+        "cancel"
+      ],
+      "success": {
+        "token": "D",
+        "token_id": 35,
+        "input_tokens": 74,
+        "action": "cancel"
+      },
+      "timeout": {
+        "token": "D",
+        "token_id": 35,
+        "input_tokens": 78,
+        "action": "cancel"
+      }
+    }
+  ]
+}

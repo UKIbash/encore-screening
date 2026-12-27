@@ -18,6 +18,8 @@ try{
   await p.goto(root+'?v=43#experiment',{waitUntil:'domcontentloaded'})
   await p.locator('#experiment a[href="qwen43.html"]').click()
   await p.waitForSelector('article')
+  assert.equal(await p.locator('main > details code').count(),24)
+  assert.match(await p.locator('main').innerText(),/48 of 48/)
   await p.addScriptTag({path:createRequire(import.meta.url).resolve('axe-core/axe.min.js')})
   for(const i of [0,1,0]){
    await p.locator('button').nth(i).click()
